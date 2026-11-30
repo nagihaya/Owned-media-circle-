@@ -306,19 +306,32 @@ export async function slides(publicOnly = true) {
   );
 }
 export async function homeData() {
-  const [s, sl, interview, knowledge, activity] = await Promise.all([
+  const [s, sl, interview, knowledge, activity, latest, featuredRows] = await Promise.all([
     settings(),
     slides(),
     articleList({ category: "interviews" }),
     articleList({ category: "knowledge" }),
     articleList({ type: "活動記録" }),
+    articleList({}),
+    query("SELECT * FROM articles WHERE visible=1 AND featured=1 ORDER BY published_at DESC,created_at DESC,id DESC LIMIT 5"),
   ]);
+  // 注目の記事（ホームのスライドショー）：印の付いた記事。5件に満たなければ新しい記事で補う
+  const featured = featuredRows.map(mapArticle);
+  for (const a of latest.items) {
+    if (featured.length >= 5) break;
+    if (!featured.some((f) => f.id === a.id)) featured.push(a);
+  }
+  // 最新の記事：スライドショーに出した記事を除いて新しい順に6件（記事が少なく6件に満たないときは、除いた記事も新しい順に足す）
+  const shown = new Set(featured.map((f) => f.id));
+  const latestRest = [...latest.items.filter((a) => !shown.has(a.id)), ...latest.items.filter((a) => shown.has(a.id))].slice(0, 6);
   return {
     settings: publicSettings(s),
     slides: sl,
     interviews: interview.items.slice(0, 4),
     activity: activity.items.slice(0, 4),
     knowledge: knowledge.items.slice(0, 4),
+    featured,
+    latest: latestRest,
   };
 }
 export async function countEvent(kind, key) {

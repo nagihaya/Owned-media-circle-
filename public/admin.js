@@ -636,6 +636,7 @@
     const pad = (n) => String(n).padStart(2, "0");
     f.elements.date.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     f.elements.visible.checked = a ? a.visible : false;
+    f.elements.featured.checked = a ? Boolean(a.featured) : false;
     $("#articleDialogTitle").textContent = a ? "記事を編集" : "記事を登録";
     $("#articleStatus").textContent = "";
     $("#articleDialog").showModal();
@@ -665,6 +666,7 @@
           activityKind: v.type === "活動記録" ? v.activityKind || null : null,
           imageUrl: v.imageUrl,
           visible: f.elements.visible.checked,
+          featured: f.elements.featured.checked,
         };
         if (f.elements.file.files[0])
           body.imageUrl = await upload(f.elements.file.files[0]);

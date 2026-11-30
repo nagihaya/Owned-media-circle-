@@ -408,16 +408,16 @@ admin.put("/gallery", async (req, res) => {
 admin.get("/articles", async (req, res) =>
   res.json(await articleList(req.query, true)),
 );
-// 注目の記事は3件まで（自分自身は数えない）
+// 注目の記事は5件まで（自分自身は数えない）。ホームのスライドショーに出す
 async function featuredFull(exceptId) {
   const [r] = await query(
     "SELECT COUNT(*) AS n FROM articles WHERE featured=1 AND id<>?",
     [exceptId || ""],
   );
-  return Number(r.n) >= 3;
+  return Number(r.n) >= 5;
 }
 const FEATURED_FULL =
-  "注目の記事は3件までです。ほかの記事の「注目の記事にする」を外してから保存してください。";
+  "注目の記事は5件までです。ほかの記事の「注目の記事にする」を外してから保存してください。";
 admin.post("/articles", async (req, res) => {
   const v = articleSchema.parse(req.body);
   if (v.featured && (await featuredFull()))

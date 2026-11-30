@@ -15,7 +15,7 @@
 | `:root` の数 | 9 | 1（＋コントラストを上げる設定用の `@media` 内に1） |
 | 直書きの色（styles＋production／site.css） | 156種類・708か所 | **0** |
 | 直書きの色（shinkan.css） | 59種類・178か所 | **0** |
-| 色の種類（定義） | 散らばった 199種類 | tokens.css に 61種類（うち新歓用 26） |
+| 色のトークン | — | tokens.css に 59個（サイト用 34・新歓用 25）。ほかにコントラスト設定用の上書き7個 |
 | `!important`（styles＋production／site.css） | 38 | 13 |
 | `!important`（shinkan.css） | 1 | 1 |
 

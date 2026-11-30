@@ -598,21 +598,27 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
     let hold = false;
     let timer = 0;
     let auto = false; // 自動の切り替えでスクロールしている間は true
+    // 記事の真ん中と、枠の真ん中との差（大きさを変えていても、見えている位置で比べる）
+    const offset = (s) => {
+      const v = viewport.getBoundingClientRect();
+      const r = s.getBoundingClientRect();
+      return r.left + r.width / 2 - (v.left + v.width / 2);
+    };
     const current = () => {
-      const left = viewport.scrollLeft;
       let best = 0;
       slides.forEach((s, i) => {
-        if (Math.abs(s.offsetLeft - slides[0].offsetLeft - left) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - left)) best = i;
+        if (Math.abs(offset(s)) < Math.abs(offset(slides[best]))) best = i;
       });
       return best;
     };
     const mark = (i) => {
       index = i;
       dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      slides.forEach((s, k) => s.classList.toggle("is-current", k === i));
     };
     const go = (i) => {
       const n = (i + slides.length) % slides.length;
-      viewport.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: still ? "auto" : "smooth" });
+      viewport.scrollTo({ left: viewport.scrollLeft + offset(slides[n]), behavior: still ? "auto" : "smooth" });
       mark(n);
     };
     const schedule = () => {

@@ -4124,10 +4124,11 @@ main .page:has(.about-page) {
   }
 }
 
-/* !important：見出しや記事タイトルの太さを、各所に残る詳細度の高い太字指定（main .card.post-card h3 など）より優先して 500 にそろえるため */
+/* !important：見出しや記事タイトルの太さを、各所に残る詳細度の高い太字指定（main .card.post-card h3 など）より優先して 500 にそろえるため。
+   注目の記事のタイトル（.fs-title）だけは太字にするので外す */
 main h1,
 main h2,
-main h3,
+main h3:not(.fs-title),
 main .section-title,
 .section-title-en .en,
 main .post-card h3,
@@ -5360,8 +5361,12 @@ body .ab.ab.hx-more:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===================== 注目の記事：スライドショー ===================== */
+/* ===================== 注目の記事：スライドショー =====================
+   真ん中の1枚を大きく、左右に前後の記事を少し小さくのぞかせる。画像（4:3）の下に太字のタイトルと冒頭文（2行まで）。
+   横は画面の端から端まで使う */
 .fs {
+  --fs-slide-w: min(760px, 66vw);
+  --fs-gap: var(--space-6);
   padding: var(--space-8) 0 0;
 }
 /* 見出し：「注目の記事」（ほかの欄の英字の見出しと同じくらいの大きさ） */
@@ -5372,10 +5377,6 @@ body .ab.ab.hx-more:focus-visible {
   letter-spacing: 0.06em;
 }
 .fs-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
 .fs-dot:focus-visible,
@@ -5384,8 +5385,9 @@ body .ab.ab.hx-more:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
-/* 横にスクロールして1枚ずつ止まる。右に次の記事が少し見える */
+/* 横にスクロールして、1枚ずつ真ん中で止まる */
 .fs-viewport {
+  margin: 0 calc(50% - 50vw);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -5396,30 +5398,39 @@ body .ab.ab.hx-more:focus-visible {
 }
 .fs-track {
   display: flex;
-  gap: var(--space-5);
+  align-items: center;
+  gap: var(--fs-gap);
   margin: 0;
-  padding: 0;
+  padding: var(--space-2) 0;
   list-style: none;
+}
+/* 最初と最後の記事も真ん中に来るよう、左右に見えない余白を置く（右端の padding はスクロールで効かないブラウザがあるため） */
+.fs-track::before,
+.fs-track::after {
+  content: "";
+  flex: 0 0 calc((100vw - var(--fs-slide-w)) / 2 - var(--fs-gap));
+  /* 高さが0だとスクロールできる範囲に数えられないので 1px 持たせる */
+  height: 1px;
 }
 .fs-slide {
   /* 中の読み上げ用の文字（.sr-only）を、横スクロールの枠の外に出さないための基準 */
   position: relative;
-  flex: 0 0 88%;
-  scroll-snap-align: start;
+  flex: 0 0 var(--fs-slide-w);
+  scroll-snap-align: center;
+  transform: scale(0.86);
+  transition: transform 0.45s var(--ease-out);
+}
+.fs-slide.is-current {
+  transform: none;
 }
 .fs-link {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  height: 100%;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--color-paper);
+  display: block;
   color: var(--color-accent);
   text-decoration: none;
 }
 .fs-img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   background: var(--color-surface-2);
 }
 .fs-img img {
@@ -5432,41 +5443,29 @@ body .ab.ab.hx-more:focus-visible {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-6);
-}
-.fs-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.08em;
-}
-.fs-no {
-  color: var(--color-ink);
-  font-weight: 700;
+  padding-top: var(--space-5);
 }
 .fs-title {
+  display: -webkit-box;
   margin: 0;
-  font-size: var(--fs-2xl);
+  overflow: hidden;
+  font-size: clamp(var(--fs-xl), 2.4vw, 32px);
+  font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.04em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 .fs-lead {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
   color: var(--color-ink-pressed);
-  font-size: var(--fs-md);
-  line-height: 1.9;
+  font-size: var(--fs-lg);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-.fs-date {
-  margin-top: auto;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
+  -webkit-line-clamp: 2;
 }
 @media (hover: hover) {
   .fs-link:hover .fs-title {
@@ -5516,22 +5515,21 @@ body .ab.ab.hx-more:focus-visible {
 }
 @media (max-width: 767px) {
   .fs {
+    --fs-slide-w: 76vw;
     padding-top: var(--space-7);
   }
-  .fs-slide {
-    flex-basis: 90%;
-  }
-  .fs-link {
-    grid-template-columns: 1fr;
+  .fs {
+    --fs-gap: var(--space-3);
   }
   .fs-body {
-    padding: var(--space-4) var(--space-4) var(--space-5);
+    padding-top: var(--space-4);
   }
-  .fs-title {
-    font-size: var(--fs-xl);
+  .fs-lead {
+    font-size: var(--fs-md);
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .fs-slide,
   .fs-dot::before {
     transition: none;
   }

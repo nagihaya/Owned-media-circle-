@@ -5188,10 +5188,17 @@ body .ab.ab.hx-more:focus-visible {
 }
 
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
+/* 本文より一回り狭くして中央に寄せ、欄全体を枠で囲む */
+.qn {
+  padding-top: var(--space-7);
+}
 .qn-panel {
-  max-width: var(--layout-max);
+  max-width: var(--layout-narrow);
   margin: 0 auto;
-  padding: var(--space-7) 0 var(--space-2);
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
 }
 .qn-main,
 .qn-sub {
@@ -5208,14 +5215,14 @@ body .ab.ab.hx-more:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-4);
-  min-height: 96px;
-  padding: var(--space-4) var(--space-5);
+  gap: var(--space-3);
+  min-height: 80px;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
   color: var(--color-accent);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-xl);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -5225,8 +5232,8 @@ body .ab.ab.hx-more:focus-visible {
 }
 .qn-btn .qn-icon {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
 }
 .qn-sub {
   display: grid;
@@ -5278,8 +5285,11 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 @media (max-width: 767px) {
+  .qn {
+    padding-top: var(--space-6);
+  }
   .qn-panel {
-    padding: var(--space-6) 0 var(--space-2);
+    padding: var(--space-4) var(--space-4) var(--space-3);
   }
   .qn-main {
     grid-template-columns: 1fr;

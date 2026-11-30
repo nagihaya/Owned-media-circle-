@@ -10,9 +10,7 @@ body {
   min-height: 100%;
 }
 body.sk {
-  font-family:
-    "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
-    "Yu Gothic", system-ui, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 .sk-main {

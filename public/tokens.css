@@ -77,6 +77,10 @@
   --sk-cream: #fff4c4;
 
   /* ---------- 文字 ---------- */
+  /* 本文の書体（ホーム・新歓ページ共通） */
+  --font-body:
+    -apple-system, BlinkMacSystemFont, "Noto Sans JP",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   --font-ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;

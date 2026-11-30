@@ -393,9 +393,7 @@ button:disabled {
 }
 /* Digital Agency Design System-inspired rebuild: public-service clarity, standard controls, and accessibility-first hierarchy. */
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Noto Sans JP",
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.8;
 }
 .topline {

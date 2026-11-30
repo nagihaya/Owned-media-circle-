@@ -35,6 +35,10 @@ import { tbizProfile, tbizRules } from "./tbiz.mjs";
 import { readImage, MEDIA_PATH } from "./media.mjs";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const app = express();
+// CSS・JS の URL に付ける版番号。デプロイごとに変わるので、ブラウザやスマホに古いファイルが残っていても新しいものを読み込む
+app.locals.assetV =
+  String(process.env.RENDER_GIT_COMMIT || "").slice(0, 8) ||
+  Date.now().toString(36);
 app.disable("x-powered-by");
 app.set("view engine", "ejs");
 app.set("views", path.join(root, "views"));

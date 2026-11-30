@@ -1813,7 +1813,7 @@ form.filters.search-form,
     font-size: 20px;
   }
   main .panel h2 {
-    font-size: 19px;
+    font-size: var(--fs-xl);
   }
   main .page-intro h1 {
     font-size: 20px;
@@ -6606,7 +6606,7 @@ header.nav .navlinks .nav-pills a .np-en,
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 var(--gutter-end, 22px) 0 var(--gutter-start, 22px);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   line-height: 1.4;
   letter-spacing: 0.06em;
   color: var(--color-text-sub);

@@ -1,6 +1,23 @@
 # セレクタが「テンプレート・JS が出すクラス」だけでできているかを判定する
 import json, re
 
+def split_selectors(sel):
+    """括弧の中のカンマでは分けない"""
+    parts, depth, cur = [], 0, ""
+    for ch in sel:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur.strip())
+    return parts
+
+
 
 class Live:
     def __init__(self, path):
@@ -22,7 +39,7 @@ class Live:
         sel = re.sub(r"/\*.*?\*/", "", sel, flags=re.S).strip()
         if sel.startswith(("from", "to")) or re.fullmatch(r"[\d.%,\s]+", sel):
             return True  # @keyframes の中
-        return any(self.part_live(p) for p in sel.split(","))
+        return any(self.part_live(p) for p in split_selectors(sel))
 
     def dead_parts(self, sel):
-        return [p.strip() for p in re.sub(r"/\*.*?\*/", "", sel, flags=re.S).split(",") if not self.part_live(p)]
+        return [p.strip() for p in split_selectors(re.sub(r"/\*.*?\*/", "", sel, flags=re.S)) if not self.part_live(p)]

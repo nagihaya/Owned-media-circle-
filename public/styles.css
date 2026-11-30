@@ -635,7 +635,7 @@ button {
     font-size: 28px;
   }
   .metric b {
-    font-size: 23px;
+    font-size: var(--fs-2xl);
   }
 }
 /* HIG-inspired refinements: clarity, accessibility, safe areas, and comfortable touch targets. */

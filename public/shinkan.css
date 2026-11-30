@@ -91,37 +91,62 @@ body.sk {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4) var(--space-6);
+  gap: var(--space-3);
   animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s both;
 }
+/* ボタン（ホームの See more と同じ SaaS 風の丸いボタン）：主ボタンは黒、もう一方は白地に細い枠。矢印は押す前に少し右上へ動く */
 .sk-btn,
 .sk-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 48px;
-  font-size: var(--fs-base);
-  font-weight: 700;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 .sk-btn {
-  padding: 0 var(--space-5);
-  border: 1px solid var(--color-paper);
-  border-radius: var(--radius-pill);
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
-.sk-btn:hover,
-
-.sk-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.sk-link {
+  border-color: var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-accent);
+}
+.sk-btn .ab-arrow,
+.sk-link .ab-arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s var(--ease-out);
+}
+@media (hover: hover) {
+  .sk-btn:hover {
+    border-color: var(--color-ink-pressed);
+    background: var(--color-ink-pressed);
+  }
+  .sk-link:hover {
+    border-color: var(--color-accent);
+  }
+  .sk-btn:hover .ab-arrow,
+  .sk-link:hover .ab-arrow {
+    transform: translate(2px, -2px);
+  }
 }
 .sk-btn:focus-visible,
 .sk-link:focus-visible {
-  outline: 3px solid var(--color-paper);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
 .sk-sr {
   position: absolute;
@@ -163,6 +188,12 @@ body.sk {
   .sk-text,
   .sk-actions {
     animation: none;
+  }
+  .sk-btn,
+  .sk-link,
+  .sk-btn .ab-arrow,
+  .sk-link .ab-arrow {
+    transition: none;
   }
 }
 
@@ -473,26 +504,6 @@ body.sk {
 
 .sk-text {
   color: var(--color-ink-pressed);
-}
-.sk-btn {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-paper);
-}
-.sk-btn:hover,
-.sk-btn:active {
-  background: var(--color-paper);
-  color: var(--color-accent);
-}
-.sk-link {
-  color: var(--color-accent);
-}
-.sk-link:hover {
-  color: var(--color-accent);
-}
-.sk-btn:focus-visible,
-.sk-link:focus-visible {
-  outline-color: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1268,46 +1279,6 @@ html {
   letter-spacing: 0;
   line-height: 1;
   display: inline-block;
-  transform: rotate(-2deg);
-  transform-origin: left center;
-}
-
-/* ボタン共通のスタイル：文字＋太い斜め矢印（↗）。背景・枠なし（トップと同じ） */
-.sk-btn,
-.sk-btn:hover,
-.sk-btn:active,
-.sk-link,
-.sk-link:hover {
-  gap: 22px;
-  min-height: 52px;
-  padding: var(--space-2) 30px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 0;
-  background: none;
-  color: var(--color-accent);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-}
-.sk-btn .ab-arrow,
-.sk-link .ab-arrow {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  transition: transform 0.2s ease;
-}
-@media (hover: hover) {
-  .sk-btn:hover .ab-arrow,
-  .sk-link:hover .ab-arrow {
-    transform: translate(3px, -3px);
-  }
-}
-/* 2つ並ぶときは、すき間なしで間の線を1本に（折り返しても左右の線は残る） */
-.sk-actions {
-  column-gap: 0;
-}
-.sk-btn + .sk-link {
-  margin-left: -1px;
 }
 
 /* ===== よくある質問：開いて読む（Q は赤・A は青の文字） ===== */

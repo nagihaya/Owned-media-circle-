@@ -690,12 +690,6 @@ body {
 }
 
 /* ===== ボタン・ナビのデザイン調整（2026-10-30） ===== */
-:root {
-  --tbiz-blue: #000;
-  --tbiz-blue-dark: #333;
-  --tbiz-line: #dde3e9;
-  --tbiz-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
 
 /* 右上の2ボタン */
 .nav .utility-links {
@@ -709,10 +703,10 @@ body {
   font-weight: 600;
   letter-spacing: 0.06em;
   transition:
-    background-color 0.2s var(--tbiz-ease),
-    color 0.2s var(--tbiz-ease),
-    box-shadow 0.2s var(--tbiz-ease),
-    transform 0.2s var(--tbiz-ease);
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
 }
 .nav .utility-links a.publish-link {
   background: #000;
@@ -722,22 +716,22 @@ body {
 .nav .utility-links a.publish-link::after {
   content: "→";
   font-size: 13px;
-  transition: transform 0.2s var(--tbiz-ease);
+  transition: transform 0.2s var(--ease-out);
 }
 .nav .utility-links a.publish-link:hover,
 .nav .utility-links a.publish-link:focus-visible {
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
 }
 .nav .utility-links a.publish-link:hover::after {
   transform: translateX(3px);
 }
 .nav .utility-links a.login-link {
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
   color: #fff;
 }
 .nav .utility-links a.login-link:hover,
 .nav .utility-links a.login-link:focus-visible {
-  background: var(--tbiz-blue-dark);
+  background: var(--color-ink-pressed);
 }
 .nav .utility-links a:hover {
   transform: translateY(-1px);
@@ -750,8 +744,8 @@ body {
 
 /* 横並びメニュー（ホーム・インタビュー…） */
 .nav .navlinks {
-  border-top: 1px solid var(--tbiz-line);
-  border-bottom: 1px solid var(--tbiz-line);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
   padding-top: 0;
   padding-bottom: 0;
   gap: 4px;
@@ -765,7 +759,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-decoration: none;
-  transition: color 0.2s var(--tbiz-ease);
+  transition: color 0.2s var(--ease-out);
 }
 .nav .navlinks a::after {
   content: "";
@@ -774,20 +768,20 @@ body {
   right: 16px;
   bottom: -1px;
   height: 2px;
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
   transform: scaleX(0);
-  transition: transform 0.25s var(--tbiz-ease);
+  transition: transform 0.25s var(--ease-out);
 }
 .nav .navlinks a:hover,
 .nav .navlinks a:focus-visible {
   background: transparent;
-  color: var(--tbiz-blue);
+  color: var(--color-ink);
 }
 .nav .navlinks a:hover::after {
   transform: scaleX(1);
 }
 .nav .navlinks a[aria-current="page"] {
-  color: var(--tbiz-blue);
+  color: var(--color-ink);
   font-weight: 700;
   text-decoration: none;
 }
@@ -810,17 +804,17 @@ body {
   padding-left: 22px;
   padding-right: 22px;
   transition:
-    background-color 0.2s var(--tbiz-ease),
-    color 0.2s var(--tbiz-ease),
-    border-color 0.2s var(--tbiz-ease),
-    box-shadow 0.2s var(--tbiz-ease);
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 .btn:hover {
-  background: var(--tbiz-blue-dark);
+  background: var(--color-ink-pressed);
   box-shadow: 0 6px 16px rgba(0, 40, 90, 0.18);
 }
 .btn.alt:hover {
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
   color: #fff;
 }
 .btn.small {
@@ -831,10 +825,10 @@ body {
   border-radius: 999px;
   padding-left: 20px;
   border-color: #c3ccd5;
-  transition: border-color 0.2s var(--tbiz-ease);
+  transition: border-color 0.2s var(--ease-out);
 }
 .quick-search-row input:focus {
-  border-color: var(--tbiz-blue);
+  border-color: var(--color-ink);
   outline: 2px solid rgba(0, 0, 0, 0.25);
   outline-offset: 1px;
 }
@@ -844,7 +838,7 @@ body {
   gap: 2px;
   min-height: 40px;
   padding: 0 16px;
-  border: 1px solid var(--tbiz-line);
+  border: 1px solid var(--color-line);
   border-radius: 999px;
   background: #fff;
   color: #1a1a1a;
@@ -852,19 +846,19 @@ body {
   font-size: 14px;
   letter-spacing: 0.03em;
   transition:
-    background-color 0.2s var(--tbiz-ease),
-    color 0.2s var(--tbiz-ease),
-    border-color 0.2s var(--tbiz-ease);
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
 }
 .tag-cloud a::before {
   content: "#";
-  color: var(--tbiz-blue);
+  color: var(--color-ink);
   font-weight: 700;
-  transition: color 0.2s var(--tbiz-ease);
+  transition: color 0.2s var(--ease-out);
 }
 .tag-cloud a:hover {
-  background: var(--tbiz-blue);
-  border-color: var(--tbiz-blue);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
   color: #fff;
 }
 .tag-cloud a:hover::before {
@@ -878,11 +872,11 @@ body {
   font-size: 26px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   transition:
-    background-color 0.2s var(--tbiz-ease),
-    color 0.2s var(--tbiz-ease);
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
 }
 .slider-control:hover {
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
   color: #fff;
 }
 .slider-stage .slider-pause {
@@ -897,7 +891,7 @@ body {
   letter-spacing: 0.08em;
 }
 .slider-stage .slider-pause:hover {
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
 }
 
 /* キーボード操作時の枠 */
@@ -907,7 +901,7 @@ body {
 .tag-cloud a:focus-visible,
 .slider-control:focus-visible,
 .slider-pause:focus-visible {
-  outline: 3px solid var(--tbiz-blue);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -944,7 +938,7 @@ body {
 
 /* 記事検索（インタビュー・ビジネス知識・記事検索ページ） */
 form.filters.search-form {
-  border: 1px solid var(--tbiz-line);
+  border: 1px solid var(--color-line);
   border-radius: 14px;
   padding: 24px;
   gap: 14px 12px;
@@ -967,8 +961,8 @@ form.search-form select {
   font-weight: 500;
   padding: 0 14px;
   transition:
-    border-color 0.2s var(--tbiz-ease),
-    box-shadow 0.2s var(--tbiz-ease);
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 form.search-form select {
   appearance: none;
@@ -984,7 +978,7 @@ form.search-form select:hover {
 }
 form.search-form input[type="search"]:focus,
 form.search-form select:focus {
-  border-color: var(--tbiz-blue);
+  border-color: var(--color-ink);
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.18);
   outline: none;
 }
@@ -993,7 +987,7 @@ form.search-form .search-exact {
   letter-spacing: 0.02em;
 }
 form.search-form .search-exact input {
-  accent-color: var(--tbiz-blue);
+  accent-color: var(--color-ink);
   width: 18px;
   height: 18px;
 }
@@ -1002,14 +996,14 @@ form.search-form button.btn {
   padding: 0 32px;
   border: 0;
   border-radius: 999px;
-  background: var(--tbiz-blue);
+  background: var(--color-ink);
   color: #fff;
 }
 form.search-form button.btn:hover {
-  background: var(--tbiz-blue-dark);
+  background: var(--color-ink-pressed);
 }
 .empty-state {
-  border-color: var(--tbiz-line) !important;
+  border-color: var(--color-line) !important;
   border-radius: 14px;
   color: #555;
 }
@@ -1039,19 +1033,6 @@ main .page:not(.page-home) {
    - スタイルは filled（塗り）/ tinted（淡い色）/ gray / plain の4種
    - 時間のかかる操作はボタン内に処理中表示
    ========================================================================== */
-:root {
-  --hig-accent: #000;
-  --hig-accent-pressed: #333;
-  --hig-tint-bg: rgba(0, 0, 0, 0.1);
-  --hig-tint-bg-hover: rgba(0, 0, 0, 0.16);
-  --hig-tint-bg-pressed: rgba(0, 0, 0, 0.24);
-  --hig-gray-bg: rgba(118, 118, 128, 0.12);
-  --hig-gray-bg-hover: rgba(118, 118, 128, 0.18);
-  --hig-font:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
-    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
-  --hig-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-}
 
 /* 共通の土台 */
 .btn,
@@ -1061,7 +1042,7 @@ main .page:not(.page-home) {
 .slider-stage .slider-pause,
 form.search-form button.btn,
 .quick-search-row .btn {
-  font-family: var(--hig-font);
+  font-family: var(--font-ui);
   min-height: 44px;
   border-radius: 999px;
   box-shadow: none;
@@ -1070,10 +1051,10 @@ form.search-form button.btn,
   touch-action: manipulation;
   user-select: none;
   transition:
-    background-color 0.15s var(--hig-ease),
-    color 0.15s var(--hig-ease),
-    opacity 0.15s var(--hig-ease),
-    transform 0.12s var(--hig-ease);
+    background-color 0.15s var(--ease-standard),
+    color 0.15s var(--ease-standard),
+    opacity 0.15s var(--ease-standard),
+    transform 0.12s var(--ease-standard);
 }
 .btn:hover,
 .nav .utility-links a:hover,
@@ -1100,32 +1081,32 @@ form.search-form button.btn,
   gap: 6px;
   padding: 0 20px;
   border: 0;
-  background: var(--hig-accent);
+  background: var(--color-ink);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 .btn:hover {
-  background: var(--hig-accent-pressed);
+  background: var(--color-ink-pressed);
   color: #fff;
 }
 .btn:active {
-  background: var(--hig-accent-pressed);
+  background: var(--color-ink-pressed);
   opacity: 0.85;
 }
 /* tinted（補助操作）：淡い色の背景＋アクセント色の文字 */
 .btn.alt {
   border: 0;
-  background: var(--hig-tint-bg);
-  color: var(--hig-accent);
+  background: var(--color-tint-1);
+  color: var(--color-ink);
 }
 .btn.alt:hover {
-  background: var(--hig-tint-bg-hover);
-  color: var(--hig-accent);
+  background: var(--color-tint-2);
+  color: var(--color-ink);
 }
 .btn.alt:active {
-  background: var(--hig-tint-bg-pressed);
+  background: var(--color-tint-3);
   opacity: 1;
 }
 .btn.small {
@@ -1182,23 +1163,23 @@ form.search-form button.btn,
 }
 .nav .utility-links a.publish-link:hover,
 .nav .utility-links a.publish-link:focus-visible {
-  background: var(--hig-accent);
+  background: var(--color-ink);
   color: #fff;
 }
 .nav .utility-links a.publish-link:active {
-  background: var(--hig-accent-pressed);
+  background: var(--color-ink-pressed);
 }
 .nav .utility-links a.login-link {
-  background: var(--hig-tint-bg);
-  color: var(--hig-accent);
+  background: var(--color-tint-1);
+  color: var(--color-ink);
 }
 .nav .utility-links a.login-link:hover,
 .nav .utility-links a.login-link:focus-visible {
-  background: var(--hig-tint-bg-hover);
-  color: var(--hig-accent);
+  background: var(--color-tint-2);
+  color: var(--color-ink);
 }
 .nav .utility-links a.login-link:active {
-  background: var(--hig-tint-bg-pressed);
+  background: var(--color-tint-3);
 }
 
 /* タグ：tinted（淡い色）。枠線は使わない */
@@ -1206,8 +1187,8 @@ form.search-form button.btn,
   min-height: 44px;
   padding: 0 16px;
   border: 0;
-  background: var(--hig-tint-bg);
-  color: var(--hig-accent);
+  background: var(--color-tint-1);
+  color: var(--color-ink);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -1218,14 +1199,14 @@ form.search-form button.btn,
   opacity: 0.6;
 }
 .tag-cloud a:hover {
-  background: var(--hig-tint-bg-hover);
-  color: var(--hig-accent);
+  background: var(--color-tint-2);
+  color: var(--color-ink);
 }
 .tag-cloud a:hover::before {
   color: inherit;
 }
 .tag-cloud a:active {
-  background: var(--hig-tint-bg-pressed);
+  background: var(--color-tint-3);
 }
 
 /* 検索ボタン：filled */
@@ -1246,7 +1227,7 @@ form.search-form button.btn {
 }
 .slider-control:hover {
   background: rgba(255, 255, 255, 0.95);
-  color: var(--hig-accent);
+  color: var(--color-ink);
 }
 .slider-control:active {
   background: rgba(255, 255, 255, 0.7);
@@ -1318,7 +1299,7 @@ form.search-form button.btn,
 
 /* 右上：掲載について＝黒、編集ログイン＝青（どちらも塗り） */
 .nav .utility-links a.login-link {
-  background: var(--hig-accent);
+  background: var(--color-ink);
   color: #fff;
 }
 .nav .utility-links a.login-link:hover,
@@ -1333,34 +1314,34 @@ form.search-form button.btn,
 
 /* 補助ボタン：白地＋青枠＋青文字 */
 .btn.alt {
-  border: 1px solid var(--hig-accent);
+  border: 1px solid var(--color-ink);
   background: #fff;
-  color: var(--hig-accent);
+  color: var(--color-ink);
 }
 .btn.alt:hover {
-  background: var(--hig-accent);
+  background: var(--color-ink);
   color: #fff;
 }
 .btn.alt:active {
-  background: var(--hig-accent-pressed);
+  background: var(--color-ink-pressed);
   color: #fff;
 }
 
 /* タグ：白地＋青枠＋青文字、ホバーで青塗り */
 .tag-cloud a {
-  border: 1px solid var(--hig-accent);
+  border: 1px solid var(--color-ink);
   background: #fff;
-  color: var(--hig-accent);
+  color: var(--color-ink);
 }
 .tag-cloud a::before {
   content: none;
 }
 .tag-cloud a:hover {
-  background: var(--hig-accent);
+  background: var(--color-ink);
   color: #fff;
 }
 .tag-cloud a:active {
-  background: var(--hig-accent-pressed);
+  background: var(--color-ink-pressed);
   color: #fff;
 }
 
@@ -1384,7 +1365,7 @@ form.filters.search-form,
 
 /* ===== フッター（多列） ===== */
 .site-footer {
-  border-top: 1px solid var(--tbiz-line, #dde3e9);
+  border-top: 1px solid var(--color-line, #dde3e9);
   padding: 56px 0 40px;
   margin-top: 40px;
   color: #1a1a1a;
@@ -1754,7 +1735,7 @@ form.filters.search-form,
     gap: 0;
     margin: 12px 0 0;
     padding: 0;
-    border-top: 1px solid var(--tbiz-line, #dde3e9);
+    border-top: 1px solid var(--color-line, #dde3e9);
     border-bottom: 0;
     overflow: visible;
     white-space: normal;
@@ -1764,7 +1745,7 @@ form.filters.search-form,
   .js .nav .navlinks.is-open a {
     min-height: 52px;
     padding: 0 4px;
-    border-bottom: 1px solid var(--tbiz-line, #dde3e9);
+    border-bottom: 1px solid var(--color-line, #dde3e9);
     justify-content: flex-start;
     gap: 10px;
   }
@@ -1869,7 +1850,7 @@ form.filters.search-form,
     padding: 0 16px 20px;
     background: #fff;
     border: 0;
-    border-top: 1px solid var(--tbiz-line, #dde3e9);
+    border-top: 1px solid var(--color-line, #dde3e9);
     border-radius: 0;
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
   }
@@ -2015,7 +1996,7 @@ form.filters.search-form,
     justify-content: space-between;
     gap: 24px;
     padding: 0;
-    border-bottom: 1px solid var(--tbiz-line, #dde3e9);
+    border-bottom: 1px solid var(--color-line, #dde3e9);
   }
   header.nav .brand-row {
     flex: none;
@@ -2051,8 +2032,8 @@ form.filters.search-form,
 }
 /* ヘッダーにも本文と同じ左右の余白を付ける（全幅共通） */
 header.nav {
-  padding-left: var(--safe-inline, 16px);
-  padding-right: var(--safe-inline-end, 16px);
+  padding-left: var(--gutter-start, 16px);
+  padding-right: var(--gutter-end, 16px);
 }
 /* 1行ヘッダー：メニューはサイト名の右に左寄せ、SNSアイコンだけ右端 */
 @media (min-width: 960px) {
@@ -2864,9 +2845,6 @@ html {
 /* ==========================================================================
    編集画面だけ：角の取れた、洗練されたボタン
    ========================================================================== */
-.admin-body {
-  --ab-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-}
 .admin-body .btn,
 .admin-body button.btn,
 .admin-body input[type="file"]::file-selector-button {
@@ -2886,11 +2864,11 @@ html {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   transition:
-    background-color 0.18s var(--ab-ease),
-    color 0.18s var(--ab-ease),
-    border-color 0.18s var(--ab-ease),
-    box-shadow 0.18s var(--ab-ease),
-    transform 0.12s var(--ab-ease);
+    background-color 0.18s var(--ease-standard),
+    color 0.18s var(--ease-standard),
+    border-color 0.18s var(--ease-standard),
+    box-shadow 0.18s var(--ease-standard),
+    transform 0.12s var(--ease-standard);
 }
 .admin-body .btn:hover {
   background: #2b2b2b;
@@ -2973,9 +2951,9 @@ html {
   font-size: 14px;
   font-weight: 600;
   transition:
-    background-color 0.18s var(--ab-ease),
-    color 0.18s var(--ab-ease),
-    box-shadow 0.18s var(--ab-ease);
+    background-color 0.18s var(--ease-standard),
+    color 0.18s var(--ease-standard),
+    box-shadow 0.18s var(--ease-standard);
 }
 .admin-body .admin-tabs a:hover {
   background: rgba(255, 255, 255, 0.6);
@@ -3948,29 +3926,24 @@ form.filters.search-form:is(
 
 /* ===== 差し色（紺色）：使う場所を絞って少しだけ ===== */
 /* 線・文字は紺、ラベル背景とマーカーは薄い紺 */
-:root {
-  --tbiz-accent: #1f3a6e;
-  --tbiz-accent-text: #1f3a6e;
-  --tbiz-accent-soft: #e2e8f3;
-}
 /* メニュー：今いるページの下線（スマホは左の線） */
 .nav .navlinks a[aria-current="page"]::after {
-  background: var(--tbiz-accent);
+  background: var(--color-accent);
 }
 @media (max-width: 800px) {
   .js .nav .navlinks.is-open a[aria-current="page"] {
-    box-shadow: inset 3px 0 0 var(--tbiz-accent);
+    box-shadow: inset 3px 0 0 var(--color-accent);
   }
 }
 /* スライドの進行バー */
 .slider-dot::after {
-  background: var(--tbiz-accent);
+  background: var(--color-accent);
 }
 /* 記事カード：記事タイプの文字と、業界・コンテンツのラベル */
 .post-card .card-meta .card-type,
 .card-meta .card-type,
 .feature-card-body .eyebrow {
-  color: var(--tbiz-accent-text) !important;
+  color: var(--color-accent) !important;
 }
 .chip-industry,
 .post-card .chip.chip-industry,
@@ -3978,13 +3951,13 @@ form.filters.search-form:is(
 .feature-meta .pill {
   padding: 3px 8px;
   border-radius: 4px;
-  background: var(--tbiz-accent-soft);
-  color: var(--tbiz-accent-text);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
   font-weight: 600;
 }
 /* 紹介文の最後の行にマーカー */
 .intro-mark {
-  background: linear-gradient(transparent 60%, var(--tbiz-accent-soft) 60%);
+  background: linear-gradient(transparent 60%, var(--color-accent-soft) 60%);
   padding: 0 2px;
 }
 /* 記事を選んだとき（ホバー・キーボード選択・タップ）にタイトルを差し色に */
@@ -3994,13 +3967,13 @@ form.filters.search-form:is(
 .feature-card:hover h3,
 .feature-card:focus-visible h3,
 .feature-card.is-touched h3 {
-  color: var(--tbiz-accent-text);
+  color: var(--color-accent);
   transition: color 0.15s ease;
 }
 /* 「すべて見る →」 */
 .more-link-pc,
 .more-link-sp {
-  color: var(--tbiz-accent-text);
+  color: var(--color-accent);
 }
 
 /* ===== ボタン：基本は黒、押すと白（黒い文字と黒いふち）に反転 ===== */
@@ -4048,7 +4021,7 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   overflow: hidden;
 }
 .post-card .thumb img {
-  transition: transform 0.4s var(--tbiz-ease);
+  transition: transform 0.4s var(--ease-out);
 }
 .card.post-card:hover .thumb img,
 .card.post-card:focus-within .thumb img {
@@ -4787,7 +4760,7 @@ form.filters.search-form {
   transform-origin: left center;
 }
 .intro-mark {
-  background: linear-gradient(transparent 60%, var(--tbiz-accent-soft) 60%) no-repeat 0 0 / 100% 100%;
+  background: linear-gradient(transparent 60%, var(--color-accent-soft) 60%) no-repeat 0 0 / 100% 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
   /* 1. 写真：右から幕が開くように */
@@ -5326,7 +5299,7 @@ form.filters.search-form {
     color: #111;
   }
   header.nav .navlinks .nav-pills a[aria-current="page"] {
-    background: var(--tbiz-accent);
+    background: var(--color-accent);
     color: #fff;
   }
   header.nav .navlinks .nav-pills a:focus-visible {
@@ -5456,7 +5429,7 @@ main .page:has(.about-page) {
   margin: 0 0 56px;
   font-size: 14px;
   letter-spacing: 0.08em;
-  color: var(--tbiz-accent);
+  color: var(--color-accent);
 }
 .about-title {
   display: flex;
@@ -5680,11 +5653,11 @@ main .page:has(.about-page) {
 }
 /* About の写真を画面の右端まで（本文の枠 .shell：最大1180px＋左右の余白に合わせる） */
 .about-hero-photo {
-  margin-right: calc((100vw - min(100vw, 1180px)) / -2 - var(--safe-inline-end, 16px));
+  margin-right: calc((100vw - min(100vw, 1180px)) / -2 - var(--gutter-end, 16px));
 }
 @media (max-width: 900px) {
   .about-hero-photo {
-    margin: 0 calc(-1 * var(--safe-inline-end, 16px)) 0 calc(-1 * var(--safe-inline, 16px));
+    margin: 0 calc(-1 * var(--gutter-end, 16px)) 0 calc(-1 * var(--gutter-start, 16px));
   }
 }
 
@@ -6067,11 +6040,6 @@ header.nav .navlinks .nav-pills a .np-en,
 }
 
 /* ===== 紺色の差し色をやめる（黒とグレーに置き換え） ===== */
-:root {
-  --tbiz-accent: #111;
-  --tbiz-accent-text: #111;
-  --tbiz-accent-soft: #e6e7ea;
-}
 /* 記事タイプの文字は、黒の本文と区別できるよう少しグレーに */
 .card-meta .card-type,
 .post-card .card-meta .card-type,
@@ -6400,7 +6368,7 @@ header.nav .navlinks .nav-pills a .np-en,
   align-items: center;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 40px var(--safe-inline-end, 22px) 56px var(--safe-inline, 22px);
+  padding: 40px var(--gutter-end, 22px) 56px var(--gutter-start, 22px);
 }
 .th-copy {
   display: flex;
@@ -6637,7 +6605,7 @@ header.nav .navlinks .nav-pills a .np-en,
   z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 var(--safe-inline-end, 22px) 0 var(--safe-inline, 22px);
+  padding: 0 var(--gutter-end, 22px) 0 var(--gutter-start, 22px);
   font-size: 12.5px;
   line-height: 1.4;
   letter-spacing: 0.06em;

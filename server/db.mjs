@@ -112,6 +112,19 @@ export function cleanGallery(list) {
     .slice(0, 12)
     .map((p) => ({ url: p.url, alt: String(p.alt || "").slice(0, 80) }));
 }
+// 著者一覧：写真（保存済み画像のみ）・名前・所属・ひとこと・note（https のみ）
+export function cleanAuthors(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((a) => a && typeof a === "object" && String(a.name || "").trim())
+    .slice(0, 50)
+    .map((a) => ({
+      url: typeof a.url === "string" && GALLERY_PATH.test(a.url) ? a.url : "",
+      name: String(a.name || "").trim().slice(0, 40),
+      role: String(a.role || "").trim().slice(0, 60),
+      bio: String(a.bio || "").trim().slice(0, 200),
+      noteUrl: /^https:\/\/[^\s"'<>]+$/.test(String(a.noteUrl || "")) ? String(a.noteUrl).slice(0, 300) : "",
+    }));
+}
 // 新歓ページのメンバー紹介：写真（保存済み画像のみ）・吹き出し（入った理由）・タグ
 export function cleanShinkanMembers(list) {
   return (Array.isArray(list) ? list : [])
@@ -200,6 +213,7 @@ export function publicSettings(s) {
     googleForms: cleanForms(s.googleForms),
     gallery: cleanGallery(s.gallery),
     shinkanMembers: cleanShinkanMembers(s.shinkanMembers),
+    authors: cleanAuthors(s.authors),
   };
 }
 export function mapArticle(a) {

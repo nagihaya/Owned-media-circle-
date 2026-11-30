@@ -490,6 +490,80 @@
     ),
   );
   loadMembers().catch((e) => message("#membersStatus", e.message, true));
+  // ===== 著者一覧：写真・名前・所属・ひとこと・note のリンク =====
+  let authors = [];
+  function renderAuthors() {
+    $("#authorList").innerHTML = authors.length
+      ? authors
+          .map(
+            (a, i) =>
+              `<li class="member-admin-item">${a.url ? `<img src="${h(a.url)}" alt="">` : '<span class="member-admin-noimg">写真なし</span>'}<div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}人目</span><label>写真（JPEG/PNG/WebP・8MB以内）<input type="file" accept="image/jpeg,image/png,image/webp" data-aphoto="${i}"></label><label>名前（必須・40文字まで）<input data-aname="${i}" maxlength="40" value="${h(a.name || "")}" placeholder="例：山田 太郎"></label><label>所属・学年（60文字まで）<input data-arole="${i}" maxlength="60" value="${h(a.role || "")}" placeholder="例：経営学部 2年／インタビュー担当"></label><label>ひとこと（200文字まで）<textarea data-abio="${i}" maxlength="200" rows="3" placeholder="例：企業の方の話を、学生に届く言葉で書いています。">${h(a.bio || "")}</textarea></label><label>note のURL（任意・https から）<input data-anote="${i}" maxlength="300" value="${h(a.noteUrl || "")}" placeholder="https://note.com/..."></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-amove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-amove="${i}" data-dir="1" ${i === authors.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-aremove="${i}">削除</button></div></div></li>`,
+          )
+          .join("")
+      : '<li class="gallery-admin-empty">著者はまだいません。</li>';
+  }
+  async function loadAuthors() {
+    const s = await api("/api/admin/settings");
+    authors = Array.isArray(s.authors) ? s.authors.map((a) => ({ ...a })) : [];
+    renderAuthors();
+  }
+  $("#authorList").addEventListener("input", (e) => {
+    const t = e.target, d = t.dataset;
+    for (const [k, f] of [["aname", "name"], ["arole", "role"], ["abio", "bio"], ["anote", "noteUrl"]])
+      if (d[k] !== undefined) authors[Number(d[k])][f] = t.value;
+  });
+  $("#authorList").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.aphoto === undefined || !t.files[0]) return;
+    const i = Number(t.dataset.aphoto);
+    action(
+      t,
+      async () => {
+        message("#authorsStatus", "写真をアップロード中…");
+        authors[i].url = await upload(t.files[0]);
+        renderAuthors();
+        message("#authorsStatus", "写真を追加しました。「著者一覧を保存」で公開されます。");
+      },
+      "#authorsStatus",
+    );
+  });
+  $("#authorList").addEventListener("click", (e) => {
+    const mv = e.target.closest("[data-amove]");
+    if (mv) {
+      const i = Number(mv.dataset.amove), j = i + Number(mv.dataset.dir);
+      if (j < 0 || j >= authors.length) return;
+      [authors[i], authors[j]] = [authors[j], authors[i]];
+      return renderAuthors();
+    }
+    const rm = e.target.closest("[data-aremove]");
+    if (rm) {
+      authors.splice(Number(rm.dataset.aremove), 1);
+      renderAuthors();
+    }
+  });
+  $("#addAuthor").addEventListener("click", () => {
+    if (authors.length >= 50) return message("#authorsStatus", "著者は50人までです。", true);
+    authors.push({ url: "", name: "", role: "", bio: "", noteUrl: "" });
+    renderAuthors();
+    document.querySelector(`[data-aname="${authors.length - 1}"]`)?.focus();
+  });
+  $("#saveAuthors").addEventListener("click", (e) =>
+    action(
+      e.currentTarget,
+      async () => {
+        const list = authors.map((a) => ({ url: a.url || "", name: (a.name || "").trim(), role: (a.role || "").trim(), bio: (a.bio || "").trim(), noteUrl: (a.noteUrl || "").trim() }));
+        const n = list.findIndex((a) => !a.name);
+        if (n >= 0) throw new Error(`${n + 1}人目の名前を入れてください。`);
+        const bad = list.findIndex((a) => a.noteUrl && !/^https:\/\//.test(a.noteUrl));
+        if (bad >= 0) throw new Error(`${bad + 1}人目の note のURLは https:// から入れてください。`);
+        await api("/api/admin/authors", { method: "PUT", body: { authors: list } });
+        await loadSettings();
+        message("#authorsStatus", "保存しました。著者一覧ページの再読み込みで確認できます。");
+      },
+      "#authorsStatus",
+    ),
+  );
+  loadAuthors().catch((e) => message("#authorsStatus", e.message, true));
   $("#logoForm").addEventListener("submit", (e) => {
     e.preventDefault();
     action(

@@ -338,6 +338,40 @@ admin.put("/shinkan-members", async (req, res) => {
     });
   res.json({ ok: true });
 });
+// 著者一覧（50人まで、並び順どおり）
+admin.put("/authors", async (req, res) => {
+  const { authors } = z
+    .object({
+      authors: z
+        .array(
+          z
+            .object({
+              url: z.string().regex(MEDIA_PATH).max(768).or(z.literal("")),
+              name: z.string().trim().min(1).max(40),
+              role: z.string().trim().max(60).default(""),
+              bio: z.string().trim().max(200).default(""),
+              noteUrl: z.string().trim().regex(/^https:\/\/[^\s"'<>]+$/).max(300).or(z.literal("")).default(""),
+            })
+            .strict(),
+        )
+        .max(50),
+    })
+    .strict()
+    .parse(req.body);
+  const [row] = await query(
+    "SELECT data,revision FROM site_settings WHERE id=1",
+  );
+  const data = typeof row.data === "string" ? JSON.parse(row.data) : row.data;
+  const r = await query(
+    "UPDATE site_settings SET data=?,revision=revision+1 WHERE id=1 AND revision=?",
+    [JSON.stringify({ ...data, authors }), row.revision],
+  );
+  if (!r.affectedRows)
+    return res.status(409).json({
+      error: "別の編集者が同時に更新しました。もう一度保存してください。",
+    });
+  res.json({ ok: true });
+});
 // トップのギャラリー（活動写真の帯）。12枚まで、並び順どおりに保存する
 const GALLERY_MAX = 12;
 admin.put("/gallery", async (req, res) => {

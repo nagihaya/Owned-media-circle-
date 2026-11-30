@@ -34,6 +34,7 @@ Node.js 24 / Express 5 / EJS / mysql2 のサーバー描画です。
 | `server/rss.mjs` | note RSSの取り込み・重複防止・タグ推定 |
 | `server/google-forms.mjs` | GoogleフォームURLの検証と表示 |
 | `views/` / `public/` | 画面テンプレート・CSS・ブラウザ側JS（デザインの正） |
+| `public/tokens.css` / `public/site.css` / `public/shinkan.css` | デザイントークン（色・文字サイズなどの定義はここだけ）／サイト共通のスタイル／新歓ページのスタイル |
 | `migrations/` | 追加型のDB初期化（再実行しても編集内容を初期値に戻さない） |
 | `test/` | 自動チェックと単体テスト |
 
@@ -85,6 +86,14 @@ npm test
 ```
 
 `npm run check` は構文・テンプレート・未定義変数・公開ファイルへの秘密混入、`npm test` は日付・URL・権限・Googleフォーム・Googleログインのトークン検証・定期実行の合言葉を確認します。ローカルでの起動方法は SETUP.md の末尾にあります。
+
+### CSSを変更するときのルール
+
+1. 色・文字サイズ・余白・角丸・影・イージングは `public/tokens.css` の変数（`var(--color-*)` など）を使い、他のCSSに色の値を直接書かない。
+2. 新しい値が必要なときは、まず既存のトークンで足りるか確認し、足りなければ tokens.css に役割名で追加する（`:root` を他のファイルに新しく作らない）。
+3. 前の指定を打ち消すために、ファイルの末尾へ上書きを足さない。元の指定そのものを直す。
+4. `!important` は使わない。どうしても必要なときは、理由をそのすぐ上にコメントで書く。
+5. 読み込み順は `tokens.css` → `site.css`（新歓は `tokens.css` → `shinkan.css`）。動きを減らす設定・`:focus-visible`・スキップリンクのスタイルは消さない。
 
 ## 確認結果（2026-10-30）
 

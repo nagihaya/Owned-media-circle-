@@ -86,7 +86,7 @@ if (menuToggle && mainNav) {
 document.addEventListener(
   "touchstart",
   (e) => {
-    const card = e.target.closest?.(".post-card, .feature-card");
+    const card = e.target.closest?.(".post-card");
     if (!card) return;
     card.classList.add("is-touched");
     setTimeout(() => card.classList.remove("is-touched"), 600);
@@ -333,12 +333,12 @@ if (
 ) {
   const { animate, inView } = window.Motion;
   const targets = document.querySelectorAll(
-    "main .section-title, main .page-intro h1, .post-card, .feature, .feature-card, .cta, .quick-search, .site-footer-brand, .site-footer-col",
+    "main .section-title, main .page-intro h1, .post-card",
   );
   targets.forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
     const siblings = el.parentElement ? [...el.parentElement.children] : [];
-    const delay = el.matches(".post-card, .feature-card, .site-footer-col")
+    const delay = el.matches(".post-card")
       ? (siblings.indexOf(el) % 3) * 0.08
       : 0;
     el.style.opacity = "0";
@@ -442,7 +442,7 @@ if (
 ) {
   // 丸いカーソルを出す場所：記事カード、リンク付きのスライド、Join Our Circle
   const CURSOR_TARGETS =
-    ".post-card:not(.post-card-placeholder), .feature-card, .hero-slider a.slide-inner, .join-band[data-href]";
+    ".post-card:not(.post-card-placeholder), .join-band[data-href]";
   const dot = document.createElement("div");
   dot.className = "cursor-follow";
   dot.setAttribute("aria-hidden", "true");

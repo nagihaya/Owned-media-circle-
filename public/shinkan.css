@@ -1060,7 +1060,7 @@ body.sk {
 .sk-title {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: clamp(72px, 13vw, 168px);
+  font-size: clamp(52px, 9vw, 112px);
   line-height: 0.95;
   letter-spacing: 0;
 }
@@ -1079,7 +1079,7 @@ body.sk {
 }
 @media (max-width: 600px) {
   .sk-title {
-    font-size: clamp(60px, 18vw, 88px);
+    font-size: clamp(44px, 13vw, 60px);
   }
   .sk-soon {
     font-size: var(--fs-lg);

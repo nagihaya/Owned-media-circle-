@@ -19,11 +19,62 @@
   --color-paper: #fff; /* 白い面 */
   --color-danger: #c62828; /* エラー */
   --color-danger-soft: #f0c4c4; /* エラーの薄い面 */
+  --color-focus: #1d6f88; /* キーボード操作時の枠 */
+  --color-surface-glass: rgba(241, 242, 244, 0.92); /* 半透明の面（メニュー） */
 
   /* 黒を重ねる半透明（押したときの面など） */
   --color-tint-1: rgba(0, 0, 0, 0.1);
   --color-tint-2: rgba(0, 0, 0, 0.16);
   --color-tint-3: rgba(0, 0, 0, 0.24);
+
+  /* 黒を重ねる半透明（影・写真の上の膜） */
+  --color-shade-1: rgba(0, 0, 0, 0.06);
+  --color-shade-2: rgba(0, 0, 0, 0.12);
+  --color-shade-3: rgba(0, 0, 0, 0.18);
+  --color-shade-4: rgba(0, 0, 0, 0.3);
+  --color-shade-5: rgba(0, 0, 0, 0.42);
+  --color-shade-6: rgba(0, 0, 0, 0.55);
+  --color-shade-7: rgba(0, 0, 0, 0.7);
+
+  /* 白を重ねる半透明（暗い面・写真の上の文字や線） */
+  --color-highlight-1: rgba(255, 255, 255, 0.06);
+  --color-highlight-2: rgba(255, 255, 255, 0.16);
+  --color-highlight-3: rgba(255, 255, 255, 0.3);
+  --color-highlight-4: rgba(255, 255, 255, 0.5);
+  --color-highlight-5: rgba(255, 255, 255, 0.6);
+  --color-highlight-6: rgba(255, 255, 255, 0.75);
+  --color-highlight-7: rgba(255, 255, 255, 0.85);
+  --color-highlight-8: rgba(255, 255, 255, 0.95);
+
+  /* ---------- 色：新歓ページ（カラフルな配色。新歓ページだけで使う） ---------- */
+  --sk-ink: #0b1022;
+  --sk-red: #e5484d;
+  --sk-blue: #2f5bd8;
+  --sk-yellow: #f2b705;
+  --sk-green: #12a26b;
+  --sk-purple: #8e5bd8;
+  --sk-orange: #ff7a1a;
+  /* メンバーカードの枠（9色を順番に） */
+  --sk-card-pink: #e9367a;
+  --sk-card-green: #4fb286;
+  --sk-card-blue: #3d9be9;
+  --sk-card-yellow: #fbb024;
+  --sk-card-purple: #8b5be6;
+  --sk-card-cyan: #2ccfcf;
+  --sk-card-orange: #f97a16;
+  --sk-card-lime: #12c35b;
+  --sk-card-coral: #ff6b73;
+  /* メンバーカードの吹き出し */
+  --sk-bubble-cyan: #5ee6e0;
+  --sk-bubble-lilac: #c9a7ff;
+  --sk-bubble-lime: #8fe56b;
+  --sk-bubble-yellow: #ffe14d;
+  --sk-bubble-blue: #9fc3ff;
+  /* 見出しのグラデーション・フッターの面 */
+  --sk-grad-peach: #ffb38f;
+  --sk-grad-blue: #8fb4ff;
+  --sk-grad-mint: #6be3b4;
+  --sk-cream: #fff4c4;
 
   /* ---------- 文字 ---------- */
   --font-ui:

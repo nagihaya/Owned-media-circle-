@@ -97,7 +97,6 @@ button {
 
 .thumb {
   aspect-ratio: 16/9;
-  background: linear-gradient(135deg, var(--color-surface-2), #6f8c89);
   position: relative;
   overflow: hidden;
 }
@@ -1100,15 +1099,6 @@ body {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
-@keyframes slider-progress {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-slider.is-playing .slider-dot.is-active::after {
     animation: none;
@@ -4306,23 +4296,6 @@ main .page:has(.about-page) {
   height: 1px;
 }
 
-@keyframes intro-orb-red {
-  50% {
-    transform: translate(180px, 120px) scale(1.12);
-  }
-  100% {
-    transform: translate(60px, 260px) scale(0.92);
-  }
-}
-@keyframes intro-orb-blue {
-  50% {
-    transform: translate(-160px, -180px) scale(0.9);
-  }
-  100% {
-    transform: translate(120px, -80px) scale(1.15);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .intro-band.intro-split::before,
   .intro-band.intro-split::after {
@@ -4330,23 +4303,6 @@ main .page:has(.about-page) {
   }
 }
 
-@keyframes intro-orb-blue {
-  50% {
-    transform: translate(-140px, -120px) scale(0.92);
-  }
-  100% {
-    transform: translate(140px, -40px) scale(1.08);
-  }
-}
-
-@keyframes intro-dot-drift {
-  50% {
-    transform: translate(calc(var(--dx) * -0.6), calc(var(--dy) * 0.8)) scale(1.25);
-  }
-  to {
-    transform: translate(var(--dx), var(--dy)) scale(0.9);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .intro-dot {
     animation: none;
@@ -4438,26 +4394,7 @@ header.nav .navlinks .nav-pills a .np-en,
   color: var(--color-ink-pressed);
 }
 
-@keyframes intro-shape-drift {
-  50% {
-    transform: translate(calc(var(--dx) * -0.6), calc(var(--dy) * 0.7)) rotate(calc(var(--rot) * 0.5)) scale(1.2);
-  }
-  to {
-    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.9);
-  }
-}
 /* 可塑性：丸 ↔ 角丸の四角 ↔ やわらかい不定形 を行き来する */
-@keyframes intro-shape-morph {
-  33% {
-    border-radius: 18%;
-  }
-  66% {
-    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-  }
-  to {
-    border-radius: 50%;
-  }
-}
 /* 写真：ぼやけた状態から、ピントが合うように現れる（以前の幕が開く動きの代わり） */
 @media (prefers-reduced-motion: no-preference) {
   .intro-split .intro-photo {
@@ -4492,14 +4429,6 @@ header.nav .navlinks .nav-pills a .np-en,
   }
 }
 
-@keyframes deco-breathe {
-  50% {
-    transform: translateY(-10px) rotate(12deg) scale(1.06);
-  }
-  to {
-    transform: translateY(6px) rotate(-8deg) scale(0.96);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   /* !important：動きを減らす設定のとき、要素ごとのアニメーション指定よりも優先して止めるため */
   .deco-shape,

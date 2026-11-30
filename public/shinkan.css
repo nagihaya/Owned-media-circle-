@@ -32,11 +32,6 @@ body.sk {
   z-index: -1;
 }
 
-@keyframes sk-float {
-  to {
-    transform: translate(8vmax, 6vmax) scale(1.08);
-  }
-}
 .sk-hero {
   width: min(100%, 880px);
 }
@@ -86,11 +81,6 @@ body.sk {
   animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
 }
 
-@keyframes sk-pulse {
-  to {
-    box-shadow: 0 0 0 12px rgba(107, 227, 180, 0);
-  }
-}
 .sk-text {
   margin: 0 0 var(--space-7);
   max-width: 36em;
@@ -400,12 +390,6 @@ body.sk {
   outline-offset: -3px;
 }
 
-@keyframes skv-flow {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (max-width: 600px) {
 
   .skv-head {
@@ -489,11 +473,6 @@ body.sk {
   color: var(--color-accent);
 }
 
-@keyframes sk-pulse {
-  to {
-    box-shadow: 0 0 0 12px rgba(18, 162, 107, 0);
-  }
-}
 .sk-text {
   color: var(--color-ink-pressed);
 }

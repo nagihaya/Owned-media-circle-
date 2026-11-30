@@ -4821,7 +4821,8 @@ main .section-title.section-title-en {
   /* 横は画面いっぱい、縦は画面の6割ほど（文字が多いときは文字に合わせて伸びる） */
   min-height: clamp(440px, 62svh, 620px);
   margin: 0 calc(50% - 50vw);
-  padding: var(--space-6) 0;
+  /* 下は右下の新歓ボタン（高さ64px）の分をあけて、中身と重ならないようにする */
+  padding: var(--space-6) 0 calc(var(--space-8) + var(--space-7));
   overflow: hidden;
   background: var(--color-accent);
   color: var(--color-paper);
@@ -4856,21 +4857,21 @@ main .section-title.section-title-en {
   padding: 0 var(--space-5);
   text-align: center;
 }
-.hx-en {
+/* キャッチコピー：ヒーローのいちばん大きな見出し。改行どおりに並べ、マーカーは白の半透明の帯 */
+.hx-catch {
   margin: 0;
-  font-size: clamp(40px, 6.4vw, 96px);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  text-shadow: 0 2px 24px var(--color-shade-3);
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 20px var(--color-shade-4);
 }
-.hx-ja {
-  margin: 0;
-  font-size: clamp(var(--fs-xl), 2.4vw, 30px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-shadow: 0 1px 12px var(--color-shade-4);
+.hx-line {
+  display: block;
+}
+.hx-mark {
+  padding: 0 0.08em;
+  background: linear-gradient(transparent 64%, var(--color-highlight-3) 64%);
 }
 /* 写真の上の小さな一文（下線付き）と説明文 */
 .hx-label {
@@ -4976,22 +4977,21 @@ body .ab.ab.hx-more:focus-visible {
   outline: 3px solid var(--color-paper);
   outline-offset: 4px;
 }
-/* 読み込み時：小さな一文・見出し → ひとこと → 説明文 → ボタンの順にふわっと */
+/* 読み込み時：小さな一文 → キャッチコピー → 説明文 → ボタンの順にふわっと */
 @media (prefers-reduced-motion: no-preference) {
   /* 表示中の写真はゆっくり寄る */
   .hx-photo.is-on {
     animation: hx-zoom 7.5s ease-out both;
   }
   .hx-label,
-  .hx-en,
-  .hx-ja,
+  .hx-catch,
   .hx-body,
   .hx-more,
   .hx-badge {
     animation: hx-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .hx-ja {
-    animation-delay: 0.2s;
+  .hx-catch {
+    animation-delay: 0.1s;
   }
   .hx-body {
     animation-delay: 0.3s;
@@ -5015,17 +5015,15 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 @media (max-width: 767px) {
-  /* スマホ：右下のボタンは、写真の下端をまたぐ SCROLL の上に置く */
   .hx {
     min-height: clamp(420px, 70svh, 600px);
     place-items: center;
-    padding-bottom: 136px;
+    padding-bottom: 88px;
   }
   .hx-copy {
     gap: var(--space-3);
   }
   .hx-badge {
-    bottom: var(--space-8);
     height: 54px;
     font-size: var(--fs-md);
   }
@@ -5138,69 +5136,10 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 
-/* ヒーロー：「T-Bizとは？」の下の「SCROLL」と下向きの矢印（押すと次の紹介文へ） */
-/* SCROLL：写真の下端をまたいで置く（文字と矢印の上半分は写真の上、下半分は白い背景の上）。
-   重なった背景に合わせて色が反転するので、写真の上では白、白い背景の上では黒に見える */
-.hx-scroll-wrap {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  height: 0;
-  /* 重なった背景（写真・白い背景）と混ぜて色を反転させる。z-index で重なりの層を作るので、この要素に付ける */
-  mix-blend-mode: difference;
-}
-.hx-scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  transform: translateY(-50%);
-  color: var(--color-paper);
-  text-decoration: none;
-}
-.hx-scroll-word {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  padding-left: 0.3em;
-}
-.hx-scroll-arrow {
-  flex: none;
-  width: 18px;
-  height: 72px;
-}
-.hx-scroll:focus-visible {
-  outline: 2px solid var(--color-paper);
-  outline-offset: 4px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hx-scroll-arrow {
-    animation: hx-scroll-bob 1.8s ease-in-out 1.3s infinite;
-  }
-}
-@keyframes hx-scroll-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-}
-@media (max-width: 767px) {
-  .hx-scroll-arrow {
-    height: 56px;
-  }
-}
-
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
 /* 本文より一回り狭くして中央に寄せ、欄全体を枠で囲む */
 .qn {
-  /* 写真の下端をまたぐ SCROLL の矢印の分だけ、上をあける */
-  padding-top: var(--space-8);
+  padding-top: var(--space-7);
 }
 .qn-panel {
   max-width: var(--layout-narrow);
@@ -5296,7 +5235,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 @media (max-width: 767px) {
   .qn {
-    padding-top: var(--space-8);
+    padding-top: var(--space-6);
   }
   .qn-panel {
     padding: var(--space-4) var(--space-4) var(--space-3);

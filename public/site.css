@@ -2467,22 +2467,9 @@ html {
   }
 }
 
-/* ===== スライドショー下の紹介ブロック ===== */
-.intro-band {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-line-soft);
-}
-
 .intro-btn:focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
-}
-/* 紹介ブロックの直後のセクションは区切り線を重ねない */
-.intro-band + .section {
-  border-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2710,10 +2697,7 @@ form.filters.search-form:is(
   background: var(--color-accent-soft);
   font-weight: 600;
 }
-/* 紹介文の最後の行にマーカー */
-.intro-mark {
-  padding: 0 2px;
-}
+
 /* 記事を選んだとき（ホバー・キーボード選択・タップ）にタイトルを差し色に */
 .card.post-card:hover h3,
 .card.post-card:focus-within h3,
@@ -3112,21 +3096,6 @@ form.filters.search-form {
   outline-offset: 3px;
 }
 
-.intro-label {
-  margin: 0;
-  padding-bottom: 10px;
-  font-size: 17px;
-  letter-spacing: 0.06em;
-  color: var(--color-accent);
-}
-
-@media (max-width: 800px) {
-
-  .intro-label {
-    font-size: var(--fs-md);
-  }
-
-}
 /* 編集画面：写真のプレビュー */
 .hero-image-preview img {
   display: block;
@@ -3135,22 +3104,6 @@ form.filters.search-form {
   margin: var(--space-2) 0;
 }
 
-.intro-label {
-  position: relative;
-  border-bottom: 0;
-}
-.intro-label::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--color-accent);
-  transform-origin: left center;
-}
-.intro-mark {
-  background: linear-gradient(transparent 60%, var(--color-accent-soft) 60%) no-repeat 0 0 / 100% 100%;
-}
 @media (prefers-reduced-motion: no-preference) {
   /* 1. 写真：右から幕が開くように */
   .intro-split .intro-photo {
@@ -4134,13 +4087,6 @@ main .page:has(.about-page) {
   }
 }
 
-.intro-label {
-  font-weight: 500;
-}
-.intro-label::after {
-  height: 1px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .intro-band.intro-split::before,
   .intro-band.intro-split::after {
@@ -4369,72 +4315,10 @@ header.nav .navlinks .nav-pills a .np-en,
   }
 }
 
-/* =====================================================================
-   トップのヒーロー（.th）：左にコピー（約58%）、右にポラロイド風の写真3枚（約42%）
-   色は新歓ページと同じ（赤 #e5484d の手書き線）。768px 未満はコピー → 写真の縦並び
-   ===================================================================== */
-.intro-band.th {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--color-paper);
-  border-bottom: 0;
-}
-.intro-band.th::before,
-.intro-band.th::after {
-  display: none;
-}
-.th-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 40px var(--gutter-end, 22px) 56px var(--gutter-start, 22px);
-}
-
-.th .intro-label {
-  margin: 0;
-}
-.th-catch {
-  margin: 0;
-  font-size: clamp(44px, 4.8vw, 72px);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--color-accent);
-}
-.th-line {
-  display: block;
-}
-.th-body {
-  margin: 0;
-  max-width: 34em;
-  font-size: var(--fs-lg);
-  letter-spacing: 0.08em;
-  color: var(--color-ink-pressed);
-}
-
 /* PC・タブレット（768px以上）：2カラム */
 
 /* スマホ（767px以下）：コピーを上に、写真3枚は下に小さく横並びで重ねる */
-@media (max-width: 767px) {
-  .th-inner {
-    padding-top: var(--space-5);
-    padding-bottom: 40px;
-    row-gap: 36px;
-  }
 
-  .th-catch {
-    font-size: clamp(var(--fs-3xl), 9vw, 44px);
-  }
-  .th-body {
-    font-size: var(--fs-base);
-    letter-spacing: 0.04em;
-  }
-
-}
 /* 読み込み時の動き：①コピーがふわっと → ②マーカーが左から引かれる → ③写真が時間差で回りながら置かれる */
 @media (prefers-reduced-motion: no-preference) {
   .th-copy {
@@ -4490,14 +4374,6 @@ header.nav .navlinks .nav-pills a .np-en,
   }
 }
 /* キャッチコピーは PC で必ず2行（1行が左の列に収まる大きさに） */
-@media (min-width: 768px) {
-  .th-catch {
-    font-size: clamp(38px, 4.4vw, 66px);
-  }
-  .th-line {
-    white-space: nowrap;
-  }
-}
 
 /* 紹介ブロックの背景：理科大 神楽坂キャンパスから見た景色（坂を上るほど高くなる＝右肩上がりのグラフ） */
 .th-town {
@@ -4513,11 +4389,6 @@ header.nav .navlinks .nav-pills a .np-en,
   display: block;
   width: 100%;
   height: 100%;
-}
-/* 街並みは写真や文字の下に置く（重ねない） */
-.intro-band.th {
-  /* 絵の縦横比（1440×150）に合わせる */
-  --town-h: min(10.42vw, 200px);
 }
 
 /* イラストのキャプション（1行・小さめのグレー） */
@@ -4541,11 +4412,7 @@ header.nav .navlinks .nav-pills a .np-en,
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
-@media (max-width: 767px) {
-  .intro-band.th {
-    --town-h: 76px;
-  }
-}
+
 /* 読み込み時：左の建物から順に、棒グラフのように伸びる */
 @media (prefers-reduced-motion: no-preference) {
   .tt-b {
@@ -4641,29 +4508,11 @@ body .ab.ab:focus-visible {
   }
 }
 
-.th .intro-label {
-  margin-bottom: 44px;
-}
-.th-catch {
-  margin-bottom: 40px;
-  line-height: 1.45;
-}
-.th-body {
-  line-height: 2.2;
-}
 .th .ab {
   margin-top: 52px;
 }
 @media (max-width: 767px) {
-  .th .intro-label {
-    margin-bottom: 30px;
-  }
-  .th-catch {
-    margin-bottom: 28px;
-  }
-  .th-body {
-    line-height: 2.05;
-  }
+
   .th .ab {
     margin-top: 36px;
   }
@@ -4971,6 +4820,8 @@ main .section-title.section-title-en {
   place-items: center;
   min-height: clamp(520px, calc(100svh - 96px), 860px);
   margin: 0 calc(50% - 50vw);
+  /* 中身が多く画面が短いときも、上下に余白を残す */
+  padding-top: var(--space-7);
   overflow: hidden;
   background: var(--color-accent);
   color: var(--color-paper);
@@ -5020,6 +4871,23 @@ main .section-title.section-title-en {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-shadow: 0 1px 12px var(--color-shade-4);
+}
+/* 写真の上の小さな一文（下線付き）と説明文 */
+.hx-label {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-highlight-6);
+  font-size: var(--fs-md);
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 8px var(--color-shade-4);
+}
+.hx-body {
+  max-width: 36em;
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 2;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 10px var(--color-shade-5);
 }
 /* 写真の上のボタンは白い文字と白い線 */
 body .ab.ab.hx-more {
@@ -5108,14 +4976,16 @@ body .ab.ab.hx-more:focus-visible {
   outline: 3px solid var(--color-paper);
   outline-offset: 4px;
 }
-/* 読み込み時：見出し → ひとこと → ボタンの順にふわっと */
+/* 読み込み時：小さな一文・見出し → ひとこと → 説明文 → ボタンの順にふわっと */
 @media (prefers-reduced-motion: no-preference) {
   /* 表示中の写真はゆっくり寄る */
   .hx-photo.is-on {
     animation: hx-zoom 7.5s ease-out both;
   }
+  .hx-label,
   .hx-en,
   .hx-ja,
+  .hx-body,
   .hx-more,
   .hx-badge {
     animation: hx-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -5123,8 +4993,11 @@ body .ab.ab.hx-more:focus-visible {
   .hx-ja {
     animation-delay: 0.2s;
   }
+  .hx-body {
+    animation-delay: 0.3s;
+  }
   .hx-more {
-    animation-delay: 0.35s;
+    animation-delay: 0.4s;
   }
   .hx-badge {
     animation-delay: 0.6s;
@@ -5159,45 +5032,8 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 
-/* ===================== ヒーローの下の紹介文（以前のヒーローの文面） ===================== */
-.intro-band.th.ti .th-inner {
-  max-width: var(--layout-max);
-  padding-top: 112px;
-  padding-bottom: 112px;
-}
-.ti .th-inner {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  align-items: end;
-}
-.ti-left,
-.ti-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.ti .th-catch {
-  margin-bottom: 0;
-}
 /* 本文の幅（--layout-max）の左の列に1行ずつ収まる大きさ */
-@media (min-width: 768px) {
-  .ti .th-catch {
-    font-size: clamp(32px, 3.5vw, 50px);
-  }
-}
-.ti .th-body {
-  margin-bottom: 0;
-}
-@media (min-width: 900px) {
-  .ti .th-inner {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    column-gap: var(--space-8);
-  }
-}
-/* マーカーと表示は、画面に入ってから（JS がなければ最初から表示） */
-.ti .intro-mark {
-  animation: none;
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .js .ti:not(.is-in) .ti-left,
   .js .ti:not(.is-in) .ti-right {
@@ -5212,15 +5048,6 @@ body .ab.ab.hx-more:focus-visible {
   }
   .ti.is-in .intro-mark {
     animation: intro-mark-draw 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.7s both;
-  }
-}
-@media (max-width: 767px) {
-  .intro-band.th.ti .th-inner {
-    padding-top: 72px;
-    padding-bottom: 72px;
-  }
-  .ti .th-inner {
-    gap: 28px;
   }
 }
 

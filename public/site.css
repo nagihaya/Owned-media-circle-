@@ -5365,7 +5365,7 @@ body .ab.ab.hx-more:focus-visible {
    真ん中の1枚を大きく、左右に前後の記事を少し小さくのぞかせる。画像（4:3）の下に太字のタイトルと冒頭文（2行まで）。
    横は画面の端から端まで使う */
 .fs {
-  --fs-slide-w: min(760px, 66vw);
+  --fs-slide-w: min(600px, 52vw);
   --fs-gap: var(--space-6);
   padding: var(--space-8) 0 0;
 }
@@ -5449,7 +5449,7 @@ body .ab.ab.hx-more:focus-visible {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  font-size: clamp(var(--fs-xl), 2.4vw, 32px);
+  font-size: clamp(var(--fs-xl), 1.8vw, var(--fs-2xl));
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.04em;
@@ -5461,7 +5461,7 @@ body .ab.ab.hx-more:focus-visible {
   margin: 0;
   overflow: hidden;
   color: var(--color-ink-pressed);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-base);
   line-height: 1.8;
   letter-spacing: 0.04em;
   -webkit-box-orient: vertical;
@@ -5515,7 +5515,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 @media (max-width: 767px) {
   .fs {
-    --fs-slide-w: 76vw;
+    --fs-slide-w: 68vw;
     padding-top: var(--space-7);
   }
   .fs {

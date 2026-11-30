@@ -97,6 +97,7 @@ export const settingSchema = z
     introText: z.string().trim().max(300).default(""),
     homeStats: z.string().trim().max(1000).default(""),
     homeTimeline: z.string().trim().max(2000).default(""),
+    searchKeywords: z.string().trim().max(400).default(""),
     response: z.string().trim().min(1).max(40),
     contact: z.string().trim().max(240),
     policyDate: z

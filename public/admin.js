@@ -92,6 +92,7 @@
       "introText",
       "homeStats",
       "homeTimeline",
+      "searchKeywords",
       "response",
       "contact",
       "policyDate",

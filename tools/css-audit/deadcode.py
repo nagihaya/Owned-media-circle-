@@ -169,9 +169,17 @@ for k, v in report.items():
 
 
 # ---------- 試しに消す（--apply を付けたときだけ。指定したフォルダの CSS を書き換える） ----------
+def is_a11y(r):
+    """アクセシビリティ上必須のスタイル（決まりにより、判定に関係なく残す）"""
+    ats = " ".join(r["ats"])
+    return ("prefers-reduced-motion" in ats or "prefers-contrast" in ats
+            or "focus-visible" in r["sel"] or "skip-link" in r["sel"])
+
+
 def apply(path, cats):
     text = open(path, encoding="utf-8").read()
     rules, masked = parse(text)
+    rules = [r for r in rules if not is_a11y(r)] if "keep_a11y" in cats else rules
     edits = []  # (開始, 終了, 置き換え文字列)
     for r in rules:
         parts = [p.strip() for p in split_selectors(r["sel"])]

@@ -964,6 +964,7 @@ body.sk {
   font-weight: 700;
   color: var(--color-text-sub);
 }
+/* !important：hidden 属性で隠すとき、カードの display 指定に負けないため（JS がタグの絞り込みで付け外しする） */
 .skm-card[hidden] {
   display: none !important;
 }

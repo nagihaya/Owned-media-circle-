@@ -1,3 +1,4 @@
+/* !important：どの要素に付けても、その要素の position 指定より優先して画面外に置くため（読み上げ専用の定番の指定） */
 .sr-only {
   position: absolute !important;
   width: 1px;
@@ -587,7 +588,7 @@ form.search-form button.btn:hover {
   background: var(--color-ink-pressed);
 }
 .empty-state {
-  border-color: var(--color-line) !important;
+  border-color: var(--color-line);
   border-radius: 14px;
   color: var(--color-text-sub);
 }
@@ -1372,6 +1373,7 @@ header.nav::before {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
+/* !important：hidden 属性で隠すとき、.panel の display 指定に負けないため（JS が hidden を付け外しする） */
 .panel[hidden] {
   display: none !important;
 }
@@ -1645,7 +1647,7 @@ header.nav::before {
 }
 @media (max-width: 800px) {
   .more-link-pc {
-    display: none !important;
+    display: none;
   }
   .more-link-sp {
     display: flex;
@@ -1761,6 +1763,7 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
+/* !important：なめらかスクロール（Lenis）の推奨指定。ブラウザの scroll-behavior と二重に動かないようにする */
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
@@ -1990,6 +1993,7 @@ main .post-card h3 {
 
 /* ===== 絞り込み欄：記事タイプ → キーワード → 業界／コンテンツ → 並べ替え ===== */
 /* 業界はインタビュー、コンテンツは活動記録を選んだときだけ表示する */
+/* !important：hidden 属性で隠すとき、ラベルの display 指定に負けないため（JS が記事の種類に合わせて付け外しする） */
 form.search-form [data-for-type][hidden],
 #articleForm [data-for-type][hidden] {
   display: none !important;
@@ -2030,10 +2034,6 @@ form.filters.search-form:is(
   }
 }
 
-.post-card .card-meta .card-type,
-.card-meta .card-type {
-  color: var(--color-accent) !important;
-}
 .chip-industry,
 .post-card .chip.chip-industry {
   padding: 3px var(--space-2);
@@ -2410,7 +2410,7 @@ main .section-title.section-title-en {
 .gallery-item img,
 .gallery-admin-item,
 .gallery-admin-item img {
-  border-radius: 0 !important;
+  border-radius: 0;
 }
 
 /* ===== 余白を全体的に広く（読みやすさ・高級感のため） ===== */
@@ -3101,8 +3101,9 @@ form.filters.search-form {
 
 /* ===== ヘッダー：帯と線をなくし、メニューの丸い枠だけが独立して浮かぶ ===== */
 header.nav {
-  border-bottom: 0 !important;
+  border-bottom: 0;
 }
+/* !important：スマホでメニューを開いたときの .js .nav .navlinks.is-open（詳細度が高い）の線を消すため */
 header.nav .navlinks {
   border: 0 !important;
 }
@@ -3518,23 +3519,24 @@ main .page:has(.about-page) {
       background-color 0.2s ease,
       color 0.2s ease;
   }
-  /* 開いたとき（マウスを乗せる・キーボードで選ぶ・Menuを押す） */
-  .nav-pills:focus-within a:not([aria-current="page"]),
-  .nav-pills.is-open a:not([aria-current="page"]) {
-    max-width: 180px !important;
-    padding-left: 18px !important;
-    padding-right: 18px !important;
-    opacity: 1 !important;
+  /* 開いたとき（マウスを乗せる・キーボードで選ぶ・Menuを押す）。閉じたときの指定より詳細度を高くして上書きする */
+  header.nav .navlinks .nav-pills:focus-within a:not([aria-current="page"]),
+  header.nav .navlinks .nav-pills.is-open a:not([aria-current="page"]) {
+    max-width: 180px;
+    padding-left: 18px;
+    padding-right: 18px;
+    opacity: 1;
   }
 }
 @media (min-width: 960px) and (max-width: 1099px) {
-  .nav-pills:focus-within a:not([aria-current="page"]),
-  .nav-pills.is-open a:not([aria-current="page"]) {
-    padding-left: var(--space-3) !important;
-    padding-right: var(--space-3) !important;
+  header.nav .navlinks .nav-pills:focus-within a:not([aria-current="page"]),
+  header.nav .navlinks .nav-pills.is-open a:not([aria-current="page"]) {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* !important：動きを減らす設定のとき、ナビのどの状態のアニメーション指定よりも優先して止めるため */
   header.nav .navlinks .nav-pills a,
   .np-burger i {
     transition: none !important;
@@ -3543,11 +3545,11 @@ main .page:has(.about-page) {
 
 /* マウスのある端末だけ：乗せたら開く（タッチ端末は Menu を押して開く） */
 @media (min-width: 960px) and (hover: hover) {
-  .nav-pills:hover a:not([aria-current="page"]) {
-    max-width: 180px !important;
-    padding-left: 18px !important;
-    padding-right: 18px !important;
-    opacity: 1 !important;
+  header.nav .navlinks .nav-pills:hover a:not([aria-current="page"]) {
+    max-width: 180px;
+    padding-left: 18px;
+    padding-right: 18px;
+    opacity: 1;
   }
   .nav-pills:hover .np-burger i:nth-child(1) {
     transform: translateY(6px) rotate(45deg);
@@ -3560,9 +3562,9 @@ main .page:has(.about-page) {
   }
 }
 @media (min-width: 960px) and (max-width: 1099px) and (hover: hover) {
-  .nav-pills:hover a:not([aria-current="page"]) {
-    padding-left: var(--space-3) !important;
-    padding-right: var(--space-3) !important;
+  header.nav .navlinks .nav-pills:hover a:not([aria-current="page"]) {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
   }
 }
 /* メニューは画面上部の中央に置き、左右へ広がるように開く */
@@ -3629,6 +3631,7 @@ main .page:has(.about-page) {
   }
 }
 
+/* !important：見出しや記事タイトルの太さを、各所に残る詳細度の高い太字指定（main .card.post-card h3 など）より優先して 500 にそろえるため */
 main h1,
 main h2,
 main h3,
@@ -3669,6 +3672,7 @@ main .post-card h3,
 .card.post-card .card-body h3 {
   letter-spacing: 0.04em;
 }
+/* !important：記事の種類・業種ラベルの太さを、詳細度の高い太字指定より優先して 500 にそろえるため */
 .card-meta .card-type,
 .post-card .card-meta .card-type,
 .chip-industry,
@@ -3682,6 +3686,7 @@ main li {
 }
 
 /* ヘッダーも紹介ブロックに合わせて細く */
+/* !important：ナビ・ボタンの文字の太さを、詳細度の高い太字指定より優先して 500 にそろえるため */
 header.nav .navlinks .nav-pills a,
 header.nav .navlinks .nav-pills a .np-en,
 .nav-pills-toggle,
@@ -3704,7 +3709,7 @@ header.nav .navlinks .nav-pills a .np-en,
 
 .card-meta .card-type,
 .post-card .card-meta .card-type {
-  color: var(--color-text-sub) !important;
+  color: var(--color-text-sub);
 }
 .chip-industry,
 .post-card .chip.chip-industry {
@@ -3759,6 +3764,7 @@ header.nav .navlinks .nav-pills a .np-en,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* !important：動きを減らす設定のとき、要素ごとのアニメーション指定よりも優先して止めるため */
   .intro-shape-in {
     animation: none !important;
   }
@@ -3773,6 +3779,7 @@ header.nav .navlinks .nav-pills a .np-en,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* !important：動きを減らす設定のとき、要素ごとのアニメーション指定よりも優先して止めるため */
   .deco-shape,
   .section-deco.is-in .deco-shape {
     opacity: 0.85;
@@ -3976,6 +3983,7 @@ header.nav .navlinks .nav-pills a .np-en,
 }
 /* 動きを減らす設定：最終の状態をすぐに表示 */
 @media (prefers-reduced-motion: reduce) {
+  /* !important：動きを減らす設定のとき、要素ごとのアニメーション指定よりも優先して止めるため */
   .th-copy,
   .th-photo,
   .th .intro-mark {
@@ -4055,6 +4063,7 @@ header.nav .navlinks .nav-pills a .np-en,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* !important：動きを減らす設定のとき、要素ごとのアニメーション指定よりも優先して止めるため */
   .tt-b {
     animation: none !important;
   }

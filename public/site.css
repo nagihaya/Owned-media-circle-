@@ -31,6 +31,10 @@ button {
   margin: auto;
   padding: 0 22px;
 }
+/* 本文は少し狭くして中央にまとめる（ヘッダー・フッターは .shell の幅のまま） */
+main.shell {
+  max-width: var(--layout-max);
+}
 
 .nav {
   align-items: center;
@@ -3964,9 +3968,9 @@ main .page:has(.about-page) {
     border-top: 1px solid var(--color-line);
   }
 }
-/* About の写真を画面の右端まで（本文の枠 .shell：最大1180px＋左右の余白に合わせる） */
+/* About の写真を画面の右端まで（本文の枠 main.shell：最大 --layout-max＋左右の余白に合わせる） */
 .about-hero-photo {
-  margin-right: calc((100vw - min(100vw, 1180px)) / -2 - var(--gutter-end, var(--space-4)));
+  margin-right: calc((100vw - min(100vw, var(--layout-max))) / -2 - var(--gutter-end, var(--space-4)));
 }
 @media (max-width: 900px) {
   .about-hero-photo {
@@ -4593,10 +4597,8 @@ body .ab.ab {
   gap: 22px;
   min-height: 52px;
   padding: var(--space-2) 30px;
-  /* 左右に細い縦の区切り線 */
-  border: 0;
-  border-left: 1px solid var(--color-line-strong);
-  border-right: 1px solid var(--color-line-strong);
+  /* ひと目でボタンと分かるよう、四方を細い線で囲む */
+  border: 1px solid var(--color-line-strong);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -5022,8 +5024,7 @@ main .section-title.section-title-en {
 /* 写真の上のボタンは白い文字と白い線 */
 body .ab.ab.hx-more {
   margin-top: var(--space-3);
-  border-left-color: var(--color-highlight-6);
-  border-right-color: var(--color-highlight-6);
+  border-color: var(--color-highlight-6);
   color: var(--color-paper);
 }
 body .ab.ab.hx-more:focus-visible {
@@ -5160,6 +5161,7 @@ body .ab.ab.hx-more:focus-visible {
 
 /* ===================== ヒーローの下の紹介文（以前のヒーローの文面） ===================== */
 .intro-band.th.ti .th-inner {
+  max-width: var(--layout-max);
   padding-top: 112px;
   padding-bottom: 112px;
 }
@@ -5176,6 +5178,12 @@ body .ab.ab.hx-more:focus-visible {
 }
 .ti .th-catch {
   margin-bottom: 0;
+}
+/* 本文の幅（--layout-max）の左の列に1行ずつ収まる大きさ */
+@media (min-width: 768px) {
+  .ti .th-catch {
+    font-size: clamp(32px, 3.5vw, 50px);
+  }
 }
 .ti .th-body {
   margin-bottom: 0;
@@ -5354,7 +5362,7 @@ body .ab.ab.hx-more:focus-visible {
 
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
 .qn-panel {
-  max-width: 1180px;
+  max-width: var(--layout-max);
   margin: 0 auto;
   padding: var(--space-7) 0 var(--space-2);
 }

@@ -5353,35 +5353,6 @@ body .ab.ab.hx-more:focus-visible {
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-.fs-controls {
-  display: flex;
-  gap: var(--space-2);
-}
-.fs-btn {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-.fs-btn svg {
-  width: 20px;
-  height: 20px;
-}
-.fs-btn .fs-i-play,
-.fs-btn[aria-pressed="true"] .fs-i-pause {
-  display: none;
-}
-.fs-btn[aria-pressed="true"] .fs-i-play {
-  display: block;
-}
-.fs-btn:focus-visible,
 .fs-dot:focus-visible,
 .fs-link:focus-visible,
 .fs-viewport:focus-visible {
@@ -5473,9 +5444,6 @@ body .ab.ab.hx-more:focus-visible {
   font-size: var(--fs-sm);
 }
 @media (hover: hover) {
-  .fs-btn:hover {
-    border-color: var(--color-ink);
-  }
   .fs-link:hover .fs-title {
     text-decoration: underline;
     text-underline-offset: 6px;
@@ -5487,7 +5455,7 @@ body .ab.ab.hx-more:focus-visible {
   gap: var(--space-1);
   margin-top: var(--space-4);
 }
-/* 点は小さく見せ、押せる範囲は 44px とる */
+/* 記事の数だけ丸を並べる。丸は小さく見せ、押せる範囲は 44px とる */
 .fs-dot {
   position: relative;
   width: 44px;
@@ -5502,23 +5470,28 @@ body .ab.ab.hx-more:focus-visible {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 24px;
-  height: 3px;
-  margin: -1.5px 0 0 -12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-line);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-paper);
   transition: background-color 0.2s ease;
 }
 .fs-dot[aria-current="true"]::before {
   background: var(--color-ink);
 }
+@media (hover: hover) {
+  .fs-dot:hover::before {
+    background: var(--color-line-strong);
+  }
+  .fs-dot[aria-current="true"]:hover::before {
+    background: var(--color-ink);
+  }
+}
 @media (max-width: 767px) {
   .fs {
     padding-top: var(--space-7);
-  }
-  .fs-btn {
-    width: 44px;
-    height: 44px;
   }
   .fs-slide {
     flex-basis: 90%;
@@ -5534,7 +5507,6 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fs-btn,
   .fs-dot::before {
     transition: none;
   }

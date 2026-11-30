@@ -582,21 +582,22 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
   }
 }
 
-// 注目の記事のスライドショー：前後のボタン・点・6秒ごとの自動切り替え（止めるボタン付き）。
+// 注目の記事のスライドショー：下の丸（記事の数だけ）・6秒ごとの自動切り替え。
 // 指のスワイプやトラックパッドの横スクロールでも動く（横スクロール＋1枚ずつ止まる）。
-// マウスを乗せている間・キーボードで中を選んでいる間・動きを減らす設定の端末では自動で切り替えない。
+// 自動の切り替えは、丸を押す・スワイプする・キーボードで動かすなど自分で操作したら止める（止める手段の代わり）。
+// マウスを乗せている間・キーボードで中を選んでいる間・動きを減らす設定の端末でも自動で切り替えない。
 {
   const root = document.querySelector(".fs");
   const viewport = root?.querySelector(".fs-viewport");
   const slides = root ? [...root.querySelectorAll(".fs-slide")] : [];
   if (root && viewport && slides.length) {
     const dots = [...root.querySelectorAll(".fs-dot")];
-    const pauseBtn = root.querySelector('[data-fs="pause"]');
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let index = 0;
     let stopped = still;
     let hold = false;
     let timer = 0;
+    let auto = false; // 自動の切り替えでスクロールしている間は true
     const current = () => {
       const left = viewport.scrollLeft;
       let best = 0;
@@ -616,28 +617,32 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
     };
     const schedule = () => {
       clearTimeout(timer);
-      if (!stopped && !hold && !document.hidden && slides.length > 1) timer = setTimeout(() => go(index + 1), 6000);
+      if (!stopped && !hold && !document.hidden && slides.length > 1)
+        timer = setTimeout(() => {
+          auto = true;
+          go(index + 1);
+        }, 6000);
+    };
+    const stop = () => {
+      stopped = true;
+      clearTimeout(timer);
     };
     let scrollEnd = 0;
     viewport.addEventListener("scroll", () => {
       clearTimeout(scrollEnd);
       scrollEnd = setTimeout(() => {
+        if (!auto) stop(); // 自分でスワイプ・横スクロールした
+        auto = false;
         mark(current());
         schedule();
       }, 120);
     }, { passive: true });
     root.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-fs], [data-fs-go]");
+      const b = e.target.closest("[data-fs-go]");
       if (!b) return;
-      if (b.dataset.fsGo !== undefined) go(Number(b.dataset.fsGo));
-      else if (b.dataset.fs === "prev") go(index - 1);
-      else if (b.dataset.fs === "next") go(index + 1);
-      else if (b.dataset.fs === "pause") {
-        stopped = !stopped;
-        b.setAttribute("aria-pressed", String(stopped));
-        b.setAttribute("aria-label", stopped ? "自動で切り替える" : "自動で切り替えるのを止める");
-      }
-      schedule();
+      stop();
+      auto = true; // 丸で動かしたスクロールは、ここで止めているので数えない
+      go(Number(b.dataset.fsGo));
     });
     root.addEventListener("pointerenter", (e) => {
       if (e.pointerType === "mouse") { hold = true; schedule(); }
@@ -650,14 +655,14 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
       if (!root.contains(e.relatedTarget)) { hold = false; schedule(); }
     });
     viewport.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        stop();
+        auto = true;
+        go(index + (e.key === "ArrowRight" ? 1 : -1));
+      }
     });
     document.addEventListener("visibilitychange", schedule);
-    if (still && pauseBtn) {
-      pauseBtn.setAttribute("aria-pressed", "true");
-      pauseBtn.setAttribute("aria-label", "自動で切り替える");
-    }
     schedule();
   }
 }

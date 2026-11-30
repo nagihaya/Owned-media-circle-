@@ -2310,7 +2310,51 @@ header.nav::before {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 「すべて見る」：PCは見出しの右、スマホは3つ目の記事の下 */
+/* SaaS の「すべて見る」のような、黒く塗った丸いボタン。矢印はマウスを乗せると右へ少し動く */
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.more-btn-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s var(--ease-out);
+}
+@media (hover: hover) {
+  .more-btn:hover {
+    background: var(--color-ink-pressed);
+  }
+  .more-btn:hover .more-btn-arrow {
+    transform: translateX(3px);
+  }
+}
+.more-btn:active {
+  background: var(--color-ink-pressed);
+}
+.more-btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-btn,
+  .more-btn-arrow {
+    transition: none;
+  }
+}
+/* 「see more」の出し分け：PCは見出しの右、スマホは記事の下の中央（ボタンの指定より後ろに置く） */
 .more-link-sp {
   display: none;
 }
@@ -2320,22 +2364,8 @@ header.nav::before {
   }
   .more-link-sp {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    margin-top: var(--space-4);
-    border: 1px solid var(--color-ink);
-    border-radius: var(--radius-sm);
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-size: var(--fs-base);
-    font-weight: 700;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .more-link-sp:active {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    width: fit-content;
+    margin: var(--space-6) auto 0;
   }
 }
 
@@ -2511,7 +2541,6 @@ html {
 }
 
 body:not(.admin-body) .btn,
-body:not(.admin-body) .more-link-sp,
 body:not(.admin-body) form.search-form button.btn {
   border-radius: var(--radius-pill);
 }
@@ -2707,11 +2736,6 @@ form.filters.search-form:is(
 .feature-card.is-touched h3 {
   color: var(--color-accent);
   transition: color 0.15s ease;
-}
-/* 「すべて見る →」 */
-.more-link-pc,
-.more-link-sp {
-  color: var(--color-accent);
 }
 
 /* ===== ボタン：基本は黒、押すと白（黒い文字と黒いふち）に反転 ===== */
@@ -4501,12 +4525,6 @@ body .ab.ab:focus-visible {
 .ab.ab + .ab.ab {
   margin-left: -1px;
 }
-/* スマホの「see more」は記事の下に中央寄せ */
-@media (max-width: 800px) {
-  .ab.more-link-sp {
-    justify-content: center;
-  }
-}
 
 .th .ab {
   margin-top: 52px;
@@ -5345,6 +5363,13 @@ body .ab.ab.hx-more:focus-visible {
 /* ===================== 注目の記事：スライドショー ===================== */
 .fs {
   padding: var(--space-8) 0 0;
+}
+/* 見出し：「注目の記事」（ほかの欄の英字の見出しと同じくらいの大きさ） */
+.fs-heading {
+  margin: 0;
+  font-size: clamp(var(--fs-2xl), 2.6vw, 30px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
 }
 .fs-head {
   display: flex;

@@ -5015,15 +5015,17 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 @media (max-width: 767px) {
+  /* スマホ：右下のボタンは、写真の下端をまたぐ SCROLL の上に置く */
   .hx {
     min-height: clamp(420px, 70svh, 600px);
     place-items: center;
-    padding-bottom: 88px;
+    padding-bottom: 136px;
   }
   .hx-copy {
     gap: var(--space-3);
   }
   .hx-badge {
+    bottom: var(--space-8);
     height: 54px;
     font-size: var(--fs-md);
   }
@@ -5137,13 +5139,25 @@ body .ab.ab.hx-more:focus-visible {
 }
 
 /* ヒーロー：「T-Bizとは？」の下の「SCROLL」と下向きの矢印（押すと次の紹介文へ） */
+/* SCROLL：写真の下端をまたいで置く（文字と矢印の上半分は写真の上、下半分は白い背景の上）。
+   重なった背景に合わせて色が反転するので、写真の上では白、白い背景の上では黒に見える */
+.hx-scroll-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 0;
+  /* 重なった背景（写真・白い背景）と混ぜて色を反転させる。z-index で重なりの層を作るので、この要素に付ける */
+  mix-blend-mode: difference;
+}
 .hx-scroll {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-top: var(--space-1);
-  padding: 6px var(--space-3);
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  transform: translateY(-50%);
   color: var(--color-paper);
   text-decoration: none;
 }
@@ -5154,17 +5168,15 @@ body .ab.ab.hx-more:focus-visible {
   padding-left: 0.3em;
 }
 .hx-scroll-arrow {
+  flex: none;
   width: 18px;
-  height: 36px;
+  height: 72px;
 }
 .hx-scroll:focus-visible {
   outline: 2px solid var(--color-paper);
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hx-scroll {
-    animation: hx-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both;
-  }
   .hx-scroll-arrow {
     animation: hx-scroll-bob 1.8s ease-in-out 1.3s infinite;
   }
@@ -5179,18 +5191,16 @@ body .ab.ab.hx-more:focus-visible {
   }
 }
 @media (max-width: 767px) {
-  .hx-scroll {
-    margin-top: 6px;
-  }
   .hx-scroll-arrow {
-    height: 28px;
+    height: 56px;
   }
 }
 
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
 /* 本文より一回り狭くして中央に寄せ、欄全体を枠で囲む */
 .qn {
-  padding-top: var(--space-7);
+  /* 写真の下端をまたぐ SCROLL の矢印の分だけ、上をあける */
+  padding-top: var(--space-8);
 }
 .qn-panel {
   max-width: var(--layout-narrow);
@@ -5286,7 +5296,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 @media (max-width: 767px) {
   .qn {
-    padding-top: var(--space-6);
+    padding-top: var(--space-8);
   }
   .qn-panel {
     padding: var(--space-4) var(--space-4) var(--space-3);

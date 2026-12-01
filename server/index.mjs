@@ -192,6 +192,95 @@ const names = {
   "/authors": "著者一覧",
   "/shinkan": "新歓特設ページ",
 };
+// ===== 検索エンジン向けの情報 =====
+// 公開URLの起点（本番は TBIZ_PUBLIC_ORIGIN。未設定のときは開いているURLから作る）
+const siteOrigin = (req) =>
+  configuredOrigin(process.env.TBIZ_PUBLIC_ORIGIN) ||
+  `${req.protocol}://${req.get("host")}`;
+// ページごとの説明文（検索結果の説明・SNSで共有したときの説明に使う）
+const describe = (route, s) => {
+  const n = s.siteName;
+  return (
+    {
+      "/": `${(s.org || "").trim().replace(/[^。！？!?]$/, "$&。")}${n}が運営する、企業インタビュー・ビジネス知識・活動記録のメディアです。`,
+      "/articles": `${n}の記事を、キーワード・記事の種類・業界から探せます。企業インタビュー、ビジネス知識、活動記録を掲載しています。`,
+      "/interviews": `${n}のインタビュー記事の一覧。経営者や社員の方に、仕事やキャリアについて大学生が話を聞きました。`,
+      "/knowledge": `${n}のビジネス知識の記事の一覧。大学生がビジネスの基礎を学び、わかりやすくまとめています。`,
+      "/about": s.aboutLead || `${n}の活動内容・沿革・数字で見る${n}を紹介します。`,
+      "/contact": `${n}への取材のご依頼・協賛・その他のお問い合わせはこちらから。`,
+      "/policy": `${n}のプライバシーポリシー・利用規約などの各種ポリシー。`,
+      "/recruit": `${n}のメンバー募集のご案内。`,
+      "/authors": `${n}の記事を書いているメンバーの一覧。`,
+      "/shinkan": `${n}の新歓特設ページ。説明会の日程や活動の紹介をお知らせします。`,
+    }[route] || s.org
+  )
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+};
+// SNSで共有したときの画像：トップの写真 → ギャラリーの先頭 → ロゴ の順
+const shareImage = (s) =>
+  s.introImageUrl || s.gallery?.[0]?.url || s.logoUrl || "";
+const absolute = (origin, u) =>
+  !u ? "" : /^https:\/\//.test(u) ? u : u.startsWith("/") ? origin + u : "";
+// 団体とサイトの情報（Google が「T-Biz」を正しく理解するための構造化データ）
+const orgJsonLd = (origin, s) => {
+  const sameAs = [s.instagramUrl, s.xUrl, s.noteUrl].filter((u) =>
+    /^https:\/\//.test(u || ""),
+  );
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: s.siteName,
+      url: origin + "/",
+      ...(absolute(origin, s.logoUrl) ? { logo: absolute(origin, s.logoUrl) } : {}),
+      ...(s.org ? { description: s.org } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: s.siteName,
+      url: origin + "/",
+      inLanguage: "ja",
+    },
+  ];
+};
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain");
+  res.set("Cache-Control", "public, max-age=3600");
+  res.send(
+    [
+      "User-agent: *",
+      "Disallow: /admin",
+      "Disallow: /auth/",
+      "Disallow: /api/",
+      "Disallow: /go/",
+      "",
+      `Sitemap: ${siteOrigin(req)}/sitemap.xml`,
+      "",
+    ].join("\n"),
+  );
+});
+app.get("/sitemap.xml", async (req, res) => {
+  const origin = siteOrigin(req);
+  const [latest] = await query(
+    "SELECT MAX(published_at) AS d FROM articles WHERE visible=1",
+  );
+  const day = latest?.d ? new Date(latest.d).toISOString().slice(0, 10) : "";
+  const esc = (v) =>
+    String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const urls = Object.keys(names).map((route) => {
+    const listPage = ["/", "/articles", "/interviews", "/knowledge"].includes(route);
+    return `<url><loc>${esc(origin + route)}</loc>${listPage && day ? `<lastmod>${day}</lastmod>` : ""}</url>`;
+  });
+  res.type("application/xml");
+  res.set("Cache-Control", "public, max-age=3600");
+  res.send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`,
+  );
+});
 for (const [route, title] of Object.entries(names))
   app.get(route, async (req, res) => {
     const data =
@@ -210,8 +299,19 @@ for (const [route, title] of Object.entries(names))
               : undefined,
       });
     const s = data.settings;
-    const origin = configuredOrigin(process.env.TBIZ_PUBLIC_ORIGIN);
-    const canonical = origin ? origin + route : "";
+    const origin = siteOrigin(req);
+    const canonical = origin + route;
+    const seo = {
+      description: describe(route, s),
+      image: absolute(origin, shareImage(s)),
+      // 検索結果・絞り込みの結果ページは、中身が薄い重複ページになるので検索に載せない
+      noindex:
+        ["/articles", "/interviews", "/knowledge"].includes(route) &&
+        ["q", "industry", "activityKind", "sort", "exact", "page"].some(
+          (k) => req.query[k],
+        ),
+      jsonLd: route === "/" ? orgJsonLd(origin, s) : null,
+    };
     res.set("Cache-Control", "no-store");
     const csrf = csrfToken(req, res);
     // 新歓特設ページは、サイト共通のヘッダー・フッターを使わない独立したデザイン
@@ -231,6 +331,7 @@ for (const [route, title] of Object.entries(names))
       types: TYPES,
       query: req.query,
       canonical,
+      seo,
       googleForm: formView(s.googleForms, route, req.query.form),
       formatDate: (d) =>
         new Date(d).toLocaleDateString("ja-JP", {

@@ -5513,18 +5513,11 @@ body .ab.ab.hx-more:focus-visible {
   background: var(--color-surface);
 }
 .ks-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   margin: 0;
   color: var(--color-ink);
   font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: 0.04em;
-}
-.ks-trend {
-  width: 20px;
-  height: 20px;
 }
 .ks-words,
 .ks-cats {

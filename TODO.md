@@ -69,7 +69,7 @@
 
 - [x] `sitemap.xml` と `/robots.txt` の URL が新ドメインになっている
 - [x] X・LINE でトップの URL を共有し、画像とタイトルが出る
-- [ ] GitHub の「Actions」で定期取り込みを手動実行し、成功する（`main` へのマージ後。公式ローンチ時に実施）
+- [ ] GitHub の「Actions」で定期取り込みを手動実行し、成功する
 
 ### 5. 外部の登録・リンクの張り替え
 
@@ -98,9 +98,8 @@
   - 支払いは個人負担の予定。領収書を保存し、サークルでの精算の可否を確認
   - Render のチームに運営メンバーをもう1人追加し、引き継げるようにする
 - [ ] **定期実行（RSSの自動取り込み）を有効化**
-  - GitHub の Secrets に `TBIZ_SITE_URL` と `TBIZ_CRON_SECRET` を登録
-  - 作業ブランチを `main` にマージ（定期実行は `main` からのみ動くため）
-  - Render の読み込み先ブランチを `main` に切り替え
+  - [x] GitHub の Secrets に `TBIZ_SITE_URL` と `TBIZ_CRON_SECRET` を登録
+  - （`main` へのマージは不要：このリポジトリの既定ブランチは作業ブランチ `claude/exciting-sagan-ki9dyy` で、定期実行はここから動く）
   - GitHub の「Actions」で手動実行し、成功を確認
 - [ ] **中身の入力（編集画面から）**
   - 正式サイト名、ロゴ、スライド写真とリンク

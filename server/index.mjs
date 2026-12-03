@@ -55,6 +55,25 @@ app.use((req, res, next) => {
   res.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   next();
 });
+// 独自ドメインへの転送：TBIZ_PUBLIC_ORIGIN を独自ドメインにしたら、古い URL（○○.onrender.com）へのアクセスを
+// 同じパスのまま新しいドメインへ転送する（検索結果・ブックマークの評価を引き継ぐ）。
+// /health は Render の稼働確認に使うので転送しない。POST などは 308 で送り先でも同じ方法のまま届くようにする
+app.use((req, res, next) => {
+  const target = configuredOrigin(process.env.TBIZ_PUBLIC_ORIGIN);
+  const host = String(req.hostname || "").toLowerCase();
+  if (
+    !target ||
+    !host.endsWith(".onrender.com") ||
+    new URL(target).hostname.endsWith(".onrender.com") ||
+    req.path === "/health"
+  )
+    return next();
+  res.set("Cache-Control", "no-store");
+  res.redirect(
+    ["GET", "HEAD"].includes(req.method) ? 301 : 308,
+    target + req.originalUrl,
+  );
+});
 app.get("/health", async (req, res) => {
   try {
     await query("SELECT version FROM schema_migrations WHERE version=1");

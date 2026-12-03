@@ -507,11 +507,14 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
   mark();
   addEventListener("scroll", mark, { passive: true });
 }
-// ヘッダーのメニュー（パソコン）：Menu を押すと開閉。外側を押すと閉じる
+// ヘッダーのメニュー（パソコン）：マウスを乗せる・キーボードで選ぶ・Menu を押すと開く。×・外側・Esc・マウスが離れると閉じる
+// 開閉は is-open だけで決める（CSS の :hover で開くと、×を押してもマウスが乗ったままで閉じないため）
 {
   const pills = document.querySelector(".nav-pills");
   const toggle = pills?.querySelector(".nav-pills-toggle");
   if (pills && toggle) {
+    const hoverable = matchMedia("(min-width: 960px) and (hover: hover)");
+    let held = false; // ×で閉じた直後は、マウスがヘッダーの外へ出るまで乗せても開かない
     const set = (open) => {
       pills.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -519,17 +522,37 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
     };
     toggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      set(!pills.classList.contains("is-open"));
+      const open = !pills.classList.contains("is-open");
+      set(open);
+      held = !open;
     });
-    document.addEventListener("click", (e) => {
-      if (!pills.contains(e.target)) set(false);
+    pills.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse" && hoverable.matches && !held) set(true);
     });
     // マウスが離れたら閉じる（指で開いたときは、外側を押すまで開いたまま）
     pills.addEventListener("pointerleave", (e) => {
       if (e.pointerType === "mouse") set(false);
     });
+    // ×で閉じたあとは、マウスがヘッダーの外へ出るまで、乗せても開かない（閉じるとメニューが縮み、すぐ下に戻ってしまうため）
+    (pills.closest("header") || pills).addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") held = false;
+    });
+    // キーボードで中のリンクに移ったら開き、外へ出たら閉じる
+    pills.addEventListener("focusin", (e) => {
+      if (e.target !== toggle && e.target.matches(":focus-visible")) set(true);
+    });
+    pills.addEventListener("focusout", (e) => {
+      if (!pills.contains(e.relatedTarget) && !pills.matches(":hover")) set(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!pills.contains(e.target)) set(false);
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") set(false);
+      if (e.key === "Escape" && pills.classList.contains("is-open")) {
+        set(false);
+        held = pills.matches(":hover");
+        toggle.focus();
+      }
     });
   }
 }

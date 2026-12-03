@@ -3444,15 +3444,20 @@ form.filters.search-form {
   gap: var(--space-4);
   min-height: 72px;
   padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
   background: var(--color-accent);
   color: var(--color-paper);
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
+/* マウスを乗せたら白地・黒文字に反転 */
 @media (hover: hover) {
   .ft-sns-link:hover {
-    background: var(--color-ink-pressed);
+    background: var(--color-paper);
+    color: var(--color-accent);
   }
 }
 .ft-sns-icon {
@@ -3994,15 +3999,15 @@ main .page:has(.about-page) {
   }
   /* 開いているときは三本線を×に */
   .nav-pills.is-open .np-burger i:nth-child(1),
-  .nav-pills:focus-within .np-burger i:nth-child(1) {
+  html:not(.js) .nav-pills:focus-within .np-burger i:nth-child(1) {
     transform: translateY(6px) rotate(45deg);
   }
   .nav-pills.is-open .np-burger i:nth-child(2),
-  .nav-pills:focus-within .np-burger i:nth-child(2) {
+  html:not(.js) .nav-pills:focus-within .np-burger i:nth-child(2) {
     opacity: 0;
   }
   .nav-pills.is-open .np-burger i:nth-child(3),
-  .nav-pills:focus-within .np-burger i:nth-child(3) {
+  html:not(.js) .nav-pills:focus-within .np-burger i:nth-child(3) {
     transform: translateY(-6px) rotate(-45deg);
   }
   /* 閉じているとき：今のページ以外の項目は幅0で隠す */
@@ -4020,8 +4025,8 @@ main .page:has(.about-page) {
       background-color 0.2s ease,
       color 0.2s ease;
   }
-  /* 開いたとき（マウスを乗せる・キーボードで選ぶ・Menuを押す）。閉じたときの指定より詳細度を高くして上書きする */
-  header.nav .navlinks .nav-pills:focus-within a:not([aria-current="page"]),
+  /* 開いたとき（is-open は app.js がマウスを乗せた・キーボードで選んだ・Menuを押したときに付ける）。閉じたときの指定より詳細度を高くして上書きする */
+  html:not(.js) header.nav .navlinks .nav-pills:focus-within a:not([aria-current="page"]),
   header.nav .navlinks .nav-pills.is-open a:not([aria-current="page"]) {
     max-width: 180px;
     padding-left: 18px;
@@ -4030,7 +4035,7 @@ main .page:has(.about-page) {
   }
 }
 @media (min-width: 960px) and (max-width: 1099px) {
-  header.nav .navlinks .nav-pills:focus-within a:not([aria-current="page"]),
+  html:not(.js) header.nav .navlinks .nav-pills:focus-within a:not([aria-current="page"]),
   header.nav .navlinks .nav-pills.is-open a:not([aria-current="page"]) {
     padding-left: var(--space-3);
     padding-right: var(--space-3);
@@ -4044,26 +4049,26 @@ main .page:has(.about-page) {
   }
 }
 
-/* マウスのある端末だけ：乗せたら開く（タッチ端末は Menu を押して開く） */
+/* JS が動かないときだけ、マウスを乗せる・キーボードで選ぶと開く（JS があるときは app.js が is-open を付け外しする。×で閉じられるように） */
 @media (min-width: 960px) and (hover: hover) {
-  header.nav .navlinks .nav-pills:hover a:not([aria-current="page"]) {
+  html:not(.js) header.nav .navlinks .nav-pills:hover a:not([aria-current="page"]) {
     max-width: 180px;
     padding-left: 18px;
     padding-right: 18px;
     opacity: 1;
   }
-  .nav-pills:hover .np-burger i:nth-child(1) {
+  html:not(.js) .nav-pills:hover .np-burger i:nth-child(1) {
     transform: translateY(6px) rotate(45deg);
   }
-  .nav-pills:hover .np-burger i:nth-child(2) {
+  html:not(.js) .nav-pills:hover .np-burger i:nth-child(2) {
     opacity: 0;
   }
-  .nav-pills:hover .np-burger i:nth-child(3) {
+  html:not(.js) .nav-pills:hover .np-burger i:nth-child(3) {
     transform: translateY(-6px) rotate(-45deg);
   }
 }
 @media (min-width: 960px) and (max-width: 1099px) and (hover: hover) {
-  header.nav .navlinks .nav-pills:hover a:not([aria-current="page"]) {
+  html:not(.js) header.nav .navlinks .nav-pills:hover a:not([aria-current="page"]) {
     padding-left: var(--space-3);
     padding-right: var(--space-3);
   }

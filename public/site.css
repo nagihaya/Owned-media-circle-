@@ -5473,16 +5473,13 @@ body .ab.ab.hx-more:focus-visible {
 @media (max-width: 767px) {
   .fs {
     --fs-slide-w: 62vw;
+    --fs-gap: var(--space-3);
     padding-top: var(--space-7);
   }
-  .fs {
-    --fs-gap: var(--space-3);
-  }
-  .fs-body {
-    padding-top: var(--space-4);
-  }
-  .fs-lead {
-    font-size: var(--fs-md);
+  /* スマホは真ん中に来ても大きくしない（左右の記事も同じ大きさのまま） */
+  .fs-slide {
+    transform: none;
+    transition: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

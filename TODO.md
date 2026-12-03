@@ -73,7 +73,7 @@
 
 ### 5. 外部の登録・リンクの張り替え
 
-- [ ] Google Search Console に新ドメインを登録（DNS の TXT レコードで「ドメイン」として）し、`sitemap.xml` を送信
+- [x] Google Search Console に `t-biztus.com` を「ドメイン」として登録し、`https://www.t-biztus.com/sitemap.xml` を送信（確認用の TXT レコードは消さない）
 - [ ] Instagram・X・note のプロフィール欄の URL を新ドメインに変更
 - [ ] 大学のサークル紹介ページ・取材先などに URL を載せてもらっていれば、変更を依頼
 - [ ] 新歓のチラシ・QR コードは新ドメインで作る

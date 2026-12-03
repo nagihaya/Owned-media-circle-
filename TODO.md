@@ -63,13 +63,13 @@
 - [x] ★ GitHub の Secrets に `TBIZ_SITE_URL`（`https://www.t-biztus.com`）と `TBIZ_CRON_SECRET` を登録
 - [x] 新ドメインで編集ログインできることを確認
 - [x] 古い URL（tbiz-media.onrender.com）へのアクセスを新ドメインへ転送する（301）。`TBIZ_PUBLIC_ORIGIN` を新ドメインにすると自動で有効（コード対応済み）
-- [ ] `https://tbiz-media.onrender.com/about` を開き、新ドメインの `/about` に移ることを確認
+- [x] `https://tbiz-media.onrender.com/about` を開き、新ドメインの `/about` に移ることを確認
 
 ### 4. 切り替え後の確認
 
-- [ ] `https://新ドメイン/sitemap.xml` と `/robots.txt` の URL が新ドメインになっている
-- [ ] X・LINE でトップの URL を共有し、画像とタイトルが出る
-- [ ] GitHub の「Actions」で定期取り込みを手動実行し、成功する
+- [x] `sitemap.xml` と `/robots.txt` の URL が新ドメインになっている
+- [x] X・LINE でトップの URL を共有し、画像とタイトルが出る
+- [ ] GitHub の「Actions」で定期取り込みを手動実行し、成功する（`main` へのマージ後。公式ローンチ時に実施）
 
 ### 5. 外部の登録・リンクの張り替え
 

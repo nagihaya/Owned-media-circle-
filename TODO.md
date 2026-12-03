@@ -1,6 +1,6 @@
 # T-Biz 現在の状況（2026-10-30 更新）
 
-公開URL: https://tbiz-media.onrender.com （Render 無料プランで運用中。独自ドメインに切り替え予定）
+公開URL: https://www.t-biztus.com （Render 無料プランで運用中。`t-biztus.com` と旧 `tbiz-media.onrender.com` は www 付きへ転送）
 
 ## 完了
 
@@ -41,27 +41,27 @@
 ### 1. 取得前に決めること
 
 - [x] ドメインを取得
-- [ ] `www` あり・なしのどちらを正式にするか決める（おすすめ：なし＝`https://tbiz.○○`。`www` 付きはなしへ転送）
+- [x] 正式な URL は `https://www.t-biztus.com`（www なしは www 付きへ転送）
 - [ ] 取得の名義と支払い（個人／サークル）、更新費用（毎年）を確認し、領収書を保存
 - [ ] 自動更新をオンにする（切れるとサイトが消え、第三者に取られるおそれ）
 
 ### 2. 取得・DNS（ドメイン会社の管理画面）
 
-- [ ] ドメインを取得（WHOIS 情報の公開代行をオンに）
-- [ ] Render の「Settings → Custom Domains」に新ドメイン（と `www`）を追加
-- [ ] Render の画面に表示される値どおりに DNS を設定（ドメインなし＝A レコード、`www`＝CNAME）
-- [ ] Render で「Verified」と HTTPS 証明書の発行が完了するのを待つ（数分〜数時間）
-- [ ] ブラウザで `https://新ドメイン/` が開けることを確認
+- [x] ドメインを取得（Xserver ドメイン。適用先は「XServer Domain」）
+- [x] Render の「Settings → Custom Domains」に新ドメイン（と `www`）を追加
+- [x] DNS を設定（ドメインなし＝A `216.24.57.1`、`www`＝CNAME `tbiz-media.onrender.com`）
+- [x] Render で「Verified」と HTTPS 証明書の発行が完了
+- [x] ブラウザで `https://www.t-biztus.com/` が開けることを確認
 
 ### 3. サイトの設定を新ドメインに合わせる
 
-- [ ] ★ Render の環境変数 `TBIZ_PUBLIC_ORIGIN` を `https://新ドメイン`（末尾の `/` なし）に変更 → 自動で再起動
-- [ ] ★ Google Cloud Console の OAuth クライアントに追加
+- [x] ★ Render の環境変数 `TBIZ_PUBLIC_ORIGIN` を `https://www.t-biztus.com` に変更
+- [x] ★ Google Cloud Console の OAuth クライアントに追加
   - 承認済みの JavaScript 生成元：`https://新ドメイン`
   - 承認済みのリダイレクト URI：`https://新ドメイン/auth/callback`
-  - （古い onrender の URL は、新ドメインでのログイン確認が済むまで消さない）
-- [ ] ★ GitHub の Secrets の `TBIZ_SITE_URL` を `https://新ドメイン` に変更（RSS の定期取り込み用）
-- [ ] 新ドメインで編集ログインできることを確認
+  - [ ] 古い onrender の URL は、しばらく問題がなければ削除してよい
+- [x] ★ GitHub の Secrets に `TBIZ_SITE_URL`（`https://www.t-biztus.com`）と `TBIZ_CRON_SECRET` を登録
+- [x] 新ドメインで編集ログインできることを確認
 - [x] 古い URL（tbiz-media.onrender.com）へのアクセスを新ドメインへ転送する（301）。`TBIZ_PUBLIC_ORIGIN` を新ドメインにすると自動で有効（コード対応済み）
 - [ ] `https://tbiz-media.onrender.com/about` を開き、新ドメインの `/about` に移ることを確認
 

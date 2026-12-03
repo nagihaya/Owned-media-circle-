@@ -5128,9 +5128,9 @@ body .ab.ab.hx-more:focus-visible {
   padding-top: var(--space-7);
 }
 .qn-panel {
-  max-width: var(--layout-narrow);
+  max-width: var(--layout-compact);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-6) var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
@@ -5144,20 +5144,20 @@ body .ab.ab.hx-more:focus-visible {
 .qn-main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 .qn-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  min-height: 80px;
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
   color: var(--color-accent);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -5167,13 +5167,13 @@ body .ab.ab.hx-more:focus-visible {
 }
 .qn-btn .qn-icon {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
 }
 .qn-sub {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 .qn-sub li + li {
   border-left: 1px solid var(--color-line);
@@ -5182,17 +5182,17 @@ body .ab.ab.hx-more:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
   color: var(--color-accent);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-decoration: none;
 }
 .qn-sub .qn-icon {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
 }
 @media (hover: hover) {
   .qn-btn:hover {
@@ -5209,16 +5209,6 @@ body .ab.ab.hx-more:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
-@media (max-width: 900px) {
-  .qn-btn {
-    min-height: 72px;
-    font-size: var(--fs-xl);
-  }
-  .qn-btn .qn-icon {
-    width: 28px;
-    height: 28px;
-  }
-}
 @media (max-width: 767px) {
   .qn {
     padding-top: var(--space-6);
@@ -5232,7 +5222,7 @@ body .ab.ab.hx-more:focus-visible {
   }
   .qn-btn {
     justify-content: flex-start;
-    min-height: 64px;
+    min-height: 52px;
   }
   /* スマホは2列×2段 */
   .qn-sub {
@@ -5248,11 +5238,11 @@ body .ab.ab.hx-more:focus-visible {
   }
   .qn-sub a {
     padding: var(--space-2) var(--space-1);
-    font-size: var(--fs-md);
+    font-size: var(--fs-sm);
   }
   .qn-sub .qn-icon {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

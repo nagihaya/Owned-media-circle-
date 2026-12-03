@@ -693,7 +693,7 @@ body.sk {
     margin-bottom: var(--space-6);
   }
   .skm-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .skm-card,
   .skm-card:nth-child(3n) {
@@ -701,9 +701,6 @@ body.sk {
   }
   .skm-card {
     padding: var(--space-7) 22px 28px;
-  }
-  .skm-bubble {
-    font-size: var(--fs-md);
   }
 }
 /* 2行になる吹き出しでも形がくずれないように */
@@ -874,14 +871,14 @@ body.sk {
 }
 @media (max-width: 600px) {
   .skm-grid {
-    padding: 0 18px;
-    gap: 20px;
+    padding: 0 16px;
+    gap: var(--space-3);
   }
   .skm-card,
   .skm-card:nth-child(3n),
   .skm-card:nth-child(2n) {
     border-width: 10px;
-    border-radius: 22px;
+    border-radius: var(--radius-lg);
   }
 
 }
@@ -902,9 +899,64 @@ body.sk {
 .skm-a {
   background: var(--color-highlight-7);
 }
+/* スマホ：カードを2列に並べるので、中身をひとまわり小さく */
 @media (max-width: 600px) {
   .skm-face {
-    padding: 44px 22px 26px;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-3) var(--space-4);
+  }
+  .skm-bubble {
+    max-width: 100%;
+    padding: var(--space-1) var(--space-2);
+    border-width: 1.5px;
+    border-radius: var(--radius-lg);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+  }
+  .skm-bubble::after {
+    bottom: -6px;
+    width: 9px;
+    height: 9px;
+    border-width: 1.5px;
+  }
+  .skm-bubble.is-top::after {
+    left: 18px;
+  }
+  .skm-bubble.is-bottom::after {
+    right: 22px;
+  }
+  .skm-tags {
+    gap: var(--space-1);
+  }
+  .skm-tag {
+    padding: 2px var(--space-2);
+    border-width: 1px;
+    font-size: var(--fs-xs);
+    letter-spacing: 0;
+  }
+  .skm-hint {
+    margin-top: 0;
+    padding: 2px var(--space-2);
+  }
+  .skm-back {
+    gap: var(--space-3);
+  }
+  .skm-back-title {
+    font-size: var(--fs-xl);
+  }
+  .skm-q,
+  .skm-a {
+    gap: var(--space-1);
+    font-size: var(--fs-xs);
+    line-height: 1.6;
+  }
+  .skm-q {
+    margin-top: var(--space-1);
+    padding-top: var(--space-2);
+  }
+  .skm-a {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-md);
   }
 }
 

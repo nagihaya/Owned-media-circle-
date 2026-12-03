@@ -1,6 +1,6 @@
 # T-Biz 現在の状況（2026-10-30 更新）
 
-公開URL: https://www.t-biztus.com （Render 無料プランで運用中。`t-biztus.com` と旧 `tbiz-media.onrender.com` は www 付きへ転送）
+公開URL: https://www.t-biztus.com （Render 有料プランで運用中。`t-biztus.com` と旧 `tbiz-media.onrender.com` は www 付きへ転送）
 
 ## 完了
 
@@ -94,7 +94,7 @@
 
 
 
-- [ ] **Render を有料プラン（Starter）に変更**（無料プランは15分アクセスがないと停止し、次の表示に30〜60秒かかるため）
+- [x] **Render を有料プランに変更**（無料プランの「15分アクセスがないと停止」がなくなった）
   - 支払いは個人負担の予定。領収書を保存し、サークルでの精算の可否を確認
   - Render のチームに運営メンバーをもう1人追加し、引き継げるようにする
 - [ ] **定期実行（RSSの自動取り込み）を有効化**

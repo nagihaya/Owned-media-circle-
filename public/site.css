@@ -2564,7 +2564,7 @@ body:not(.admin-body) form.search-form input[type="search"] {
   border-radius: var(--radius-sm);
 }
 .post-card .thumb {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
 }
 .post-card .card-body {
   gap: 10px;
@@ -5322,7 +5322,7 @@ body .ab.ab.hx-more:focus-visible {
    真ん中の1枚を大きく、左右に前後の記事を少し小さくのぞかせる。画像（4:3）の下に太字のタイトルと冒頭文（2行まで）。
    横は画面の端から端まで使う */
 .fs {
-  --fs-slide-w: min(600px, 52vw);
+  --fs-slide-w: min(520px, 46vw);
   --fs-gap: var(--space-6);
   padding: var(--space-8) 0 0;
 }
@@ -5386,7 +5386,7 @@ body .ab.ab.hx-more:focus-visible {
   text-decoration: none;
 }
 .fs-img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--color-surface-2);
 }
@@ -5399,26 +5399,26 @@ body .ab.ab.hx-more:focus-visible {
 .fs-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-5);
+  gap: var(--space-2);
+  padding-top: var(--space-4);
 }
 .fs-title {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  font-size: clamp(var(--fs-xl), 1.8vw, var(--fs-2xl));
+  font-size: clamp(var(--fs-lg), 1.5vw, var(--fs-xl));
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.04em;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
 }
 .fs-lead {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
   color: var(--color-ink-pressed);
-  font-size: var(--fs-base);
+  font-size: var(--fs-md);
   line-height: 1.8;
   letter-spacing: 0.04em;
   -webkit-box-orient: vertical;
@@ -5472,7 +5472,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 @media (max-width: 767px) {
   .fs {
-    --fs-slide-w: 68vw;
+    --fs-slide-w: 62vw;
     padding-top: var(--space-7);
   }
   .fs {

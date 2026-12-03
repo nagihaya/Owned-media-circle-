@@ -5637,3 +5637,198 @@ body .ab.ab.hx-more:focus-visible {
     transition: none;
   }
 }
+
+/* ===================== 記事ページ（WordPress で書いた記事の本文・/posts/番号） ===================== */
+.pa {
+  max-width: var(--layout-reading);
+  margin: 0 auto;
+  padding-top: var(--space-6);
+}
+.pa-crumbs ol {
+  display: flex;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+.pa-crumbs li {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  gap: var(--space-2);
+}
+/* 記事タイトルは1行に収まらない分を「…」で省略 */
+.pa-crumbs li[aria-current] {
+  flex: 1 1 auto;
+}
+.pa-crumbs li + li::before {
+  content: "/";
+  color: var(--color-line-strong);
+}
+.pa-crumbs a {
+  color: var(--color-text-sub);
+}
+.pa-crumbs [aria-current] span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pa-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+.pa-title {
+  margin: 0;
+  font-size: clamp(var(--fs-2xl), 3.6vw, var(--fs-3xl));
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.pa-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+.pa-hero {
+  margin: var(--space-6) 0 0;
+}
+.pa-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+/* 本文：WordPress の見た目（文字色・フォント）は取り込み時に消してあり、ここでサイトに合わせる */
+.pa-body {
+  margin-top: var(--space-7);
+  font-size: var(--fs-lg);
+  line-height: 1.95;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.pa-body > * {
+  margin: 0 0 1.6em;
+}
+.pa-body h2 {
+  margin: 2.4em 0 1em;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-ink);
+  font-size: var(--fs-2xl);
+  line-height: 1.5;
+}
+.pa-body h3 {
+  margin: 2em 0 0.8em;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-ink);
+  font-size: var(--fs-xl);
+  line-height: 1.6;
+}
+.pa-body h4 {
+  margin: 1.6em 0 0.6em;
+  font-size: var(--fs-lg);
+}
+.pa-body a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pa-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+.pa-body figure {
+  margin-inline: 0;
+}
+.pa-body figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  text-align: center;
+}
+.pa-body ul,
+.pa-body ol {
+  padding-left: 1.4em;
+}
+.pa-body li + li {
+  margin-top: 0.4em;
+}
+.pa-body blockquote {
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-text-sub);
+}
+.pa-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+.pa-body hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.pa-body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+.pa-body th,
+.pa-body td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  text-align: left;
+}
+.pa-body th {
+  background: var(--color-surface);
+}
+.pa-body pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--fs-md);
+  line-height: 1.7;
+}
+.pa-body mark {
+  background: var(--color-accent-soft);
+}
+.pa-body iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.pa-back {
+  margin: var(--space-7) 0 0;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .pa {
+    padding-top: var(--space-4);
+  }
+  .pa-body {
+    margin-top: var(--space-6);
+    font-size: var(--fs-base);
+    line-height: 1.9;
+  }
+  .pa-body h2 {
+    font-size: var(--fs-xl);
+  }
+  .pa-body h3 {
+    font-size: var(--fs-lg);
+  }
+}

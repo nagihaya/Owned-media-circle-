@@ -137,6 +137,19 @@ export const articleSchema = z
   })
   .strict()
   .transform(articleTags);
+// WordPress から取り込んだ記事の編集（分類と表示だけ。ほかの項目は送られてきても使わない）
+export const wpArticleSchema = z
+  .object({
+    type: enumNullable(TYPES),
+    industry: enumNullable(INDUSTRIES).default(null),
+    activityKind: enumNullable(ACTIVITY_KINDS).default(null),
+    visible: z.boolean(),
+    featured: z.boolean().default(false),
+    knowRank: z.number().int().min(1).max(3).nullable().default(null),
+    revision: z.number().int().nonnegative(),
+  })
+  .strip()
+  .transform(articleTags);
 // 業界はインタビューだけ、コンテンツは活動記録だけに付ける
 export function articleTags(v) {
   return {

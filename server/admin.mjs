@@ -12,9 +12,15 @@ import {
   parseJson,
 } from "./db.mjs";
 import { requireEditor, requireAdmin, csrfGuard, emailHash } from "./auth.mjs";
-import { settingSchema, articleSchema, safeUrl } from "./validation.mjs";
+import {
+  settingSchema,
+  articleSchema,
+  wpArticleSchema,
+  safeUrl,
+} from "./validation.mjs";
 import { aiReady, storeImage, storeImageUrl, MEDIA_PATH } from "./media.mjs";
 import { syncRss, importNote, enrichPending } from "./rss.mjs";
+import { syncWordPress, normalizeWpSite, wpErrorMessage } from "./wp.mjs";
 import { maintenance } from "./maintenance.mjs";
 import { formsSchema, googleFormUrl } from "./google-forms.mjs";
 export const admin = Router();
@@ -88,6 +94,31 @@ admin.put("/rss", requireAdmin, async (req, res) => {
   );
   res.json({ ok: true });
 });
+// WordPress 連携：取り込み元のサイト（管理者のみ）。トークンは Render の環境変数 TBIZ_WP_TOKEN
+admin.put("/wp", requireAdmin, async (req, res) => {
+  const { site } = z
+    .object({ site: z.string().max(200) })
+    .strict()
+    .parse(req.body);
+  let value;
+  try {
+    value = normalizeWpSite(site);
+  } catch (e) {
+    return res.status(400).json({ error: e.message });
+  }
+  await query(
+    "UPDATE site_settings SET wp_site=?,revision=revision+1 WHERE id=1",
+    [value],
+  );
+  res.json({ ok: true, site: value });
+});
+admin.post("/wp/sync", async (req, res) => {
+  try {
+    res.json(await syncWordPress());
+  } catch (e) {
+    res.status(502).json({ error: wpErrorMessage(e) });
+  }
+});
 admin.get("/status", async (req, res) => {
   const states = await query(
     "SELECT name,data,updated_at AS updatedAt FROM operation_state",
@@ -102,6 +133,7 @@ admin.get("/status", async (req, res) => {
       process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
     ),
     cronConfigured: Boolean(process.env.TBIZ_CRON_SECRET),
+    wpTokenConfigured: Boolean(process.env.TBIZ_WP_TOKEN),
     bootstrapConfigured: Boolean(process.env.TBIZ_ADMIN_EMAIL),
     states: states.map((x) => ({ ...x, data: parseJson(x.data) })),
     jobs,
@@ -350,7 +382,13 @@ admin.put("/authors", async (req, res) => {
               name: z.string().trim().min(1).max(40),
               role: z.string().trim().max(60).default(""),
               bio: z.string().trim().max(200).default(""),
-              noteUrl: z.string().trim().regex(/^https:\/\/[^\s"'<>]+$/).max(300).or(z.literal("")).default(""),
+              noteUrl: z
+                .string()
+                .trim()
+                .regex(/^https:\/\/[^\s"'<>]+$/)
+                .max(300)
+                .or(z.literal(""))
+                .default(""),
             })
             .strict(),
         )
@@ -460,6 +498,36 @@ admin.post("/articles", async (req, res) => {
   }
 });
 admin.put("/articles/:id", async (req, res) => {
+  const [current] = await query("SELECT source FROM articles WHERE id=?", [
+    req.params.id,
+  ]);
+  if (!current)
+    return res.status(404).json({ error: "記事が見つかりません。" });
+  // WordPress の記事は、タイトル・本文・画像・投稿日を WordPress 側で直す。ここでは分類と表示だけ変える
+  if (current.source === "wp") {
+    const v = wpArticleSchema.parse(req.body);
+    if (v.featured && (await featuredFull(req.params.id)))
+      return res.status(409).json({ error: FEATURED_FULL });
+    const r = await query(
+      "UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,manual_tags=1,classification_status='manual',revision=revision+1 WHERE id=? AND revision=?",
+      [
+        v.industry,
+        v.activityKind,
+        v.type,
+        v.visible,
+        v.featured,
+        v.knowRank,
+        req.params.id,
+        v.revision,
+      ],
+    );
+    if (!r.affectedRows)
+      return res.status(409).json({
+        error: "記事が別の編集者に更新されました。再読み込みしてください。",
+      });
+    await releaseKnowRank(v.knowRank, req.params.id);
+    return res.json({ ok: true });
+  }
   const v = articleSchema.parse(req.body);
   if (v.revision === undefined)
     return res.status(400).json({ error: "記事版が必要です。" });

@@ -401,11 +401,11 @@ if (search) {
         ? result.items
             .map(
               (a) =>
-                `<article class="card post-card"><a class="post-card-link" href="/go/${escapeHTML(a.id)}" target="_blank" rel="noopener noreferrer"><div class="thumb">${a.imageUrl ? `<img src="${escapeHTML(a.imageUrl)}" alt="" loading="lazy" width="640" height="360">` : ""}</div><div class="card-body">${
+                `<article class="card post-card"><a class="post-card-link" href="${escapeHTML(a.href || "/go/" + a.id)}"${a.external === false ? "" : ' target="_blank" rel="noopener noreferrer"'}><div class="thumb">${a.imageUrl ? `<img src="${escapeHTML(a.imageUrl)}" alt="" loading="lazy" width="640" height="360">` : ""}</div><div class="card-body">${
                   chipOf(a)
                     ? `<div class="card-chips"><span class="chip chip-industry">${escapeHTML(chipOf(a))}</span></div>`
                     : ""
-                }<h3>${escapeHTML(a.title)}</h3>${a.lead ? `<p class="card-lead">${escapeHTML(a.lead)}</p>` : ""}<div class="card-foot"><span class="card-meta">${a.type ? `<span class="card-type">${escapeHTML(a.type)}</span>` : ""}</span><span class="card-arrow" aria-hidden="true">→</span></div></div><span class="sr-only">（noteで読む・新しいタブで開く）</span></a></article>`,
+                }<h3>${escapeHTML(a.title)}</h3>${a.lead ? `<p class="card-lead">${escapeHTML(a.lead)}</p>` : ""}<div class="card-foot"><span class="card-meta">${a.type ? `<span class="card-type">${escapeHTML(a.type)}</span>` : ""}</span><span class="card-arrow" aria-hidden="true">→</span></div></div>${a.external === false ? "" : '<span class="sr-only">（noteで読む・新しいタブで開く）</span>'}</a></article>`,
             )
             .join("")
         : '<div class="panel empty-state">条件に一致する記事がありません。</div>';

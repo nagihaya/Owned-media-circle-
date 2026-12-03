@@ -366,3 +366,49 @@ export async function migrateV21() {
     }
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (21)");
 }
+// v22: WordPress（非公開の WordPress.com で書いた記事）を取り込んで、このサイトで本文まで表示する
+//  articles.source: 'note'（従来の note 記事・外部リンク）か 'wp'（本文をこのサイトで表示）
+//  articles.wp_id: WordPress の投稿ID（/posts/<wp_id> の URL に使う）
+//  site_settings.wp_site: 取り込み元の WordPress.com サイト（例：tbiz.wordpress.com）
+export async function migrateV22() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=22"))
+      .length
+  )
+    return;
+  const have = async (table, col) =>
+    (
+      await query(
+        "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND COLUMN_NAME=?",
+        [table, col],
+      )
+    ).length > 0;
+  const add = async (table, col, ddl) => {
+    if (await have(table, col)) return;
+    try {
+      await query(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`);
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  };
+  await add("articles", "source", "VARCHAR(10) NOT NULL DEFAULT 'note'");
+  await add("articles", "wp_id", "BIGINT NULL");
+  await add("articles", "body_html", "MEDIUMTEXT NULL");
+  await add("articles", "author_name", "VARCHAR(80) NULL");
+  await add("articles", "modified_at", "DATETIME NULL");
+  await add("site_settings", "wp_site", "VARCHAR(120) NOT NULL DEFAULT ''");
+  // 取り込んだ画像の対応表（同じ画像を記事の更新のたびに保存し直さない）
+  await query(
+    "CREATE TABLE IF NOT EXISTS wp_media (source_hash CHAR(64) CHARACTER SET ascii PRIMARY KEY,path VARCHAR(80) CHARACTER SET ascii NOT NULL,created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)",
+  );
+  const idx = await query(
+    "SELECT INDEX_NAME FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='articles' AND INDEX_NAME='wp_id_uq'",
+  );
+  if (!idx.length)
+    try {
+      await query("CREATE UNIQUE INDEX wp_id_uq ON articles (wp_id)");
+    } catch (e) {
+      if (e.code !== "ER_DUP_KEYNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (22)");
+}

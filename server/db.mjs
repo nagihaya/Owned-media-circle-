@@ -94,7 +94,7 @@ export function parseJson(v) {
 }
 export async function settings() {
   const rows = await query(
-    "SELECT data, revision, rss_url AS rssUrl FROM site_settings WHERE id=1",
+    "SELECT data, revision, rss_url AS rssUrl, wp_site AS wpSite FROM site_settings WHERE id=1",
   );
   if (!rows[0]) throw new Error("Migration required");
   return {
@@ -102,6 +102,7 @@ export async function settings() {
     googleForms: cleanForms(parseJson(rows[0].data).googleForms),
     revision: rows[0].revision,
     rssUrl: rows[0].rssUrl,
+    wpSite: rows[0].wpSite || "",
   };
 }
 // ギャラリーは保存済みの画像パス（/media/<uuid>.webp）だけを通す
@@ -217,8 +218,15 @@ export function publicSettings(s) {
   };
 }
 export function mapArticle(a) {
+  const wp = a.source === "wp" && a.wp_id != null;
   return {
     id: a.id,
+    // WordPress の記事はこのサイトの記事ページ、note の記事は note へ（新しいタブ）
+    source: wp ? "wp" : "note",
+    wpId: wp ? String(a.wp_id) : null,
+    href: wp ? `/posts/${a.wp_id}` : `/go/${a.id}`,
+    external: !wp,
+    authorName: a.author_name || "",
     title: a.title,
     lead: a.intro_text,
     noteUrl: a.note_url,

@@ -14,6 +14,7 @@ import {
   homeData,
   articleList,
   countEvent,
+  mapArticle,
 } from "./db.mjs";
 import { admin } from "./admin.mjs";
 import {
@@ -30,6 +31,7 @@ import { INDUSTRIES, ACTIVITY_KINDS, TYPES } from "./validation.mjs";
 import { maintenance } from "./maintenance.mjs";
 import { formView, FORM_SLOTS } from "./google-forms.mjs";
 import { syncRss, enrichPending } from "./rss.mjs";
+import { syncWordPress } from "./wp.mjs";
 import { policies } from "./policies.mjs";
 import { tbizProfile, tbizRules } from "./tbiz.mjs";
 import { readImage, MEDIA_PATH } from "./media.mjs";
@@ -118,7 +120,12 @@ app.post("/api/scheduled/run", async (req, res) => {
   try {
     const result =
       kind === "rss"
-        ? { rss: await syncRss(), enrichment: await enrichPending() }
+        ? {
+            rss: await syncRss(),
+            // WordPress の取り込みに失敗しても、RSS の結果は残す
+            wordpress: await syncWordPress().catch(() => ({ failed: true })),
+            enrichment: await enrichPending(),
+          }
         : await maintenance();
     await query(
       "INSERT INTO app_jobs (task_uid,kind,last_run,last_status) VALUES (?,?,UTC_TIMESTAMP(),'success') ON DUPLICATE KEY UPDATE last_run=UTC_TIMESTAMP(),last_status='success'",
@@ -150,10 +157,13 @@ const eventLimiter = rateLimit({
 });
 app.get("/go/:id", eventLimiter, async (req, res) => {
   const [a] = await query(
-    "SELECT note_url FROM articles WHERE id=? AND visible=1",
+    "SELECT note_url,source,wp_id FROM articles WHERE id=? AND visible=1",
     [req.params.id],
   );
   if (!a) return res.status(404).send("記事が見つかりません。");
+  // WordPress の記事はこのサイトの記事ページへ（閲覧数は記事ページで数える）
+  if (a.source === "wp" && a.wp_id != null)
+    return res.redirect(301, `/posts/${a.wp_id}`);
   if (!/bot|crawler|spider/i.test(req.get("user-agent") || ""))
     await countEvent("click", req.params.id);
   res.set("Cache-Control", "no-store");
@@ -206,7 +216,8 @@ const describe = (route, s) => {
       "/articles": `${n}の記事を、キーワード・記事の種類・業界から探せます。企業インタビュー、ビジネス知識、活動記録を掲載しています。`,
       "/interviews": `${n}のインタビュー記事の一覧。経営者や社員の方に、仕事やキャリアについて大学生が話を聞きました。`,
       "/knowledge": `${n}のビジネス知識の記事の一覧。大学生がビジネスの基礎を学び、わかりやすくまとめています。`,
-      "/about": s.aboutLead || `${n}の活動内容・沿革・数字で見る${n}を紹介します。`,
+      "/about":
+        s.aboutLead || `${n}の活動内容・沿革・数字で見る${n}を紹介します。`,
       "/contact": `${n}への取材のご依頼・協賛・その他のお問い合わせはこちらから。`,
       "/policy": `${n}のプライバシーポリシー・利用規約などの各種ポリシー。`,
       "/recruit": `${n}のメンバー募集のご案内。`,
@@ -234,7 +245,9 @@ const orgJsonLd = (origin, s) => {
       "@type": "Organization",
       name: s.siteName,
       url: origin + "/",
-      ...(absolute(origin, s.logoUrl) ? { logo: absolute(origin, s.logoUrl) } : {}),
+      ...(absolute(origin, s.logoUrl)
+        ? { logo: absolute(origin, s.logoUrl) }
+        : {}),
       ...(s.org ? { description: s.org } : {}),
       ...(sameAs.length ? { sameAs } : {}),
     },
@@ -272,15 +285,32 @@ app.get("/sitemap.xml", async (req, res) => {
   const esc = (v) =>
     String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const urls = Object.keys(names).map((route) => {
-    const listPage = ["/", "/articles", "/interviews", "/knowledge"].includes(route);
+    const listPage = ["/", "/articles", "/interviews", "/knowledge"].includes(
+      route,
+    );
     return `<url><loc>${esc(origin + route)}</loc>${listPage && day ? `<lastmod>${day}</lastmod>` : ""}</url>`;
   });
+  // このサイトで本文を読める記事（WordPress から取り込んだ記事）
+  const posts = await query(
+    "SELECT wp_id,COALESCE(modified_at,published_at) AS d FROM articles WHERE source='wp' AND visible=1 AND wp_id IS NOT NULL ORDER BY published_at DESC LIMIT 5000",
+  );
+  for (const p of posts)
+    urls.push(
+      `<url><loc>${esc(`${origin}/posts/${p.wp_id}`)}</loc><lastmod>${new Date(p.d).toISOString().slice(0, 10)}</lastmod></url>`,
+    );
   res.type("application/xml");
   res.set("Cache-Control", "public, max-age=3600");
   res.send(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`,
   );
 });
+const formatDate = (d) =>
+  new Date(d).toLocaleDateString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
 for (const [route, title] of Object.entries(names))
   app.get(route, async (req, res) => {
     const data =
@@ -333,13 +363,7 @@ for (const [route, title] of Object.entries(names))
       canonical,
       seo,
       googleForm: formView(s.googleForms, route, req.query.form),
-      formatDate: (d) =>
-        new Date(d).toLocaleDateString("ja-JP", {
-          timeZone: "Asia/Tokyo",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        }),
+      formatDate,
     });
     if (
       !/bot|crawler|spider/i.test(req.get("user-agent") || "") &&
@@ -348,6 +372,93 @@ for (const [route, title] of Object.entries(names))
     )
       countEvent("page", route).catch(() => {});
   });
+// WordPress から取り込んだ記事の本文ページ（このサイトのデザインで表示）
+app.get("/posts/:wpId", async (req, res, next) => {
+  if (!/^\d{1,15}$/.test(req.params.wpId)) return next();
+  const [row] = await query(
+    "SELECT * FROM articles WHERE source='wp' AND wp_id=? AND visible=1",
+    [req.params.wpId],
+  );
+  if (!row) return next();
+  const a = mapArticle(row);
+  const s = publicSettings(await settings());
+  // 関連記事：同じ記事タイプの新しい記事を3件（足りなければ新しい記事で補う）
+  const pool = [
+    ...(a.type ? (await articleList({ type: a.type })).items : []),
+    ...(await articleList({})).items,
+  ];
+  const related = [];
+  for (const x of pool)
+    if (
+      x.id !== a.id &&
+      !related.some((r) => r.id === x.id) &&
+      related.length < 3
+    )
+      related.push(x);
+  const origin = siteOrigin(req);
+  const canonical = `${origin}/posts/${a.wpId}`;
+  const image = absolute(origin, a.imageUrl || shareImage(s));
+  const description = (a.lead || describe("/", s))
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+  const seo = {
+    description,
+    image,
+    ogType: "article",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: a.title,
+      description,
+      datePublished: a.publishedAt,
+      dateModified: row.modified_at
+        ? row.modified_at.toISOString()
+        : a.publishedAt,
+      mainEntityOfPage: canonical,
+      inLanguage: "ja",
+      ...(image ? { image: [image] } : {}),
+      ...(a.authorName
+        ? { author: { "@type": "Person", name: a.authorName } }
+        : {}),
+      publisher: {
+        "@type": "Organization",
+        name: s.siteName,
+        ...(absolute(origin, s.logoUrl)
+          ? {
+              logo: {
+                "@type": "ImageObject",
+                url: absolute(origin, s.logoUrl),
+              },
+            }
+          : {}),
+      },
+    },
+  };
+  res.set("Cache-Control", "no-store");
+  res.render("post", {
+    route: "/posts",
+    title: a.title + " | " + s.siteName,
+    article: a,
+    bodyHtml: row.body_html || "",
+    related,
+    settings: s,
+    csrf: csrfToken(req, res),
+    query: {},
+    canonical,
+    seo,
+    formatDate,
+  });
+  if (
+    !/bot|crawler|spider/i.test(req.get("user-agent") || "") &&
+    !req.get("purpose") &&
+    !req.get("sec-purpose")
+  ) {
+    // 記事ごとの閲覧数は「記事クリック」の集計に入れる（note 記事のクリック数と同じ表で見られる）
+    countEvent("click", a.id).catch(() => {});
+    countEvent("page", "/posts").catch(() => {});
+  }
+});
 app.use((req, res) =>
   res
     .status(404)

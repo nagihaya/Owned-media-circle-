@@ -102,9 +102,11 @@
     renderFaq();
     if ($("#rssForm"))
       $("#rssForm").elements.rssUrl.value = config.rssUrl || "";
+    if ($("#wpForm")) $("#wpForm").elements.site.value = config.wpSite || "";
     fillGoogleForms(config.googleForms);
     for (const slot of ["left", "right"]) {
-      const url = slot === "left" ? config.joinImageLeft : config.joinImageRight;
+      const url =
+        slot === "left" ? config.joinImageLeft : config.joinImageRight;
       document.querySelector(`[data-join-preview="${slot}"]`).innerHTML = url
         ? `<img src="${h(url)}" alt="現在の写真">`
         : "<p>写真は未設定です。</p>";
@@ -125,7 +127,8 @@
       const ma = raw.match(/^\s*[AＡ][.．:：]\s*(.*)$/);
       if (mq) items.push({ q: mq[1].trim(), a: [] });
       else if (ma && items.length) items[items.length - 1].a.push(ma[1]);
-      else if (items.length && items[items.length - 1].a.length) items[items.length - 1].a.push(raw.trim());
+      else if (items.length && items[items.length - 1].a.length)
+        items[items.length - 1].a.push(raw.trim());
     }
     return items.map((f) => ({ q: f.q, a: f.a.join("\n").trim() }));
   };
@@ -134,7 +137,9 @@
     if (t)
       t.value = faq
         .filter((f) => f.q.trim() || f.a.trim())
-        .map((f) => `Q. ${f.q.trim().replace(/\s*\n\s*/g, " ")}\nA. ${f.a.trim()}`)
+        .map(
+          (f) => `Q. ${f.q.trim().replace(/\s*\n\s*/g, " ")}\nA. ${f.a.trim()}`,
+        )
         .join("\n\n");
   };
   function renderFaq() {
@@ -186,10 +191,7 @@
         };
         const r = await api("/api/admin/settings", { method: "PUT", body });
         config = r.settings;
-        message(
-          status,
-          "保存しました。公開ページの再読み込みで確認できます。",
-        );
+        message(status, "保存しました。公開ページの再読み込みで確認できます。");
       },
       status,
     );
@@ -204,7 +206,7 @@
               `<li class="gallery-admin-item"><img src="${h(g.url)}" alt=""><div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}枚目</span><label>写真の説明（読み上げ用・任意）<input data-alt="${i}" maxlength="80" value="${h(g.alt || "")}" placeholder="例：ビジコン本番のピッチ"></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-move="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""} aria-label="${i + 1}枚目を前へ">↑ 前へ</button><button class="btn small alt" type="button" data-move="${i}" data-dir="1" ${i === gallery.length - 1 ? "disabled" : ""} aria-label="${i + 1}枚目を後ろへ">↓ 後ろへ</button><button class="btn small danger" type="button" data-remove="${i}" aria-label="${i + 1}枚目を削除">削除</button></div></div></li>`,
           )
           .join("")
-      : "<li class=\"gallery-admin-empty\">写真はまだありません。</li>";
+      : '<li class="gallery-admin-empty">写真はまだありません。</li>';
   }
   async function loadGallery() {
     const s = await api("/api/admin/settings");
@@ -238,7 +240,10 @@
         const room = 12 - gallery.length;
         if (room <= 0) throw new Error("ギャラリーは12枚までです。");
         for (const [k, f] of files.slice(0, room).entries()) {
-          message("#galleryStatus", `アップロード中… ${k + 1} / ${Math.min(files.length, room)}`);
+          message(
+            "#galleryStatus",
+            `アップロード中… ${k + 1} / ${Math.min(files.length, room)}`,
+          );
           gallery.push({ url: await upload(f), alt: "" });
           renderGallery();
         }
@@ -259,11 +264,16 @@
       async () => {
         await api("/api/admin/gallery", {
           method: "PUT",
-          body: { photos: gallery.map((g) => ({ url: g.url, alt: g.alt || "" })) },
+          body: {
+            photos: gallery.map((g) => ({ url: g.url, alt: g.alt || "" })),
+          },
         });
         // サイト設定の版番号も進むので、設定フォームを読み直して食い違いを防ぐ
         await loadSettings();
-        message("#galleryStatus", "保存しました。トップの再読み込みで確認できます。");
+        message(
+          "#galleryStatus",
+          "保存しました。トップの再読み込みで確認できます。",
+        );
       },
       "#galleryStatus",
     ),
@@ -320,7 +330,10 @@
     action(
       e.currentTarget,
       async () => {
-        await api("/api/admin/about-image", { method: "PUT", body: { url: "" } });
+        await api("/api/admin/about-image", {
+          method: "PUT",
+          body: { url: "" },
+        });
         await loadSettings();
         message("#aboutImageStatus", "写真を外しました。");
       },
@@ -345,7 +358,10 @@
     action(
       e.currentTarget,
       async () => {
-        await api("/api/admin/intro-image", { method: "PUT", body: { url: "" } });
+        await api("/api/admin/intro-image", {
+          method: "PUT",
+          body: { url: "" },
+        });
         await loadSettings();
         message("#introImageStatus", "写真を外しました。");
       },
@@ -367,7 +383,12 @@
   async function loadMembers() {
     const s = await api("/api/admin/settings");
     members = Array.isArray(s.shinkanMembers)
-      ? s.shinkanMembers.map((m) => ({ url: m.url || "", bubble: m.bubble || "", tags: [...(m.tags || [])], qa: (m.qa || []).map((x) => ({ ...x })) }))
+      ? s.shinkanMembers.map((m) => ({
+          url: m.url || "",
+          bubble: m.bubble || "",
+          tags: [...(m.tags || [])],
+          qa: (m.qa || []).map((x) => ({ ...x })),
+        }))
       : [];
     renderMembers();
   }
@@ -379,8 +400,10 @@
       .slice(0, 5);
   $("#memberList").addEventListener("input", (e) => {
     const t = e.target;
-    if (t.dataset.bubble !== undefined) members[Number(t.dataset.bubble)].bubble = t.value;
-    if (t.dataset.tags !== undefined) members[Number(t.dataset.tags)].tags = splitTags(t.value);
+    if (t.dataset.bubble !== undefined)
+      members[Number(t.dataset.bubble)].bubble = t.value;
+    if (t.dataset.tags !== undefined)
+      members[Number(t.dataset.tags)].tags = splitTags(t.value);
     if (t.dataset.qaq !== undefined || t.dataset.qaa !== undefined) {
       const [mi, k] = (t.dataset.qaq || t.dataset.qaa).split("-").map(Number);
       const row = members[mi].qa[k];
@@ -398,7 +421,10 @@
         message("#membersStatus", "写真をアップロード中…");
         members[i].url = await upload(t.files[0]);
         renderMembers();
-        message("#membersStatus", "写真を追加しました。「メンバー紹介を保存」で公開されます。");
+        message(
+          "#membersStatus",
+          "写真を追加しました。「メンバー紹介を保存」で公開されます。",
+        );
       },
       "#membersStatus",
     );
@@ -411,7 +437,9 @@
       members[i].qa = members[i].qa || [];
       if (members[i].qa.length < 6) members[i].qa.push({ q: "", a: "" });
       renderMembers();
-      document.querySelector(`[data-qaq="${i}-${members[i].qa.length - 1}"]`)?.focus();
+      document
+        .querySelector(`[data-qaq="${i}-${members[i].qa.length - 1}"]`)
+        ?.focus();
       return;
     }
     if (del) {
@@ -450,13 +478,19 @@
               bubble: (m.bubble || "").trim(),
               tags: (m.tags || []).map((t) => t.slice(0, 20)),
               qa: (m.qa || [])
-                .map((x) => ({ q: (x.q || "").trim().slice(0, 40), a: (x.a || "").trim().slice(0, 120) }))
+                .map((x) => ({
+                  q: (x.q || "").trim().slice(0, 40),
+                  a: (x.a || "").trim().slice(0, 120),
+                }))
                 .filter((x) => x.q && x.a),
             })),
           },
         });
         await loadSettings();
-        message("#membersStatus", "保存しました。新歓ページの再読み込みで確認できます。");
+        message(
+          "#membersStatus",
+          "保存しました。新歓ページの再読み込みで確認できます。",
+        );
       },
       "#membersStatus",
     ),
@@ -480,8 +514,14 @@
     renderAuthors();
   }
   $("#authorList").addEventListener("input", (e) => {
-    const t = e.target, d = t.dataset;
-    for (const [k, f] of [["aname", "name"], ["arole", "role"], ["abio", "bio"], ["anote", "noteUrl"]])
+    const t = e.target,
+      d = t.dataset;
+    for (const [k, f] of [
+      ["aname", "name"],
+      ["arole", "role"],
+      ["abio", "bio"],
+      ["anote", "noteUrl"],
+    ])
       if (d[k] !== undefined) authors[Number(d[k])][f] = t.value;
   });
   $("#authorList").addEventListener("change", (e) => {
@@ -494,7 +534,10 @@
         message("#authorsStatus", "写真をアップロード中…");
         authors[i].url = await upload(t.files[0]);
         renderAuthors();
-        message("#authorsStatus", "写真を追加しました。「著者一覧を保存」で公開されます。");
+        message(
+          "#authorsStatus",
+          "写真を追加しました。「著者一覧を保存」で公開されます。",
+        );
       },
       "#authorsStatus",
     );
@@ -502,7 +545,8 @@
   $("#authorList").addEventListener("click", (e) => {
     const mv = e.target.closest("[data-amove]");
     if (mv) {
-      const i = Number(mv.dataset.amove), j = i + Number(mv.dataset.dir);
+      const i = Number(mv.dataset.amove),
+        j = i + Number(mv.dataset.dir);
       if (j < 0 || j >= authors.length) return;
       [authors[i], authors[j]] = [authors[j], authors[i]];
       return renderAuthors();
@@ -514,7 +558,8 @@
     }
   });
   $("#addAuthor").addEventListener("click", () => {
-    if (authors.length >= 50) return message("#authorsStatus", "著者は50人までです。", true);
+    if (authors.length >= 50)
+      return message("#authorsStatus", "著者は50人までです。", true);
     authors.push({ url: "", name: "", role: "", bio: "", noteUrl: "" });
     renderAuthors();
     document.querySelector(`[data-aname="${authors.length - 1}"]`)?.focus();
@@ -523,14 +568,31 @@
     action(
       e.currentTarget,
       async () => {
-        const list = authors.map((a) => ({ url: a.url || "", name: (a.name || "").trim(), role: (a.role || "").trim(), bio: (a.bio || "").trim(), noteUrl: (a.noteUrl || "").trim() }));
+        const list = authors.map((a) => ({
+          url: a.url || "",
+          name: (a.name || "").trim(),
+          role: (a.role || "").trim(),
+          bio: (a.bio || "").trim(),
+          noteUrl: (a.noteUrl || "").trim(),
+        }));
         const n = list.findIndex((a) => !a.name);
         if (n >= 0) throw new Error(`${n + 1}人目の名前を入れてください。`);
-        const bad = list.findIndex((a) => a.noteUrl && !/^https:\/\//.test(a.noteUrl));
-        if (bad >= 0) throw new Error(`${bad + 1}人目の note のURLは https:// から入れてください。`);
-        await api("/api/admin/authors", { method: "PUT", body: { authors: list } });
+        const bad = list.findIndex(
+          (a) => a.noteUrl && !/^https:\/\//.test(a.noteUrl),
+        );
+        if (bad >= 0)
+          throw new Error(
+            `${bad + 1}人目の note のURLは https:// から入れてください。`,
+          );
+        await api("/api/admin/authors", {
+          method: "PUT",
+          body: { authors: list },
+        });
         await loadSettings();
-        message("#authorsStatus", "保存しました。著者一覧ページの再読み込みで確認できます。");
+        message(
+          "#authorsStatus",
+          "保存しました。著者一覧ページの再読み込みで確認できます。",
+        );
       },
       "#authorsStatus",
     ),
@@ -561,7 +623,17 @@
       ? r.items
           .map(
             (a) =>
-              `<tr><td><b>${h(a.title)}</b><br><time>${h(new Date(a.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }))}</time></td><td>${h([a.type || "未分類", a.type === "インタビュー" ? a.industry || "業界未分類" : a.type === "活動記録" ? a.activityKind || "コンテンツ未分類" : ""].filter(Boolean).join(" / "))}<br>${h(a.manualTags ? "手動設定" : a.classificationStatus === "review" ? "AI推定・要確認" : a.classificationStatus === "failed" ? "AI推定失敗" : "推定待ち")}</td><td><span class="toggle ${a.visible ? "" : "off"}">${a.visible ? "公開" : "非表示"}</span>${a.featured ? "<br>注目の記事" : ""}${a.knowRank ? `<br>もっと知る ${h(a.knowRank)}番目` : ""}</td><td><button class="btn small alt" type="button" data-edit="${h(a.id)}">編集</button></td></tr>`,
+              `<tr><td><b>${h(a.title)}</b><br><time>${h(new Date(a.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }))}</time></td><td>${h([a.type || "未分類", a.type === "インタビュー" ? a.industry || "業界未分類" : a.type === "活動記録" ? a.activityKind || "コンテンツ未分類" : ""].filter(Boolean).join(" / "))}<br>${h(
+                a.manualTags
+                  ? "手動設定"
+                  : a.classificationStatus === "wp"
+                    ? "WordPressのカテゴリ"
+                    : a.classificationStatus === "review"
+                      ? "AI推定・要確認"
+                      : a.classificationStatus === "failed"
+                        ? "AI推定失敗"
+                        : "推定待ち",
+              )}</td><td><span class="toggle ${a.visible ? "" : "off"}">${a.visible ? "公開" : "非表示"}</span>${a.source === "wp" ? "<br>WordPress" : ""}${a.featured ? "<br>注目の記事" : ""}${a.knowRank ? `<br>もっと知る ${h(a.knowRank)}番目` : ""}</td><td><button class="btn small alt" type="button" data-edit="${h(a.id)}">編集</button></td></tr>`,
           )
           .join("")
       : '<tr><td colspan="4">登録記事がありません。</td></tr>';
@@ -610,6 +682,11 @@
     f.elements.visible.checked = a ? a.visible : false;
     f.elements.featured.checked = a ? Boolean(a.featured) : false;
     f.elements.knowRank.value = a?.knowRank ? String(a.knowRank) : "";
+    // WordPress の記事は、分類と表示だけここで変える（タイトルなどは WordPress で直す）
+    const fromWp = a?.source === "wp";
+    for (const key of ["title", "lead", "noteUrl", "date", "imageUrl", "file"])
+      f.elements[key].disabled = fromWp;
+    $("#wpArticleNote").hidden = !fromWp;
     $("#articleDialogTitle").textContent = a ? "記事を編集" : "記事を登録";
     $("#articleStatus").textContent = "";
     $("#articleDialog").showModal();
@@ -629,20 +706,32 @@
       async () => {
         const f = e.target;
         const v = Object.fromEntries(new FormData(f));
-        const body = {
-          title: v.title,
-          lead: v.lead,
-          noteUrl: v.noteUrl,
-          publishedAt: new Date(v.date).toISOString(),
-          type: v.type || null,
-          industry: v.type === "インタビュー" ? v.industry || null : null,
-          activityKind: v.type === "活動記録" ? v.activityKind || null : null,
-          imageUrl: v.imageUrl,
-          visible: f.elements.visible.checked,
-          featured: f.elements.featured.checked,
-          knowRank: v.knowRank ? Number(v.knowRank) : null,
-        };
-        if (f.elements.file.files[0])
+        const body =
+          editing?.source === "wp"
+            ? {
+                type: v.type || null,
+                industry: v.type === "インタビュー" ? v.industry || null : null,
+                activityKind:
+                  v.type === "活動記録" ? v.activityKind || null : null,
+                visible: f.elements.visible.checked,
+                featured: f.elements.featured.checked,
+                knowRank: v.knowRank ? Number(v.knowRank) : null,
+              }
+            : {
+                title: v.title,
+                lead: v.lead,
+                noteUrl: v.noteUrl,
+                publishedAt: new Date(v.date).toISOString(),
+                type: v.type || null,
+                industry: v.type === "インタビュー" ? v.industry || null : null,
+                activityKind:
+                  v.type === "活動記録" ? v.activityKind || null : null,
+                imageUrl: v.imageUrl,
+                visible: f.elements.visible.checked,
+                featured: f.elements.featured.checked,
+                knowRank: v.knowRank ? Number(v.knowRank) : null,
+              };
+        if (!f.elements.file.disabled && f.elements.file.files[0])
           body.imageUrl = await upload(f.elements.file.files[0]);
         if (editing) body.revision = editing.revision;
         await api("/api/admin/articles" + (editing ? "/" + editing.id : ""), {
@@ -667,6 +756,21 @@
           : r.busy
             ? "ほかの取得処理が実行中です。"
             : `取得完了：新規${r.inserted}件・登録済み${r.skipped}件・失敗${r.failed}件`,
+      );
+      await Promise.all([loadArticles(), loadMetrics(), loadOperations()]);
+    }),
+  );
+  $("#syncWp").addEventListener("click", () =>
+    action($("#syncWp"), async () => {
+      message("#globalStatus", "WordPressから取得中…");
+      const r = await api("/api/admin/wp/sync", { method: "POST", body: {} });
+      message(
+        "#globalStatus",
+        r.notConfigured
+          ? "WordPress のサイトが未設定です。管理者が「運用設定」で設定してください。"
+          : r.busy
+            ? "ほかの取得処理が実行中です。"
+            : `取得完了：新規${r.inserted}件・更新${r.updated}件・非表示${r.hidden}件・失敗${r.failed}件${r.remaining ? `（残り${r.remaining}件はもう一度押すと取得します）` : ""}`,
       );
       await Promise.all([loadArticles(), loadMetrics(), loadOperations()]);
     }),
@@ -896,7 +1000,7 @@
     if (!$("#operationStatus")) return;
     const r = await api("/api/admin/status");
     $("#operationStatus").textContent =
-      `フォーム受付：Googleフォーム（通知・回答管理はGoogle側）\nGoogleログイン：${r.loginConfigured ? "設定済み" : "未設定"}\nAIタグ付け：${r.aiConfigured ? "設定済み" : "未設定（手動でタグ付け）"}\n定期ジョブの鍵：${r.cronConfigured ? "設定済み" : "未設定"}\n初期管理者設定：${r.bootstrapConfigured ? "あり" : "未設定"}\n` +
+      `フォーム受付：Googleフォーム（通知・回答管理はGoogle側）\nGoogleログイン：${r.loginConfigured ? "設定済み" : "未設定"}\nAIタグ付け：${r.aiConfigured ? "設定済み" : "未設定（手動でタグ付け）"}\n定期ジョブの鍵：${r.cronConfigured ? "設定済み" : "未設定"}\nWordPressの鍵：${r.wpTokenConfigured ? "設定済み" : "未設定（公開サイトなら不要）"}\n初期管理者設定：${r.bootstrapConfigured ? "あり" : "未設定"}\n` +
       r.states.map((s) => `${s.name}：${JSON.stringify(s.data)}`).join("\n") +
       "\n定期ジョブ：" +
       (r.jobs.length
@@ -915,6 +1019,18 @@
         });
         await loadSettings();
         message("#globalStatus", "RSS URLを保存しました。");
+      });
+    });
+  if ($("#wpForm"))
+    $("#wpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      action(e.submitter, async () => {
+        await api("/api/admin/wp", {
+          method: "PUT",
+          body: { site: e.target.elements.site.value },
+        });
+        await loadSettings();
+        message("#globalStatus", "WordPress のサイトを保存しました。");
       });
     });
   $("#runMaintenance")?.addEventListener("click", () =>

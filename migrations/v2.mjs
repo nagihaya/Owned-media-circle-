@@ -348,3 +348,21 @@ export async function migrateV20() {
   );
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (20)");
 }
+// v21: ホームの「“T-Biz”をもっと知る」で先頭に出す記事（1〜3番目。空なら活動記録の新しい順）
+export async function migrateV21() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=21"))
+      .length
+  )
+    return;
+  const cols = await query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='articles' AND COLUMN_NAME='know_rank'",
+  );
+  if (!cols.length)
+    try {
+      await query("ALTER TABLE articles ADD COLUMN know_rank TINYINT NULL");
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (21)");
+}

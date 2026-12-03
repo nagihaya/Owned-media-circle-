@@ -105,6 +105,21 @@ test("article type choices are インタビュー・活動記録・ビジネス�
     false,
   );
 });
+test("「“T-Biz”をもっと知る」の順番は1〜3番目か未指定だけ", () => {
+  const v = {
+    title: "記事",
+    lead: "冒頭",
+    noteUrl: note,
+    publishedAt: "2026-01-02T09:00:00+09:00",
+    type: "活動記録",
+    visible: true,
+    imageUrl: "",
+  };
+  assert.equal(articleSchema.parse(v).knowRank, null);
+  assert.equal(articleSchema.parse({ ...v, knowRank: 3 }).knowRank, 3);
+  for (const bad of [0, 4, 1.5, "1"])
+    assert.equal(articleSchema.safeParse({ ...v, knowRank: bad }).success, false);
+});
 test("HTML content is stripped and SVG is not accepted as an image", () => {
   assert.equal(plain("<script>bad()</script><p>本文</p>"), "本文");
   assert.throws(() => imageType(Buffer.from('<svg onload="evil()"/>')));

@@ -131,6 +131,7 @@ export const articleSchema = z
     activityKind: enumNullable(ACTIVITY_KINDS).default(null),
     visible: z.boolean(),
     featured: z.boolean().default(false),
+    knowRank: z.number().int().min(1).max(3).nullable().default(null),
     imageUrl: webUrl.or(z.literal("")),
     revision: z.number().int().nonnegative().optional(),
   })

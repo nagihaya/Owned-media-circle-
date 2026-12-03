@@ -230,6 +230,7 @@ export function mapArticle(a) {
     activityKind: a.activity_kind || null,
     visible: Boolean(a.visible),
     featured: Boolean(a.featured),
+    knowRank: a.know_rank == null ? null : Number(a.know_rank),
     manualTags: Boolean(a.manual_tags),
     revision: a.revision,
     classificationStatus: a.classification_status,
@@ -306,7 +307,7 @@ export async function slides(publicOnly = true) {
   );
 }
 export async function homeData() {
-  const [s, sl, interview, knowledge, activity, latest, featuredRows] = await Promise.all([
+  const [s, sl, interview, knowledge, activity, latest, featuredRows, knowRows] = await Promise.all([
     settings(),
     slides(),
     articleList({ category: "interviews" }),
@@ -314,6 +315,7 @@ export async function homeData() {
     articleList({ type: "活動記録" }),
     articleList({}),
     query("SELECT * FROM articles WHERE visible=1 AND featured=1 ORDER BY published_at DESC,created_at DESC,id DESC LIMIT 5"),
+    query("SELECT * FROM articles WHERE visible=1 AND know_rank BETWEEN 1 AND 3 ORDER BY know_rank"),
   ]);
   // 注目の記事（ホームのスライドショー）：印の付いた記事。5件に満たなければ新しい記事で補う
   const featured = featuredRows.map(mapArticle);
@@ -324,6 +326,15 @@ export async function homeData() {
   // 最新の記事：スライドショーに出した記事を除いて新しい順に6件（記事が少なく6件に満たないときは、除いた記事も新しい順に足す）
   const shown = new Set(featured.map((f) => f.id));
   const latestRest = [...latest.items.filter((a) => !shown.has(a.id)), ...latest.items.filter((a) => shown.has(a.id))].slice(0, 6);
+  // 「“T-Biz”をもっと知る」：編集画面で1〜3番目に指定した記事を先頭に、残りは活動記録の新しい順で6件。
+  // 最新の記事と重なる記事は後回しにする（足りないときだけ使う）
+  const know = knowRows.map(mapArticle);
+  const inLatest = new Set(latestRest.map((a) => a.id));
+  const activityRest = activity.items.filter((a) => !know.some((k) => k.id === a.id));
+  for (const a of [...activityRest.filter((a) => !inLatest.has(a.id)), ...activityRest.filter((a) => inLatest.has(a.id))]) {
+    if (know.length >= 6) break;
+    know.push(a);
+  }
   return {
     settings: publicSettings(s),
     slides: sl,
@@ -332,6 +343,7 @@ export async function homeData() {
     knowledge: knowledge.items.slice(0, 4),
     featured,
     latest: latestRest,
+    know,
   };
 }
 export async function countEvent(kind, key) {

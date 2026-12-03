@@ -418,16 +418,25 @@ async function featuredFull(exceptId) {
 }
 const FEATURED_FULL =
   "注目の記事は5件までです。ほかの記事の「注目の記事にする」を外してから保存してください。";
+// 「“T-Biz”をもっと知る」の順番は1記事に1つ。同じ順番を付けていた別の記事からは外す
+async function releaseKnowRank(rank, keepId) {
+  if (rank)
+    await query(
+      "UPDATE articles SET know_rank=NULL,revision=revision+1 WHERE know_rank=? AND id<>?",
+      [rank, keepId],
+    );
+}
 admin.post("/articles", async (req, res) => {
   const v = articleSchema.parse(req.body);
   if (v.featured && (await featuredFull()))
     return res.status(409).json({ error: FEATURED_FULL });
   const image = v.imageUrl ? await storeImageUrl(v.imageUrl) : "";
+  const id = randomUUID();
   try {
     await query(
-      "INSERT INTO articles (id,note_url,title,intro_text,image_url,published_at,industry,activity_kind,article_type,visible,featured,manual_tags,classification_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,1,?)",
+      "INSERT INTO articles (id,note_url,title,intro_text,image_url,published_at,industry,activity_kind,article_type,visible,featured,know_rank,manual_tags,classification_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,?)",
       [
-        randomUUID(),
+        id,
         v.noteUrl,
         v.title,
         v.lead,
@@ -438,9 +447,11 @@ admin.post("/articles", async (req, res) => {
         v.type,
         v.visible,
         v.featured,
+        v.knowRank,
         "manual",
       ],
     );
+    await releaseKnowRank(v.knowRank, id);
     res.json({ ok: true });
   } catch (e) {
     if (e.code === "ER_DUP_ENTRY")
@@ -457,7 +468,7 @@ admin.put("/articles/:id", async (req, res) => {
   const image = v.imageUrl ? await storeImageUrl(v.imageUrl) : "";
   try {
     const r = await query(
-      "UPDATE articles SET note_url=?,title=?,intro_text=?,image_url=?,published_at=?,industry=?,activity_kind=?,article_type=?,visible=?,featured=?,manual_tags=1,classification_status=?,revision=revision+1 WHERE id=? AND revision=?",
+      "UPDATE articles SET note_url=?,title=?,intro_text=?,image_url=?,published_at=?,industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,manual_tags=1,classification_status=?,revision=revision+1 WHERE id=? AND revision=?",
       [
         v.noteUrl,
         v.title,
@@ -469,6 +480,7 @@ admin.put("/articles/:id", async (req, res) => {
         v.type,
         v.visible,
         v.featured,
+        v.knowRank,
         "manual",
         req.params.id,
         v.revision,
@@ -478,6 +490,7 @@ admin.put("/articles/:id", async (req, res) => {
       return res.status(409).json({
         error: "記事が別の編集者に更新されました。再読み込みしてください。",
       });
+    await releaseKnowRank(v.knowRank, req.params.id);
     res.json({ ok: true });
   } catch (e) {
     if (e.code === "ER_DUP_ENTRY")

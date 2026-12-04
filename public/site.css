@@ -4981,11 +4981,13 @@ body .ab.ab.hx-more:focus-visible {
   outline-offset: 4px;
 }
 /* 読み込み時：小さな一文 → キャッチコピー → 説明文 → ボタンの順にふわっと */
-@media (prefers-reduced-motion: no-preference) {
-  /* 表示中の写真はゆっくり寄る */
+/* 表示中の写真はゆっくり寄る（PC のみ。スマホは写真が動くと落ち着かないので、切り替わりだけにする） */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   .hx-photo.is-on {
     animation: hx-zoom 7.5s ease-out both;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
   .hx-label,
   .hx-catch,
   .hx-body,

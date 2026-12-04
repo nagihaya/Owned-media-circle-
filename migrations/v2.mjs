@@ -412,3 +412,23 @@ export async function migrateV22() {
     }
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (22)");
 }
+// v23: WordPress の鍵（OAuth のアクセストークン）を、暗号化して保存する欄
+export async function migrateV23() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=23"))
+      .length
+  )
+    return;
+  const cols = await query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='site_settings' AND COLUMN_NAME='wp_token'",
+  );
+  if (!cols.length)
+    try {
+      await query(
+        "ALTER TABLE site_settings ADD COLUMN wp_token VARCHAR(1024) CHARACTER SET ascii NOT NULL DEFAULT ''",
+      );
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (23)");
+}

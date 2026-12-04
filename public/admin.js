@@ -999,8 +999,14 @@
   async function loadOperations() {
     if (!$("#operationStatus")) return;
     const r = await api("/api/admin/status");
+    if ($("#wpConnectStatus"))
+      $("#wpConnectStatus").textContent = !r.wpAppConfigured
+        ? "WordPress のアプリが未登録です（Render の環境変数 TBIZ_WP_CLIENT_ID・TBIZ_WP_CLIENT_SECRET）。"
+        : r.wpTokenConfigured
+          ? "WordPress と連携済みです。"
+          : "まだ連携していません。サイト名を保存してから「WordPress と連携する」を押してください。";
     $("#operationStatus").textContent =
-      `フォーム受付：Googleフォーム（通知・回答管理はGoogle側）\nGoogleログイン：${r.loginConfigured ? "設定済み" : "未設定"}\nAIタグ付け：${r.aiConfigured ? "設定済み" : "未設定（手動でタグ付け）"}\n定期ジョブの鍵：${r.cronConfigured ? "設定済み" : "未設定"}\nWordPressの鍵：${r.wpTokenConfigured ? "設定済み" : "未設定（公開サイトなら不要）"}\n初期管理者設定：${r.bootstrapConfigured ? "あり" : "未設定"}\n` +
+      `フォーム受付：Googleフォーム（通知・回答管理はGoogle側）\nGoogleログイン：${r.loginConfigured ? "設定済み" : "未設定"}\nAIタグ付け：${r.aiConfigured ? "設定済み" : "未設定（手動でタグ付け）"}\n定期ジョブの鍵：${r.cronConfigured ? "設定済み" : "未設定"}\nWordPress連携：${r.wpTokenConfigured ? "連携済み" : "未連携"}\n初期管理者設定：${r.bootstrapConfigured ? "あり" : "未設定"}\n` +
       r.states.map((s) => `${s.name}：${JSON.stringify(s.data)}`).join("\n") +
       "\n定期ジョブ：" +
       (r.jobs.length
@@ -1033,6 +1039,37 @@
         message("#globalStatus", "WordPress のサイトを保存しました。");
       });
     });
+  $("#wpDisconnect")?.addEventListener("click", () =>
+    action($("#wpDisconnect"), async () => {
+      if (
+        !confirm(
+          "WordPress との連携を解除しますか？（記事の取り込みが止まります）",
+        )
+      )
+        return;
+      await api("/api/admin/wp/token", { method: "DELETE" });
+      await loadOperations();
+      message("#globalStatus", "WordPress との連携を解除しました。");
+    }),
+  );
+  // 「WordPress と連携する」から戻ってきたときの結果
+  {
+    const wp = new URLSearchParams(location.search).get("wp");
+    const text = {
+      connected:
+        "WordPress と連携しました。記事一覧の「WordPressから取得」で取り込めます。",
+      denied:
+        "WordPress との連携を取りやめたか、確認に失敗しました。もう一度お試しください。",
+      failed:
+        "WordPress との連携に失敗しました。アプリの設定（リダイレクト URL）を確認してください。",
+      noapp:
+        "WordPress のアプリが未登録です。Render の環境変数 TBIZ_WP_CLIENT_ID・TBIZ_WP_CLIENT_SECRET を設定してください。",
+    }[wp];
+    if (text) {
+      message("#globalStatus", text, wp !== "connected");
+      history.replaceState(null, "", "/admin" + location.hash);
+    }
+  }
   $("#runMaintenance")?.addEventListener("click", () =>
     action($("#runMaintenance"), async () => {
       const r = await api("/api/admin/maintenance", {

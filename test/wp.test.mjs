@@ -69,7 +69,7 @@ test("WordPress site name is normalized and validated", () => {
   assert.equal(normalizeWpSite(""), "");
   assert.throws(() => normalizeWpSite("tbiz/../x?y"));
   assert.throws(() => normalizeWpSite("localhost"));
-  assert.match(wpErrorMessage({ status: 403 }), /TBIZ_WP_TOKEN/);
+  assert.match(wpErrorMessage({ status: 403 }), /連携/);
 });
 
 test("WordPress articles link inside this site; note articles open note", () => {
@@ -104,4 +104,58 @@ test("WordPress article edit only accepts tags and visibility", () => {
   assert.equal(v.title, undefined);
   assert.equal(v.industry, null);
   assert.equal(v.knowRank, 2);
+});
+
+test("WordPress token is stored encrypted and only readable with the same key", async () => {
+  const { sealToken, openToken } = await import("../server/wp.mjs");
+  const before = process.env.TBIZ_SESSION_SECRET;
+  process.env.TBIZ_SESSION_SECRET = "a".repeat(40);
+  const sealed = sealToken("secret-token-123");
+  assert.doesNotMatch(sealed, /secret-token/);
+  assert.equal(openToken(sealed), "secret-token-123");
+  assert.equal(openToken(sealed.slice(0, -2) + "xx"), "");
+  process.env.TBIZ_SESSION_SECRET = "b".repeat(40);
+  assert.equal(openToken(sealed), "");
+  process.env.TBIZ_SESSION_SECRET = before;
+});
+
+test("WordPress OAuth URL and code exchange", async () => {
+  const { authorizeUrl, exchangeCode } = await import("../server/wp.mjs");
+  process.env.TBIZ_WP_CLIENT_ID = "123";
+  process.env.TBIZ_WP_CLIENT_SECRET = "s";
+  const u = new URL(
+    authorizeUrl({
+      redirectUri: "https://www.t-biztus.com/api/admin/wp/callback",
+      state: "st",
+      site: "tbiz.wordpress.com",
+    }),
+  );
+  assert.equal(
+    u.origin + u.pathname,
+    "https://public-api.wordpress.com/oauth2/authorize",
+  );
+  assert.equal(u.searchParams.get("blog"), "tbiz.wordpress.com");
+  assert.equal(u.searchParams.get("response_type"), "code");
+  let sent;
+  const ok = await exchangeCode(
+    { code: "c", redirectUri: "r" },
+    async (url, init) => {
+      sent = { url, body: String(init.body) };
+      return new Response(
+        JSON.stringify({ access_token: "tok", blog_url: "https://x" }),
+        { status: 200 },
+      );
+    },
+  );
+  assert.equal(ok.token, "tok");
+  assert.equal(sent.url, "https://public-api.wordpress.com/oauth2/token");
+  assert.match(sent.body, /grant_type=authorization_code/);
+  await assert.rejects(
+    exchangeCode(
+      { code: "c", redirectUri: "r" },
+      async () => new Response('{"error":"invalid_grant"}', { status: 400 }),
+    ),
+  );
+  delete process.env.TBIZ_WP_CLIENT_ID;
+  delete process.env.TBIZ_WP_CLIENT_SECRET;
 });

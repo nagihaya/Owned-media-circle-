@@ -11,7 +11,15 @@ import {
   metrics,
   parseJson,
 } from "./db.mjs";
-import { requireEditor, requireAdmin, csrfGuard, emailHash } from "./auth.mjs";
+import {
+  requireEditor,
+  requireAdmin,
+  csrfGuard,
+  emailHash,
+  cookieOptions,
+  configuredOrigin,
+} from "./auth.mjs";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import {
   settingSchema,
   articleSchema,
@@ -20,7 +28,16 @@ import {
 } from "./validation.mjs";
 import { aiReady, storeImage, storeImageUrl, MEDIA_PATH } from "./media.mjs";
 import { syncRss, importNote, enrichPending } from "./rss.mjs";
-import { syncWordPress, normalizeWpSite, wpErrorMessage } from "./wp.mjs";
+import {
+  syncWordPress,
+  normalizeWpSite,
+  wpErrorMessage,
+  oauthReady,
+  authorizeUrl,
+  exchangeCode,
+  saveToken,
+  storedToken,
+} from "./wp.mjs";
 import { maintenance } from "./maintenance.mjs";
 import { formsSchema, googleFormUrl } from "./google-forms.mjs";
 export const admin = Router();
@@ -112,6 +129,57 @@ admin.put("/wp", requireAdmin, async (req, res) => {
   );
   res.json({ ok: true, site: value });
 });
+// 「WordPress と連携する」：WordPress の許可画面へ送り、戻ってきたら鍵を暗号化して保存する
+const wpRedirectUri = (req) =>
+  (configuredOrigin(process.env.TBIZ_PUBLIC_ORIGIN) ||
+    `${req.protocol}://${req.get("host")}`) + "/api/admin/wp/callback";
+const WP_STATE = "tbiz_wp_state";
+admin.get("/wp/connect", requireAdmin, async (req, res) => {
+  if (!oauthReady())
+    return res.redirect(303, "/admin?wp=noapp#operationsAdmin");
+  const state = randomBytes(24).toString("base64url");
+  res.cookie(WP_STATE, state, {
+    ...cookieOptions(req),
+    sameSite: "lax",
+    maxAge: 10 * 60 * 1000,
+  });
+  res.redirect(
+    303,
+    authorizeUrl({
+      redirectUri: wpRedirectUri(req),
+      state,
+      site: (await settings()).wpSite,
+    }),
+  );
+});
+admin.get("/wp/callback", requireAdmin, async (req, res) => {
+  const expected = Buffer.from(String(req.cookies?.[WP_STATE] || ""));
+  const got = Buffer.from(String(req.query.state || ""));
+  res.clearCookie(WP_STATE, { ...cookieOptions(req), sameSite: "lax" });
+  if (
+    !expected.length ||
+    expected.length !== got.length ||
+    !timingSafeEqual(expected, got) ||
+    typeof req.query.code !== "string" ||
+    req.query.code.length > 512
+  )
+    return res.redirect(303, "/admin?wp=denied#operationsAdmin");
+  try {
+    const { token } = await exchangeCode({
+      code: req.query.code,
+      redirectUri: wpRedirectUri(req),
+    });
+    await saveToken(token);
+    res.redirect(303, "/admin?wp=connected#operationsAdmin");
+  } catch (e) {
+    console.error("WordPress connect failed:", e.code || e.name);
+    res.redirect(303, "/admin?wp=failed#operationsAdmin");
+  }
+});
+admin.delete("/wp/token", requireAdmin, async (req, res) => {
+  await saveToken("");
+  res.json({ ok: true });
+});
 admin.post("/wp/sync", async (req, res) => {
   try {
     res.json(await syncWordPress());
@@ -133,7 +201,8 @@ admin.get("/status", async (req, res) => {
       process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
     ),
     cronConfigured: Boolean(process.env.TBIZ_CRON_SECRET),
-    wpTokenConfigured: Boolean(process.env.TBIZ_WP_TOKEN),
+    wpTokenConfigured: Boolean(await storedToken()),
+    wpAppConfigured: oauthReady(),
     bootstrapConfigured: Boolean(process.env.TBIZ_ADMIN_EMAIL),
     states: states.map((x) => ({ ...x, data: parseJson(x.data) })),
     jobs,

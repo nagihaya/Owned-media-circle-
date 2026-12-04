@@ -2,7 +2,13 @@
 // WordPress は「書く道具」として使い、読者はこのサイトだけで記事を読む。
 //  - 取り込み元のサイト：編集画面「WordPress 連携」（管理者のみ）で設定（site_settings.wp_site）
 //  - 非公開サイトを読むためのトークン：Render の環境変数 TBIZ_WP_TOKEN（画面やチャットには出さない）
-import { randomUUID, createHash } from "node:crypto";
+import {
+  randomUUID,
+  createHash,
+  randomBytes,
+  createCipheriv,
+  createDecipheriv,
+} from "node:crypto";
 import sanitizeHtml from "sanitize-html";
 import { query, database, settings } from "./db.mjs";
 import {
@@ -211,9 +217,101 @@ export function classifyTerms(names) {
   });
 }
 
+// ===== 鍵（OAuth のアクセストークン） =====
+// 編集画面の「WordPress と連携する」で受け取った鍵を、TBIZ_SESSION_SECRET から作った鍵で暗号化して DB に保存する。
+// （環境変数 TBIZ_WP_TOKEN があれば、そちらを優先）
+const OAUTH = "https://public-api.wordpress.com/oauth2";
+const tokenKey = () => {
+  const v = process.env.TBIZ_SESSION_SECRET;
+  if (!v || v.length < 32) throw new Error("Session signing key unavailable");
+  return createHash("sha256")
+    .update("tbiz-wp-token:" + v)
+    .digest();
+};
+export function sealToken(token) {
+  const iv = randomBytes(12);
+  const c = createCipheriv("aes-256-gcm", tokenKey(), iv);
+  const body = Buffer.concat([c.update(String(token), "utf8"), c.final()]);
+  return ["v1", iv, c.getAuthTag(), body]
+    .map((x) => (typeof x === "string" ? x : x.toString("base64url")))
+    .join(".");
+}
+export function openToken(sealed) {
+  const [v, iv, tag, body] = String(sealed || "").split(".");
+  if (v !== "v1" || !body) return "";
+  try {
+    const d = createDecipheriv(
+      "aes-256-gcm",
+      tokenKey(),
+      Buffer.from(iv, "base64url"),
+    );
+    d.setAuthTag(Buffer.from(tag, "base64url"));
+    return Buffer.concat([
+      d.update(Buffer.from(body, "base64url")),
+      d.final(),
+    ]).toString("utf8");
+  } catch {
+    return ""; // 鍵（TBIZ_SESSION_SECRET）を変えた場合は読めない → 連携し直す
+  }
+}
+export async function storedToken() {
+  if (process.env.TBIZ_WP_TOKEN) return process.env.TBIZ_WP_TOKEN;
+  const [r] = await query("SELECT wp_token FROM site_settings WHERE id=1");
+  return openToken(r?.wp_token);
+}
+export async function saveToken(token) {
+  await query("UPDATE site_settings SET wp_token=? WHERE id=1", [
+    token ? sealToken(token) : "",
+  ]);
+}
+export const oauthReady = () =>
+  Boolean(process.env.TBIZ_WP_CLIENT_ID && process.env.TBIZ_WP_CLIENT_SECRET);
+// WordPress の許可画面の URL（blog を付けて、このサイトだけを読む鍵にする）
+export function authorizeUrl({ redirectUri, state, site }) {
+  const q = new URLSearchParams({
+    client_id: process.env.TBIZ_WP_CLIENT_ID,
+    redirect_uri: redirectUri,
+    response_type: "code",
+    state,
+  });
+  if (site) q.set("blog", site);
+  return `${OAUTH}/authorize?${q}`;
+}
+// 許可のあとに戻ってきた code を鍵に交換する
+export async function exchangeCode({ code, redirectUri }, fetchFn = fetch) {
+  const r = await fetchFn(`${OAUTH}/token`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/x-www-form-urlencoded",
+      accept: "application/json",
+    },
+    body: new URLSearchParams({
+      client_id: process.env.TBIZ_WP_CLIENT_ID,
+      client_secret: process.env.TBIZ_WP_CLIENT_SECRET,
+      redirect_uri: redirectUri,
+      code,
+      grant_type: "authorization_code",
+    }),
+    redirect: "error",
+    signal: AbortSignal.timeout(15000),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || typeof j.access_token !== "string" || !j.access_token) {
+    const e = new Error(`WordPress OAuth ${r.status}`);
+    e.status = r.status;
+    e.code =
+      typeof j.error === "string" ? j.error.slice(0, 60) : "TOKEN_FAILED";
+    throw e;
+  }
+  return {
+    token: j.access_token,
+    blogUrl: typeof j.blog_url === "string" ? j.blog_url.slice(0, 200) : "",
+  };
+}
+
 // ===== WordPress.com API =====
 export async function wpFetch(path) {
-  const token = process.env.TBIZ_WP_TOKEN;
+  const token = await storedToken();
   const r = await fetch(API + path, {
     headers: {
       accept: "application/json",
@@ -235,7 +333,7 @@ const FIELDS =
 const iso = (d) => (d ? new Date(d).toISOString().slice(0, 19) : "");
 export function wpErrorMessage(e) {
   if (e?.status === 401 || e?.status === 403)
-    return "WordPress に接続できません。トークン（TBIZ_WP_TOKEN）が未設定・期限切れか、サイトを読む権限がありません。";
+    return "WordPress に接続できません。「WordPress と連携する」がまだか、連携が切れています。運用設定から連携し直してください。";
   if (e?.status === 404)
     return "WordPress のサイトが見つかりません。サイト名を確認してください。";
   return "WordPress から取得できませんでした。しばらく待って再試行してください。";

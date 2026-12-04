@@ -85,9 +85,9 @@
 - [ ] WordPress.com でサイトを作る（無料プランでよい）。「設定 → 一般 → プライバシー」を「非公開」にする
 - [ ] 書く人（メンバー）を WordPress のユーザーとして招待する（権限は「投稿者」か「編集者」）
 - [ ] カテゴリを作る：`インタビュー` `活動記録` `ビジネス知識`、業界・コンテンツ（`IT・SaaS` `金融` `ビジコン` `ポップアップ` など、編集画面の選択肢と同じ名前）。同じ名前なら自動で分類される
-- [ ] トークンを発行する（developer.wordpress.com でアプリを作り、OAuth でサイトを読むトークンを取得）
-  - トークンは **チャットや GitHub に貼らない**。Render の「Environment」に `TBIZ_WP_TOKEN` として登録する
-- [ ] 編集画面「運用設定 → WordPress 連携」にサイト名（例：`tbiz.wordpress.com`）を保存
+- [ ] developer.wordpress.com/apps でアプリを作る（リダイレクト URL：`https://www.t-biztus.com/api/admin/wp/callback`）
+- [ ] Render の Environment に `TBIZ_WP_CLIENT_ID`（Client ID）と `TBIZ_WP_CLIENT_SECRET`（Client Secret）を登録（**チャット・GitHub に貼らない**）
+- [ ] 編集画面「運用設定 → WordPress 連携」にサイト名（例：`tbiz.wordpress.com`）を保存し、「WordPress と連携する」→ WordPress の画面で許可
 - [ ] 記事一覧の「WordPressから取得」で取り込み、`/posts/番号` で本文・画像・見出しが正しく出るか確認
 - [ ] 確認：非公開サイトの画像がこのサイトに保存されるか（保存できない場合は Claude に相談）
 - [ ] 確認：WordPress で記事を直す → 取り込み直しで反映される／下書きに戻す → このサイトで非表示になる

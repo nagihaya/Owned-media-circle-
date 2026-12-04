@@ -437,9 +437,6 @@ app.get("/posts/:wpId", async (req, res, next) => {
       mainEntityOfPage: canonical,
       inLanguage: "ja",
       ...(image ? { image: [image] } : {}),
-      ...(a.authorName
-        ? { author: { "@type": "Person", name: a.authorName } }
-        : {}),
       publisher: {
         "@type": "Organization",
         name: s.siteName,

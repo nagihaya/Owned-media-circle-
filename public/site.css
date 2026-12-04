@@ -6034,72 +6034,86 @@ body .ab.ab.hx-more:focus-visible {
   font-size: var(--fs-sm);
   color: var(--color-muted);
 }
-/* 新歓への誘導：横いっぱいの黒い帯 */
-.abx-join {
-  margin: var(--space-7) calc(50% - 50vw) 0;
-  padding: var(--space-8) var(--gutter-end) var(--space-8) var(--gutter-start);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  text-align: center;
+/* 新歓への誘導：左に写真、右に見出しと丸い矢印の「詳しく見る」。全体が1つのリンク */
+.abx-join-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.abx-join-inner {
+.abx-join-link.no-photo {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.abx-join-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.abx-join-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+.abx-join-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  max-width: var(--layout-compact);
-  margin: 0 auto;
-}
-.abx-join-kicker {
-  margin: 0;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  color: var(--color-highlight-6);
+  align-items: flex-start;
+  gap: var(--space-6);
 }
 .abx-join-title {
   margin: 0;
-  font-size: clamp(32px, 5vw, 56px);
+  font-size: clamp(32px, 4vw, 56px);
   line-height: 1.2;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
-.abx-join-text {
-  margin: 0;
-  font-size: var(--fs-base);
-  line-height: 2;
-  color: var(--color-highlight-7);
-}
-.abx-join-btn {
+.abx-join-more {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 52px;
-  margin-top: var(--space-3);
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-pill);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-size: var(--fs-lg);
+  gap: var(--space-5);
+}
+.abx-join-circle {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transition: transform 0.3s var(--ease-out), background-color 0.2s ease;
+}
+.abx-join-circle svg {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.3s var(--ease-out);
+}
+.abx-join-label {
+  font-size: var(--fs-xl);
   font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.08em;
 }
-.abx-join-btn svg {
-  width: 16px;
-  height: 16px;
-}
-@media (hover: hover) {
-  .abx-join-btn:hover {
-    background: var(--color-surface-2);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .abx-join-link:hover .abx-join-photo img {
+    transform: scale(1.03);
+  }
+  .abx-join-link:hover .abx-join-circle svg {
+    transform: translateX(4px);
   }
 }
-.abx-join-btn:active {
-  background: var(--color-surface-2);
+.abx-join-link:active .abx-join-circle {
+  background: var(--color-ink-pressed);
 }
-.abx-join-btn:focus-visible {
-  outline: 3px solid var(--color-paper);
-  outline-offset: 4px;
+.abx-join-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 8px;
+  border-radius: var(--radius-md);
 }
 /* 団体の詳細：1列で中央寄せ */
 .abx-detail .about-outline {
@@ -6118,8 +6132,22 @@ body .ab.ab.hx-more:focus-visible {
   .abx-tl.is-multi .abx-tl-hint {
     display: block;
   }
-  .abx-join {
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-7);
+  .abx-join-link {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .abx-join-body {
+    gap: var(--space-4);
+  }
+  .abx-join-circle {
+    width: 72px;
+    height: 72px;
+  }
+  .abx-join-circle svg {
+    width: 28px;
+    height: 28px;
+  }
+  .abx-join-label {
+    font-size: var(--fs-lg);
   }
 }

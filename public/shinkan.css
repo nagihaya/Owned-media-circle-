@@ -1449,3 +1449,436 @@ html {
     transition: none;
   }
 }
+
+/* ===== 新歓ページに足した欄（代表メッセージ・1年の流れ・数字・活動紹介・入会までの流れ） ===== */
+/* 色の順番（カード・帯グラフ・番号で共通） */
+.sk-c0 { --c: var(--sk-card-pink); }
+.sk-c1 { --c: var(--sk-card-blue); }
+.sk-c2 { --c: var(--sk-card-green); }
+.sk-c3 { --c: var(--sk-card-yellow); }
+.sk-c4 { --c: var(--sk-card-purple); }
+.sk-c5 { --c: var(--sk-card-orange); }
+.skx {
+  background: var(--color-paper);
+  color: var(--color-accent);
+  padding: 88px 0 96px;
+  border-top: 1px solid var(--color-line-soft);
+}
+.skx .skv-head,
+.skx-inner {
+  max-width: 1040px;
+}
+.skx-inner {
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ① 代表メッセージ：左に丸い写真、右に本文と署名 */
+.skmsg .skv-head {
+  max-width: 880px;
+}
+.skmsg-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-7);
+  align-items: start;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.skmsg-body.no-photo {
+  grid-template-columns: 1fr;
+}
+.skmsg-photo {
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--sk-cream);
+}
+.skmsg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.skmsg-text p {
+  margin: 0 0 1.4em;
+  font-size: var(--fs-lg);
+  line-height: 2.1;
+  letter-spacing: 0.04em;
+}
+.skmsg-text .skmsg-sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+}
+.skmsg-role {
+  font-size: var(--fs-md);
+  color: var(--color-text-sub);
+}
+.skmsg-name {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ③ 1年の流れ：頻度の帯と、時期ごとのカード（横に並び、狭い画面では縦） */
+.sky-pace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--sk-cream);
+}
+.sky-pace-label {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.sky-pace-text {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.sky-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sky-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border-top: 6px solid var(--c);
+  background: var(--color-surface);
+}
+.sky-when {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+.sky-what {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.sky-note {
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  color: var(--color-text-sub);
+}
+
+/* ④ 数字で見る：大きな数字のタイルと、割合の帯グラフ */
+.skn-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+.skn-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  border-top: 6px solid var(--c);
+  background: var(--color-surface);
+  text-align: center;
+}
+.skn-num {
+  font-size: clamp(44px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1;
+}
+.skn-unit {
+  margin-left: var(--space-1);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+.skn-label {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+.skn-ratios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6) var(--space-7);
+}
+.skn-ratio-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.skn-bar {
+  display: flex;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+.skn-seg {
+  background: var(--c);
+}
+.skn-seg + .skn-seg {
+  border-left: 2px solid var(--color-paper);
+}
+.skn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
+}
+.skn-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.skn-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.skn-legend-pct {
+  font-weight: 700;
+}
+
+/* ⑤ 活動紹介：「したこと」と「得たこと」をセットにしたカード */
+.ska-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ska-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-5);
+  border: 2px solid var(--c);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+.ska-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ska-dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+}
+.ska-dl dt {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+.ska-dl dd {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.9;
+}
+/* 得たことは色の面で目立たせる */
+.ska-got {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border-left: 4px solid var(--c);
+}
+.ska-got dt {
+  color: var(--color-accent);
+}
+
+/* ⑦ 入会までの流れ：番号付きのステップと、最後の Instagram・LINE ボタン */
+.skj {
+  background: var(--color-surface);
+}
+.skj-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 720px;
+  margin: 0 auto var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+.skj-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+.skj-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1;
+}
+.skj-no span {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+}
+.skj-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.skj-when {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--sk-red);
+}
+.skj-what {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.skj-note {
+  font-size: var(--fs-md);
+  color: var(--color-text-sub);
+}
+.skj-cta {
+  text-align: center;
+}
+.skj-cta-text {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.skj-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.skj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 260px;
+  min-height: 60px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  color: var(--color-paper);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.skj-btn svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.skj-btn-ig {
+  background: linear-gradient(45deg, var(--sk-orange), var(--sk-card-pink), var(--sk-purple));
+}
+.skj-btn-line {
+  background: var(--sk-line-green);
+}
+.skj-btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skj-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--color-shade-3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skj-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .skx {
+    padding: var(--space-8) 0 72px;
+  }
+  .skx-inner,
+  .skmsg-body {
+    padding: 0 18px;
+  }
+  .skmsg-body {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .skmsg-photo {
+    width: 160px;
+    margin: 0 auto;
+  }
+  .skmsg-text p {
+    font-size: var(--fs-base);
+  }
+  /* 1年の流れは縦に1列。色の線は左に */
+  .sky-list {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .sky-item {
+    border-top: 0;
+    border-left: 6px solid var(--c);
+    padding: var(--space-4);
+  }
+  .skn-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+  .skn-stat {
+    padding: var(--space-5) var(--space-3);
+  }
+  .skn-ratios {
+    grid-template-columns: 1fr;
+  }
+  .ska-list {
+    grid-template-columns: 1fr;
+  }
+  .skj-step {
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+  }
+  .skj-no {
+    width: 52px;
+    height: 52px;
+    font-size: var(--fs-xl);
+  }
+  .skj-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

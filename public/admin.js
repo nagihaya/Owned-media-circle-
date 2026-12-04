@@ -83,6 +83,16 @@
       "introLabel",
       "introImageAlt",
       "shinkanFaq",
+      "shinkanMsgText",
+      "shinkanMsgName",
+      "shinkanMsgRole",
+      "shinkanPace",
+      "shinkanYear",
+      "shinkanNumbers",
+      "shinkanRatios",
+      "shinkanActivities",
+      "shinkanSteps",
+      "lineUrl",
       "aboutLead",
       "aboutHistory",
       "memberCount",
@@ -115,6 +125,9 @@
     }
     $("#aboutImagePreview").innerHTML = config.aboutImageUrl
       ? `<img src="${h(config.aboutImageUrl)}" alt="現在の写真">`
+      : "<p>写真は未設定です。</p>";
+    $("#shinkanMsgImagePreview").innerHTML = config.shinkanMsgImageUrl
+      ? `<img src="${h(config.shinkanMsgImageUrl)}" alt="現在の写真">`
       : "<p>写真は未設定です。</p>";
     $("#introImagePreview").innerHTML = config.introImageUrl
       ? `<img src="${h(config.introImageUrl)}" alt="現在の写真">`
@@ -340,6 +353,38 @@
         message("#aboutImageStatus", "写真を外しました。");
       },
       "#aboutImageStatus",
+    ),
+  );
+  // 新歓ページの代表メッセージの写真
+  $("#shinkanMsgImageForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    action(
+      e.submitter,
+      async () => {
+        const url = await upload(e.target.elements.file.files[0]);
+        await api("/api/admin/shinkan-message-image", {
+          method: "PUT",
+          body: { url },
+        });
+        e.target.reset();
+        await loadSettings();
+        message("#shinkanMsgImageStatus", "写真を保存しました。");
+      },
+      "#shinkanMsgImageStatus",
+    );
+  });
+  $("#shinkanMsgImageRemove").addEventListener("click", (e) =>
+    action(
+      e.currentTarget,
+      async () => {
+        await api("/api/admin/shinkan-message-image", {
+          method: "PUT",
+          body: { url: "" },
+        });
+        await loadSettings();
+        message("#shinkanMsgImageStatus", "写真を外しました。");
+      },
+      "#shinkanMsgImageStatus",
     ),
   );
   $("#introImageForm").addEventListener("submit", (e) => {

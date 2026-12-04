@@ -88,6 +88,35 @@ export const settingSchema = z
     introLabel: z.string().trim().max(40).default(""),
     introImageAlt: z.string().trim().max(120).default(""),
     shinkanFaq: z.string().trim().max(6000).default(""),
+    // 新歓ページ：代表メッセージ・1年の流れ・数字・活動紹介・入会までの流れ（空欄の欄は表示しない）
+    shinkanMsgText: z.string().trim().max(1200).default(""),
+    shinkanMsgName: z.string().trim().max(40).default(""),
+    shinkanMsgRole: z.string().trim().max(40).default(""),
+    shinkanPace: z.string().trim().max(120).default(""),
+    shinkanYear: z.string().trim().max(2000).default(""),
+    shinkanNumbers: z.string().trim().max(1000).default(""),
+    shinkanRatios: z.string().trim().max(1500).default(""),
+    shinkanActivities: z.string().trim().max(5000).default(""),
+    shinkanSteps: z.string().trim().max(1500).default(""),
+    lineUrl: z
+      .string()
+      .trim()
+      .max(512)
+      .refine((v) => {
+        if (v === "") return true;
+        try {
+          safeUrl(v);
+          return (
+            new URL(v).protocol === "https:" &&
+            ["line.me", "lin.ee", "page.line.me", "liff.line.me"].includes(
+              new URL(v).hostname,
+            )
+          );
+        } catch {
+          return false;
+        }
+      }, "LINEのURLは https://lin.ee/… または https://line.me/… の形で入力してください（空欄なら非表示）。")
+      .default(""),
     aboutLead: z.string().trim().max(300).default(""),
     aboutHistory: z.string().trim().max(3000).default(""),
     // 「T-Bizとは？」のメンバー数（数字だけ・空欄なら非表示）と、いつ時点か

@@ -396,6 +396,18 @@ admin.put("/about-image", async (req, res) => {
   );
   res.json({ ok: true });
 });
+// 新歓ページの代表メッセージの写真（空文字で外す）
+admin.put("/shinkan-message-image", async (req, res) => {
+  const { url } = z
+    .object({ url: z.string().regex(MEDIA_PATH).max(768).or(z.literal("")) })
+    .strict()
+    .parse(req.body);
+  await query(
+    "UPDATE site_settings SET data=JSON_SET(data,'$.shinkanMsgImageUrl',?),revision=revision+1 WHERE id=1",
+    [url],
+  );
+  res.json({ ok: true });
+});
 // 新歓ページのメンバー紹介（30人まで、並び順どおり）
 admin.put("/shinkan-members", async (req, res) => {
   const { members } = z

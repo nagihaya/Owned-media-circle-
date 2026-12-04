@@ -1,0 +1,57 @@
+<%# 新歓ページに足した欄の組み立て。part で出す欄を選ぶ（message / middle / join）。中身が空の欄は出さない %>
+<% const skSplit = (l) => l.split(/\s*[|｜]\s*/).map((t) => t.trim());
+const skLines = (t) => String(t || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+const skBr = (t) => String(t).split('\n'); %>
+<% if (part === 'message') {
+  /* ===== ① 代表メッセージ：空行で段落を分ける ===== */
+  const msgParas = String(settings.shinkanMsgText || '').split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
+  const msgWho = [settings.shinkanMsgRole, settings.shinkanMsgName].filter(Boolean).join(' ');
+  if (msgParas.length) { %><section class="skx skmsg" aria-labelledby="skmsg-title"><div class="skv-head"><h2 id="skmsg-title"><span lang="en">Message</span><span class="skv-sub">代表メッセージ</span></h2></div>
+<div class="skmsg-body<%= settings.shinkanMsgImageUrl ? '' : ' no-photo' %>"><% if (settings.shinkanMsgImageUrl) { %><figure class="skmsg-photo"><img src="<%= settings.shinkanMsgImageUrl %>" alt="<%= msgWho %>" width="320" height="320" loading="lazy"></figure><% } %><div class="skmsg-text"><% msgParas.forEach((p) => { %><p><% skBr(p).forEach((t, j, all) => { %><%= t %><% if (j < all.length - 1) { %><br><% } %><% }) %></p><% }) %><% if (msgWho) { %><p class="skmsg-sign"><% if (settings.shinkanMsgRole) { %><span class="skmsg-role"><%= settings.shinkanMsgRole %></span><% } %><% if (settings.shinkanMsgName) { %><span class="skmsg-name"><%= settings.shinkanMsgName %></span><% } %></p><% } %></div></div></section><% }
+} %>
+<% if (part === 'middle') {
+  /* ===== ③ 1年の流れ：「時期 | 内容 | ひとこと」 ===== */
+  const yItems = skLines(settings.shinkanYear).map(skSplit).filter((c) => c[0] && c[1]).map((c) => ({ when: c[0], what: c[1], note: c[2] || '' }));
+  if (yItems.length || settings.shinkanPace) { %><section class="skx sky" aria-labelledby="sky-title"><div class="skv-head"><h2 id="sky-title"><span lang="en">Schedule</span><span class="skv-sub">1年の流れ</span></h2></div><div class="skx-inner">
+<% if (settings.shinkanPace) { %><p class="sky-pace"><span class="sky-pace-label">活動の頻度</span><span class="sky-pace-text"><%= settings.shinkanPace %></span></p><% } %>
+<% if (yItems.length) { %><ol class="sky-list"><% yItems.forEach((y, i) => { %><li class="sky-item sk-c<%= i % 6 %>"><span class="sky-when"><%= y.when %></span><span class="sky-what"><%= y.what %></span><% if (y.note) { %><span class="sky-note"><%= y.note %></span><% } %></li><% }) %></ol><% } %>
+</div></section><% }
+  /* ===== ④ 数字で見るT-Biz：メンバー数・「数字 | 単位 | 説明」・割合「グループ | 項目 | 人数」 ===== */
+  const nItems = skLines(settings.shinkanNumbers).map(skSplit).filter((c) => c[0]).map((c) => ({ num: c[0], unit: c[1] || '', label: c[2] || '' }));
+  if (settings.memberCount) nItems.unshift({ num: Number(settings.memberCount).toLocaleString('ja-JP'), unit: '人', label: 'メンバー' + (settings.memberAsOf ? '（' + settings.memberAsOf + '）' : '') });
+  const rGroups = new Map();
+  for (const c of skLines(settings.shinkanRatios).map(skSplit)) {
+    const n = Number(String(c[2] || '').replace(/[^\d.]/g, ''));
+    if (!c[0] || !c[1] || !(n > 0)) continue;
+    if (!rGroups.has(c[0])) rGroups.set(c[0], []);
+    rGroups.get(c[0]).push({ label: c[1], n });
+  }
+  if (nItems.length || rGroups.size) { %><section class="skx skn" aria-labelledby="skn-title"><div class="skv-head"><h2 id="skn-title"><span lang="en">Numbers</span><span class="skv-sub">数字で見る<%= settings.siteName %></span></h2></div><div class="skx-inner">
+<% if (nItems.length) { %><ul class="skn-stats"><% nItems.forEach((s, i) => { %><li class="skn-stat sk-c<%= i % 6 %>"><span class="skn-num"><%= s.num %><% if (s.unit) { %><span class="skn-unit"><%= s.unit %></span><% } %></span><% if (s.label) { %><span class="skn-label"><%= s.label %></span><% } %></li><% }) %></ul><% } %>
+<% if (rGroups.size) { %><div class="skn-ratios"><% for (const [g, rows] of rGroups) { const total = rows.reduce((a, r) => a + r.n, 0); %><div class="skn-ratio"><h3 class="skn-ratio-title"><%= g %>の割合</h3><div class="skn-bar" aria-hidden="true"><% rows.forEach((r, i) => { %><span class="skn-seg sk-c<%= i % 6 %>" style="width:<%= (r.n / total * 100).toFixed(2) %>%"></span><% }) %></div><ul class="skn-legend"><% rows.forEach((r, i) => { %><li class="sk-c<%= i % 6 %>"><span class="skn-swatch" aria-hidden="true"></span><span class="skn-legend-label"><%= r.label %></span><span class="skn-legend-pct"><%= Math.round(r.n / total * 100) %>%</span></li><% }) %></ul></div><% } %></div><% } %>
+</div></section><% }
+  /* ===== ⑤ 活動紹介：「# タイトル」「した：」「得た：」 ===== */
+  const acts = [];
+  let actMode = null;
+  for (const raw of String(settings.shinkanActivities || '').split(/\r?\n/)) {
+    const l = raw.trim();
+    const mt = l.match(/^[#＃]\s*(.+)$/), md = l.match(/^した\s*[:：]\s*(.*)$/), mg = l.match(/^得た\s*[:：]\s*(.*)$/);
+    if (mt) { acts.push({ title: mt[1], did: [], got: [] }); actMode = null; }
+    else if (!acts.length) continue;
+    else if (md) { actMode = 'did'; acts[acts.length - 1].did.push(md[1]); }
+    else if (mg) { actMode = 'got'; acts[acts.length - 1].got.push(mg[1]); }
+    else if (actMode) acts[acts.length - 1][actMode].push(l);
+  }
+  const actItems = acts.map((a) => ({ title: a.title, did: a.did.join('\n').trim(), got: a.got.join('\n').trim() })).filter((a) => a.title && (a.did || a.got));
+  if (actItems.length) { %><section class="skx ska" aria-labelledby="ska-title"><div class="skv-head"><h2 id="ska-title"><span lang="en">Activities</span><span class="skv-sub">活動紹介</span></h2></div><div class="skx-inner">
+<ul class="ska-list"><% actItems.forEach((a, i) => { %><li class="ska-card sk-c<%= i % 6 %>"><h3 class="ska-title"><%= a.title %></h3><dl class="ska-dl"><% if (a.did) { %><div><dt>したこと</dt><dd><% skBr(a.did).forEach((t, j, all) => { %><%= t %><% if (j < all.length - 1) { %><br><% } %><% }) %></dd></div><% } %><% if (a.got) { %><div class="ska-got"><dt>得たこと</dt><dd><% skBr(a.got).forEach((t, j, all) => { %><%= t %><% if (j < all.length - 1) { %><br><% } %><% }) %></dd></div><% } %></dl></li><% }) %></ul>
+</div></section><% }
+} %>
+<% if (part === 'join') {
+  /* ===== ⑦ 入会までの流れ：「日付・時期 | 内容 | 補足」と、最後に Instagram・LINE へのボタン ===== */
+  const steps = skLines(settings.shinkanSteps).map(skSplit).filter((c) => c[0] && c[1]).map((c) => ({ when: c[0], what: c[1], note: c[2] || '' }));
+  if (steps.length || settings.instagramUrl || settings.lineUrl) { %><section class="skx skj" aria-labelledby="skj-title"><div class="skv-head"><h2 id="skj-title"><span lang="en">How to Join</span><span class="skv-sub">入会までの流れ</span></h2></div><div class="skx-inner">
+<% if (steps.length) { %><ol class="skj-steps"><% steps.forEach((s, i) => { %><li class="skj-step"><span class="skj-no" aria-hidden="true"><span lang="en">STEP</span><%= i + 1 %></span><span class="skj-body"><span class="skj-when"><%= s.when %></span><span class="skj-what"><%= s.what %></span><% if (s.note) { %><span class="skj-note"><%= s.note %></span><% } %></span></li><% }) %></ol><% } %>
+<div class="skj-cta"><p class="skj-cta-text">最新の日程や連絡は、SNSでお知らせしています。</p><div class="skj-buttons"><% if (settings.instagramUrl) { %><a class="skj-btn skj-btn-ig" href="<%= settings.instagramUrl %>" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>Instagramを見る<span class="sk-sr">（新しいタブで開く）</span></a><% } %><% if (settings.lineUrl) { %><a class="skj-btn skj-btn-line" href="<%= settings.lineUrl %>" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>LINEで友だち追加<span class="sk-sr">（新しいタブで開く）</span></a><% } %></div></div>
+</div></section><% }
+} %>

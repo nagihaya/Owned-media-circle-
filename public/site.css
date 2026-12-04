@@ -4807,13 +4807,16 @@ main .section-title.section-title-en {
   /* 横は画面いっぱい、縦は画面の6割ほど（文字が多いときは文字に合わせて伸びる） */
   min-height: clamp(440px, 62svh, 620px);
   margin: 0 calc(50% - 50vw);
-  /* 下は右下の新歓ボタン（高さ64px）の分をあけて、中身と重ならないようにする */
-  padding: var(--space-6) 0 calc(var(--space-8) + var(--space-7));
+  padding: var(--space-6) 0;
   overflow: hidden;
   background: var(--color-accent);
   color: var(--color-paper);
   /* 触れたときの灰色の点滅を出さない */
   -webkit-tap-highlight-color: transparent;
+}
+/* 右下の新歓ボタン（高さ64px）を出すときは、その分を下にあけて中身と重ならないようにする */
+.hx.has-badge {
+  padding-bottom: calc(var(--space-8) + var(--space-7));
 }
 .hx-photo {
   position: absolute;
@@ -5018,6 +5021,8 @@ body .ab.ab.hx-more:focus-visible {
   .hx {
     min-height: clamp(420px, 70svh, 600px);
     place-items: center;
+  }
+  .hx.has-badge {
     padding-bottom: 88px;
   }
   .hx-copy {

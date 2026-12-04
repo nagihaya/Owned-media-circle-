@@ -31,7 +31,7 @@ const heroHasMark = /[*＊][^*＊\n]+[*＊]/.test(settings.introCatch || ''); %>
 <% } else if(route==='/about'){ %>
 <% const nl=(t)=>String(t).split('\n'); %>
 <div class="about-page">
-<section class="about-hero<%= settings.aboutImageUrl?' has-photo':'' %>"><div class="about-hero-copy"><p class="about-kicker" lang="en">ABOUT</p><h1 class="about-title"><span lang="en">About Us</span><span class="about-title-ja">私たちについて</span></h1><% if(settings.aboutLead){ %><p class="about-lead"><%= settings.aboutLead %></p><% } %></div><% if(settings.aboutImageUrl){ %><div class="about-hero-photo"><img src="<%= settings.aboutImageUrl %>" alt="" fetchpriority="high"></div><% } %></section>
+<section class="about-hero<%= settings.aboutImageUrl?' has-photo':'' %>"><div class="about-hero-copy"><h1 class="about-title"><span lang="en">About Us</span><span class="about-title-ja">私たちについて</span></h1><% if(settings.aboutLead){ %><p class="about-lead"><%= settings.aboutLead %></p><% } %></div><% if(settings.aboutImageUrl){ %><div class="about-hero-photo"><img src="<%= settings.aboutImageUrl %>" alt="" fetchpriority="high"></div><% } %></section>
 <% if(settings.introCatch){ %><section class="about-statement"><p class="about-statement-text"><% settings.introCatch.split(/\r?\n/).forEach((line,li,all)=>{ %><%= line.replace(/[*＊]/g,'') %><% if(li<all.length-1){ %><br><% } %><% }) %></p><p class="about-purpose"><%= tbizProfile.purpose %></p></section><% } %>
 <%- include('about-sections') %>
 <section class="about-profile abx-detail" aria-labelledby="abx-detail-t"><h2 id="abx-detail-t" class="about-profile-title"><span lang="en">Details</span><span class="about-sub">団体の詳細</span></h2>

@@ -3702,12 +3702,6 @@ main .page:has(.about-page) {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   column-gap: var(--space-8);
 }
-.about-kicker {
-  margin: 0 0 56px;
-  font-size: var(--fs-md);
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-}
 .about-title {
   display: flex;
   flex-direction: column;
@@ -3876,9 +3870,6 @@ main .page:has(.about-page) {
     order: -1;
     min-height: 0;
     aspect-ratio: 4 / 3;
-  }
-  .about-kicker {
-    margin-bottom: var(--space-5);
   }
   .about-title {
     margin-bottom: var(--space-5);

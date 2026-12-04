@@ -3746,7 +3746,7 @@ main .page:has(.about-page) {
   object-fit: cover;
 }
 .about-statement {
-  padding: 160px 0 40px;
+  padding: var(--space-7) 0 40px;
 }
 .about-statement-text {
   margin: 0 0 40px;
@@ -3864,6 +3864,10 @@ main .page:has(.about-page) {
   color: var(--color-muted);
 }
 @media (max-width: 900px) {
+  /* スマホ・タブレットは高さをそろえず、中身の高さだけにする（下の大きな一文との間をあけすぎない） */
+  .about-hero {
+    min-height: 0;
+  }
   .about-hero.has-photo {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 40px;
@@ -3885,7 +3889,7 @@ main .page:has(.about-page) {
     line-height: 2;
   }
   .about-statement {
-    padding-top: 96px;
+    padding-top: var(--space-7);
   }
 
   .about-profile {

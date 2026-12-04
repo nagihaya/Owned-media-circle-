@@ -4812,6 +4812,8 @@ main .section-title.section-title-en {
   overflow: hidden;
   background: var(--color-accent);
   color: var(--color-paper);
+  /* 触れたときの灰色の点滅を出さない */
+  -webkit-tap-highlight-color: transparent;
 }
 .hx-photo {
   position: absolute;
@@ -4822,6 +4824,12 @@ main .section-title.section-title-en {
   object-fit: cover;
   opacity: 0;
   transition: opacity 1.4s ease;
+  /* スマホで写真に触れたとき、長押しの画像プレビュー（浮き上がる動き）や保存メニュー・選択が出ないようにする。
+     写真はただの背景なので、指の操作はそのままページのスクロールに渡す */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .hx-photo.is-on {
   opacity: 1;
@@ -4833,6 +4841,7 @@ main .section-title.section-title-en {
   z-index: -1;
   background:
     linear-gradient(180deg, var(--color-shade-3) 0%, var(--color-shade-5) 55%, var(--color-shade-6) 100%);
+  pointer-events: none;
 }
 .hx-copy {
   display: flex;
@@ -4944,8 +4953,13 @@ body .ab.ab.hx-more:focus-visible {
   .hx-badge-track {
     animation: hx-marquee 14s linear infinite;
   }
-  .hx-badge:hover .hx-badge-track,
   .hx-badge:focus-visible .hx-badge-track {
+    animation-play-state: paused;
+  }
+}
+/* マウスを乗せたときだけ止める（スマホは触れると「乗せたまま」扱いになり、流れが止まったままになるため） */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hx-badge:hover .hx-badge-track {
     animation-play-state: paused;
   }
 }

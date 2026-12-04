@@ -206,15 +206,15 @@ async function localizeBody(html, store) {
 // WordPress のカテゴリ・タグの名前が、このサイトの記事タイプ・業界・コンテンツと同じなら、その分類にする
 export function classifyTerms(names) {
   const set = new Set(names.map((n) => String(n).trim()));
+  const industry = INDUSTRIES.find((t) => set.has(t)) || null;
+  const activityKind = ACTIVITY_KINDS.find((t) => set.has(t)) || null;
+  // WordPress では子カテゴリー（例：ビジコン）だけにチェックを入れても親（活動記録）は付かないので、
+  // 種類が選ばれていなければ子から決める（コンテンツ → 活動記録、業界 → インタビュー）
   const type =
     TYPES.find((t) => set.has(t)) ||
     Object.entries(LEGACY_TYPES).find(([k]) => set.has(k))?.[1] ||
-    null;
-  return articleTags({
-    type,
-    industry: INDUSTRIES.find((t) => set.has(t)) || null,
-    activityKind: ACTIVITY_KINDS.find((t) => set.has(t)) || null,
-  });
+    (activityKind ? "活動記録" : industry ? "インタビュー" : null);
+  return articleTags({ type, industry, activityKind });
 }
 
 // ===== 鍵（OAuth のアクセストークン） =====

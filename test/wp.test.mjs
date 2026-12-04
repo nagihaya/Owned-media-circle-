@@ -58,6 +58,17 @@ test("WordPress categories map to this site's article tags", () => {
     activityKind: "ポップアップ",
   });
   assert.equal(classifyTerms(["未分類"]).type, null);
+  // 子カテゴリーだけでも親の種類が決まる
+  assert.deepEqual(classifyTerms(["ビジコン"]), {
+    type: "活動記録",
+    industry: null,
+    activityKind: "ビジコン",
+  });
+  assert.deepEqual(classifyTerms(["金融"]), {
+    type: "インタビュー",
+    industry: "金融",
+    activityKind: null,
+  });
 });
 
 test("WordPress site name is normalized and validated", () => {

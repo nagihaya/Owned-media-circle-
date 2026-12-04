@@ -90,6 +90,16 @@ export const settingSchema = z
     shinkanFaq: z.string().trim().max(6000).default(""),
     aboutLead: z.string().trim().max(300).default(""),
     aboutHistory: z.string().trim().max(3000).default(""),
+    // 「T-Bizとは？」のメンバー数（数字だけ・空欄なら非表示）と、いつ時点か
+    memberCount: z
+      .string()
+      .trim()
+      .regex(
+        /^\d{0,5}$/,
+        "メンバー数は半角数字で入力してください（空欄なら非表示）。",
+      )
+      .default(""),
+    memberAsOf: z.string().trim().max(40).default(""),
     joinTitle: z.string().trim().max(40).default(""),
     joinText: z.string().trim().max(300).default(""),
     joinUrl: webUrl.or(z.literal("")).default(""),

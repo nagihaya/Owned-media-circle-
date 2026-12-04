@@ -120,10 +120,18 @@ export function cleanAuthors(list) {
     .slice(0, 50)
     .map((a) => ({
       url: typeof a.url === "string" && GALLERY_PATH.test(a.url) ? a.url : "",
-      name: String(a.name || "").trim().slice(0, 40),
-      role: String(a.role || "").trim().slice(0, 60),
-      bio: String(a.bio || "").trim().slice(0, 200),
-      noteUrl: /^https:\/\/[^\s"'<>]+$/.test(String(a.noteUrl || "")) ? String(a.noteUrl).slice(0, 300) : "",
+      name: String(a.name || "")
+        .trim()
+        .slice(0, 40),
+      role: String(a.role || "")
+        .trim()
+        .slice(0, 60),
+      bio: String(a.bio || "")
+        .trim()
+        .slice(0, 200),
+      noteUrl: /^https:\/\/[^\s"'<>]+$/.test(String(a.noteUrl || ""))
+        ? String(a.noteUrl).slice(0, 300)
+        : "",
     }));
 }
 // 新歓ページのメンバー紹介：写真（保存済み画像のみ）・吹き出し（入った理由）・タグ
@@ -133,16 +141,27 @@ export function cleanShinkanMembers(list) {
     .slice(0, 30)
     .map((m) => ({
       url: typeof m.url === "string" && GALLERY_PATH.test(m.url) ? m.url : "",
-      bubble: String(m.bubble || "").trim().slice(0, 60),
+      bubble: String(m.bubble || "")
+        .trim()
+        .slice(0, 60),
       tags: (Array.isArray(m.tags) ? m.tags : [])
-        .map((t) => String(t).replace(/^[#＃]+/, "").trim().slice(0, 20))
+        .map((t) =>
+          String(t)
+            .replace(/^[#＃]+/, "")
+            .trim()
+            .slice(0, 20),
+        )
         .filter(Boolean)
         .slice(0, 5),
       qa: (Array.isArray(m.qa) ? m.qa : [])
         .filter((x) => x && typeof x === "object")
         .map((x) => ({
-          q: String(x.q || "").trim().slice(0, 40),
-          a: String(x.a || "").trim().slice(0, 120),
+          q: String(x.q || "")
+            .trim()
+            .slice(0, 40),
+          a: String(x.a || "")
+            .trim()
+            .slice(0, 120),
         }))
         .filter((x) => x.q && x.a)
         .slice(0, 6),
@@ -163,6 +182,8 @@ export function publicSettings(s) {
     shinkanFaq,
     aboutLead,
     aboutHistory,
+    memberCount,
+    memberAsOf,
     aboutImageUrl,
     joinTitle,
     joinText,
@@ -194,6 +215,8 @@ export function publicSettings(s) {
     shinkanFaq: shinkanFaq || "",
     aboutLead: aboutLead || "",
     aboutHistory: aboutHistory || "",
+    memberCount: memberCount || "",
+    memberAsOf: memberAsOf || "",
     aboutImageUrl: aboutImageUrl || "",
     joinTitle: joinTitle || "",
     joinText: joinText || "",
@@ -315,15 +338,28 @@ export async function slides(publicOnly = true) {
   );
 }
 export async function homeData() {
-  const [s, sl, interview, knowledge, activity, latest, featuredRows, knowRows] = await Promise.all([
+  const [
+    s,
+    sl,
+    interview,
+    knowledge,
+    activity,
+    latest,
+    featuredRows,
+    knowRows,
+  ] = await Promise.all([
     settings(),
     slides(),
     articleList({ category: "interviews" }),
     articleList({ category: "knowledge" }),
     articleList({ type: "活動記録" }),
     articleList({}),
-    query("SELECT * FROM articles WHERE visible=1 AND featured=1 ORDER BY published_at DESC,created_at DESC,id DESC LIMIT 5"),
-    query("SELECT * FROM articles WHERE visible=1 AND know_rank BETWEEN 1 AND 3 ORDER BY know_rank"),
+    query(
+      "SELECT * FROM articles WHERE visible=1 AND featured=1 ORDER BY published_at DESC,created_at DESC,id DESC LIMIT 5",
+    ),
+    query(
+      "SELECT * FROM articles WHERE visible=1 AND know_rank BETWEEN 1 AND 3 ORDER BY know_rank",
+    ),
   ]);
   // 注目の記事（ホームのスライドショー）：印の付いた記事。5件に満たなければ新しい記事で補う
   const featured = featuredRows.map(mapArticle);
@@ -333,13 +369,21 @@ export async function homeData() {
   }
   // 最新の記事：スライドショーに出した記事を除いて新しい順に6件（記事が少なく6件に満たないときは、除いた記事も新しい順に足す）
   const shown = new Set(featured.map((f) => f.id));
-  const latestRest = [...latest.items.filter((a) => !shown.has(a.id)), ...latest.items.filter((a) => shown.has(a.id))].slice(0, 6);
+  const latestRest = [
+    ...latest.items.filter((a) => !shown.has(a.id)),
+    ...latest.items.filter((a) => shown.has(a.id)),
+  ].slice(0, 6);
   // 「“T-Biz”をもっと知る」：編集画面で1〜3番目に指定した記事を先頭に、残りは活動記録の新しい順で6件。
   // 最新の記事と重なる記事は後回しにする（足りないときだけ使う）
   const know = knowRows.map(mapArticle);
   const inLatest = new Set(latestRest.map((a) => a.id));
-  const activityRest = activity.items.filter((a) => !know.some((k) => k.id === a.id));
-  for (const a of [...activityRest.filter((a) => !inLatest.has(a.id)), ...activityRest.filter((a) => inLatest.has(a.id))]) {
+  const activityRest = activity.items.filter(
+    (a) => !know.some((k) => k.id === a.id),
+  );
+  for (const a of [
+    ...activityRest.filter((a) => !inLatest.has(a.id)),
+    ...activityRest.filter((a) => inLatest.has(a.id)),
+  ]) {
     if (know.length >= 6) break;
     know.push(a);
   }

@@ -85,6 +85,8 @@
       "shinkanFaq",
       "aboutLead",
       "aboutHistory",
+      "memberCount",
+      "memberAsOf",
       "joinTitle",
       "joinText",
       "joinUrl",

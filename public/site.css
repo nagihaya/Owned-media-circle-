@@ -4748,7 +4748,7 @@ main .section-title.section-title-en {
   margin-top: var(--space-7);
 }
 .hs-voices {
-  padding-bottom: 112px;
+  padding-bottom: var(--space-6);
 }
 
 @media (max-width: 900px) {
@@ -5851,5 +5851,275 @@ body .ab.ab.hx-more:focus-visible {
   }
   .pa-body h3 {
     font-size: var(--fs-lg);
+  }
+}
+
+/* ===================== T-Bizとは？：年表（数直線）→ メンバー数 → メンバーの声 → 新歓への誘導 → 団体の詳細 ===================== */
+.section.abx {
+  padding-top: 96px;
+  padding-bottom: var(--space-6);
+}
+/* 年表：横の線に年の目盛り。出来事は年・月の位置に点を打ち、説明を上下交互に出す。入りきらないときは横にスクロール */
+.abx-tl-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: var(--space-3);
+}
+.abx-tl-scroll:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+.abx-tl-track {
+  --tl-pad: 120px;
+  --tl-card: 220px;
+  --tl-year: 280px;
+  position: relative;
+  /* 年ごとの最低の幅と、説明どうしが重ならない幅（--tl-span：全体の月数、--tl-mingap：同じ側で最も近い2つの月数の差）の大きいほう */
+  min-width: max(
+    100%,
+    calc(var(--tl-years) * var(--tl-year) + 2 * var(--tl-pad)),
+    calc(var(--tl-span) * (var(--tl-card) + var(--space-4)) / var(--tl-mingap) + 2 * var(--tl-pad))
+  );
+  height: 440px;
+}
+.abx-tl-axis {
+  position: absolute;
+  left: var(--tl-pad);
+  right: var(--tl-pad);
+  top: 50%;
+  height: 2px;
+  background: var(--color-ink);
+}
+.abx-tl-tick {
+  position: absolute;
+  top: -6px;
+  width: 1px;
+  height: 14px;
+  background: var(--color-ink);
+}
+.abx-tl-tick > span {
+  position: absolute;
+  top: 20px;
+  left: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+/* 今の位置 */
+.abx-tl-now {
+  position: absolute;
+  top: -9px;
+  width: 0;
+}
+.abx-tl-now > span {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1em;
+}
+.abx-tl-list {
+  position: absolute;
+  inset: 0 var(--tl-pad);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.abx-tl-ev {
+  position: absolute;
+  top: calc(50% + 1px);
+  width: 0;
+}
+.abx-tl-dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-paper);
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-ink);
+}
+/* 点と説明をつなぐ細い線 */
+.abx-tl-ev::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  background: var(--color-line-strong);
+}
+.abx-tl-ev.is-up::before {
+  bottom: 9px;
+  height: 22px;
+}
+.abx-tl-ev.is-down::before {
+  top: 9px;
+  height: 46px;
+}
+.abx-tl-card {
+  position: absolute;
+  left: 0;
+  width: var(--tl-card);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+  transform: translateX(-50%);
+}
+.abx-tl-ev.is-up .abx-tl-card {
+  bottom: 31px;
+}
+.abx-tl-ev.is-down .abx-tl-card {
+  top: 55px;
+}
+.abx-tl-date {
+  display: block;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.abx-tl-text {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-md);
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.abx-tl-hint {
+  display: none;
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  text-align: right;
+}
+/* メンバー数：数字を大きく */
+.abx-members {
+  text-align: center;
+}
+.abx-members .hs-head {
+  display: flex;
+  justify-content: center;
+}
+.abx-members-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+.abx-members-num {
+  font-size: clamp(72px, 12vw, 140px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.abx-members-unit {
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+}
+.abx-members-asof {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+/* 新歓への誘導：横いっぱいの黒い帯 */
+.abx-join {
+  margin: var(--space-7) calc(50% - 50vw) 0;
+  padding: var(--space-8) var(--gutter-end) var(--space-8) var(--gutter-start);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-align: center;
+}
+.abx-join-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--layout-compact);
+  margin: 0 auto;
+}
+.abx-join-kicker {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--color-highlight-6);
+}
+.abx-join-title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.abx-join-text {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 2;
+  color: var(--color-highlight-7);
+}
+.abx-join-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  margin-top: var(--space-3);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.abx-join-btn svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .abx-join-btn:hover {
+    background: var(--color-surface-2);
+  }
+}
+.abx-join-btn:active {
+  background: var(--color-surface-2);
+}
+.abx-join-btn:focus-visible {
+  outline: 3px solid var(--color-paper);
+  outline-offset: 4px;
+}
+/* 団体の詳細：1列で中央寄せ */
+.abx-detail .about-outline {
+  max-width: var(--layout-narrow);
+}
+@media (max-width: 767px) {
+  .section.abx {
+    padding-top: var(--space-8);
+  }
+  .abx-tl-track {
+    --tl-pad: 92px;
+    --tl-card: 172px;
+    --tl-year: 200px;
+    height: 460px;
+  }
+  .abx-tl.is-multi .abx-tl-hint {
+    display: block;
+  }
+  .abx-join {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
   }
 }

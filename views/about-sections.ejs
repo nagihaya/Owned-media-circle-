@@ -1,21 +1,35 @@
-<%# Aboutページ下部：数字で見るT-Biz／3つの活動／1年の流れ／最新の記事／メンバーの声（空のものは出さない） %>
-<% /* ===== 2. 数字で見るT-Biz（編集画面「ホーム：数字で見るT-Biz」。空欄なら非表示） ===== */
-const hStats = String(settings.homeStats || '').split(/\r?\n/).map((l) => l.split(/[|｜]/).map((x) => x.trim())).filter((c) => c[0] && c[2]).map((c) => ({ num: c[0], unit: c[1] || '', label: c[2] })).slice(0, 8); %>
-<% if(hStats.length){ %><section class="section hs hs-stats" aria-labelledby="hs-stats-t"><div class="hs-head"><h2 id="hs-stats-t" class="section-title section-title-en"><span class="en" lang="en">Numbers</span><span class="ja">数字で見るT-Biz</span></h2></div><ul class="hs-stats-list"><% for(const st of hStats){ %><li><span class="hs-num"><%= st.num %><% if(st.unit){ %><span class="hs-unit"><%= st.unit %></span><% } %></span><span class="hs-label"><%= st.label %></span></li><% } %></ul></section><% } %>
-<% /* ===== 3. 3つの活動 ===== */ const activityHref='/articles?type='+encodeURIComponent('活動記録');
-const hActs = [
-  ['01', '企業インタビュー', '経営者や社員の方に直接お話を聞き、仕事や会社のリアルを記事にしています。', '/interviews', 'インタビューを読む', 'circle'],
-  ['02', 'ビジネス知識の発信', '学生のうちに知っておきたいビジネスの知識を、わかりやすくまとめて発信しています。', '/knowledge', '記事を読む', 'square'],
-  ['03', 'イベント・出店', '学園祭への出店やイベントなど、教室の外でも「やってみたい」を形にしています。', activityHref, '活動記録を見る', 'triangle'],
-]; %>
-<section class="section hs hs-acts" id="activities" aria-labelledby="hs-acts-t"><div class="hs-head"><h2 id="hs-acts-t" class="section-title section-title-en"><span class="en" lang="en">What we do</span><span class="ja">3つの活動</span></h2></div><ul class="hs-acts-list"><% for(const [no,title,text,href,more,shape] of hActs){ %><li class="hs-act"><span class="hs-act-no" lang="en"><%= no %></span><h3><%= title %></h3><p><%= text %></p><a class="ab" href="<%= href %>"><%= more %><%- include('arrow') %></a></li><% } %></ul></section>
-<% /* ===== 4. 1年の流れ（編集画面「ホーム：1年の流れ」。空欄なら非表示） ===== */
-const hYear = String(settings.homeTimeline || '').split(/\r?\n/).map((l) => l.split(/[|｜]/).map((x) => x.trim())).filter((c) => c[0] && c[1]).map((c) => ({ when: c[0], what: c[1], note: c[2] || '' })).slice(0, 12); %>
-<% if(hYear.length){ %><section class="section hs hs-year" aria-labelledby="hs-year-t"><div class="hs-head"><h2 id="hs-year-t" class="section-title section-title-en"><span class="en" lang="en">Our year</span><span class="ja">1年の流れ</span></h2></div><ol class="hs-year-list" style="--n:<%= hYear.length %>"><% for(const y of hYear){ %><li><span class="hs-year-when"><%= y.when %></span><span class="hs-year-dot" aria-hidden="true"></span><span class="hs-year-what"><%= y.what %></span><% if(y.note){ %><span class="hs-year-note"><%= y.note %></span><% } %></li><% } %></ol></section><% } %>
-<% /* ===== 5. 最新の記事（インタビュー・ビジネス知識・活動記録をまとめて新しい順。記事がないカテゴリは出さない） ===== */
-const hSeen = new Set(); const hLatest = [...(data.interviews || []), ...(data.knowledge || []), ...(data.activity || [])].filter((a) => !hSeen.has(a.id) && hSeen.add(a.id)).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 6);
-const hCats = [['インタビュー', '/interviews', (data.interviews || []).length], ['ビジネス知識', '/knowledge', (data.knowledge || []).length], ['活動記録', activityHref, (data.activity || []).length]].filter((c) => c[2]); %>
-<% if(hLatest.length){ %><section class="section hs hs-latest" aria-labelledby="hs-latest-t"><div class="hs-head"><h2 id="hs-latest-t" class="section-title section-title-en"><span class="en" lang="en">Latest</span><span class="ja">最新の記事</span></h2></div><div class="article-grid"><%- include('cards',{items:hLatest}) %></div><nav class="hs-cats" aria-label="カテゴリごとの記事一覧"><% for(const [label,href] of hCats){ %><a class="ab" href="<%= href %>"><%= label %><%- include('arrow') %></a><% } %></nav></section><% } %>
-<% /* ===== 6. メンバーの声（新歓メンバー紹介の「入った理由」から先頭3人） ===== */
-const hVoices = (settings.shinkanMembers || []).filter((m) => m.bubble).slice(0, 3); %>
-<% if(hVoices.length){ %><section class="section hs hs-voices" aria-labelledby="hs-voices-t"><div class="hs-head"><h2 id="hs-voices-t" class="section-title section-title-en"><span class="en" lang="en">Voices</span><span class="ja">メンバーの声</span></h2></div><ul class="hs-voices-list"><% hVoices.forEach((m, i) => { %><li class="hs-voice hs-voice-<%= i %>"><% if(m.url){ %><img src="<%= m.url %>" alt="" width="96" height="96" loading="lazy"><% } else { %><span class="hs-voice-noimg" aria-hidden="true"></span><% } %><p class="hs-voice-text"><%= m.bubble %></p><% if(m.tags && m.tags.length){ %><p class="hs-voice-tags"><%= m.tags.slice(0, 2).map((t) => '#' + t).join(' ') %></p><% } %></li><% }) %></ul><div class="hs-voices-more"><a class="ab" href="/shinkan" target="_blank" rel="noopener">新歓ページでもっと見る<%- include('arrow') %><span class="sr-only">（新しいタブで開く）</span></a></div></section><% } %>
+<%# 「T-Bizとは？」の中ほど：年表（数直線）→ メンバー数 → メンバーの声 → 新歓への誘導（空のものは出さない） %>
+<% /* ===== 年表：沿革（編集画面「T-Bizとは？」ページの沿革）を、年の目盛りが付いた横の線に並べる =====
+   線の長さは最初の年から今年の年末まで。出来事は年・月の位置に置き、上下交互に説明を出す。月がない行は年の初めに置く */
+const nowJ = new Date(Date.now() + 9 * 3600e3); const nowY = nowJ.getUTCFullYear(); const nowM = nowJ.getUTCMonth() + 1;
+const tlEvents = [];
+for (const raw of String(settings.aboutHistory || '').split(/\r?\n/)) {
+  const line = raw.trim(); if (!line) continue;
+  const m = line.match(/^(\d{4})\s*[.\/\-年]?\s*(?:(\d{1,2})\s*月?)?[\s　:：]+(.+)$/);
+  if (!m) { if (tlEvents.length) tlEvents[tlEvents.length - 1].text += '\n' + line; continue; }
+  const mo = m[2] ? Math.min(12, Math.max(1, Number(m[2]))) : null;
+  tlEvents.push({ y: Number(m[1]), m: mo, text: m[3] });
+}
+tlEvents.sort((a, b) => (a.y * 12 + (a.m || 1)) - (b.y * 12 + (b.m || 1)));
+const tlStart = tlEvents.length ? tlEvents[0].y : nowY;
+const tlEnd = tlEvents.length ? Math.max(tlEvents[tlEvents.length - 1].y, nowY) : nowY;
+const tlSpan = (tlEnd - tlStart + 1) * 12;
+const tlPos = (y, m) => (((y - tlStart) * 12 + (m ? m - 1 : 0) + 0.5) / tlSpan * 100).toFixed(2);
+const tlYears = []; for (let y = tlStart; y <= tlEnd; y++) tlYears.push(y);
+const pad2 = (n) => String(n).padStart(2, '0');
+/* 同じ側（上どうし・下どうし）の説明が重ならないよう、いちばん近い2つの間隔（月数）から線の最低の長さを決める */
+const tlMonth = (e) => e.y * 12 + (e.m ? e.m - 1 : 0);
+let tlMinGap = tlSpan;
+for (let i = 0; i + 2 < tlEvents.length; i++) tlMinGap = Math.min(tlMinGap, Math.max(1, tlMonth(tlEvents[i + 2]) - tlMonth(tlEvents[i]))); %>
+<% if(tlEvents.length){ %><section class="section abx abx-tl<%= tlYears.length > 1 ? ' is-multi' : '' %>" aria-labelledby="abx-tl-t"><div class="hs-head"><h2 id="abx-tl-t" class="section-title section-title-en"><span class="en" lang="en">History</span><span class="ja">これまでの歩み</span></h2></div>
+<div class="abx-tl-scroll" tabindex="0" role="region" aria-label="年表（横にスクロールできます）"><div class="abx-tl-track" style="--tl-years:<%= tlYears.length %>;--tl-span:<%= tlSpan %>;--tl-mingap:<%= tlMinGap %>">
+<div class="abx-tl-axis" aria-hidden="true"><% for(const y of tlYears){ %><span class="abx-tl-tick" style="left:<%= ((y - tlStart) * 12 / tlSpan * 100).toFixed(2) %>%"><span><%= y %></span></span><% } %><span class="abx-tl-tick abx-tl-tick-end" style="left:100%"></span><% if(nowY <= tlEnd){ %><span class="abx-tl-now" style="left:<%= tlPos(nowY, nowM) %>%"><span>NOW</span></span><% } %></div>
+<ol class="abx-tl-list"><% tlEvents.forEach((e, i) => { %><li class="abx-tl-ev <%= i % 2 ? 'is-down' : 'is-up' %>" style="left:<%= tlPos(e.y, e.m) %>%"><span class="abx-tl-dot" aria-hidden="true"></span><div class="abx-tl-card"><time class="abx-tl-date" datetime="<%= e.y %><%= e.m ? '-' + pad2(e.m) : '' %>"><%= e.y %><%= e.m ? '.' + pad2(e.m) : '' %></time><p class="abx-tl-text"><% e.text.split('\n').forEach((t, j, all) => { %><%= t %><% if(j < all.length - 1){ %><br><% } %><% }) %></p></div></li><% }) %></ol>
+</div></div><p class="abx-tl-hint" aria-hidden="true">横にスクロールできます →</p></section><% } %>
+<% /* ===== メンバー数（編集画面「T-Bizとは？」ページのメンバー数。空欄なら非表示） ===== */ %>
+<% if(settings.memberCount){ %><section class="section abx abx-members" aria-labelledby="abx-members-t"><div class="hs-head"><h2 id="abx-members-t" class="section-title section-title-en"><span class="en" lang="en">Members</span><span class="ja">メンバー数</span></h2></div><p class="abx-members-count"><span class="abx-members-num"><%= Number(settings.memberCount).toLocaleString('ja-JP') %></span><span class="abx-members-unit">人</span></p><% if(settings.memberAsOf){ %><p class="abx-members-asof"><%= settings.memberAsOf %></p><% } %></section><% } %>
+<% /* ===== メンバーの声（新歓メンバー紹介の「入った理由」から先頭6人） ===== */
+const hVoices = (settings.shinkanMembers || []).filter((m) => m.bubble).slice(0, 6); %>
+<% if(hVoices.length){ %><section class="section hs hs-voices" aria-labelledby="hs-voices-t"><div class="hs-head"><h2 id="hs-voices-t" class="section-title section-title-en"><span class="en" lang="en">Voices</span><span class="ja">メンバーの声</span></h2></div><ul class="hs-voices-list"><% hVoices.forEach((m, i) => { %><li class="hs-voice hs-voice-<%= i %>"><% if(m.url){ %><img src="<%= m.url %>" alt="" width="96" height="96" loading="lazy"><% } else { %><span class="hs-voice-noimg" aria-hidden="true"></span><% } %><p class="hs-voice-text"><%= m.bubble %></p><% if(m.tags && m.tags.length){ %><p class="hs-voice-tags"><%= m.tags.slice(0, 2).map((t) => '#' + t).join(' ') %></p><% } %></li><% }) %></ul></section><% } %>
+<% /* ===== 新歓への誘導（文言は編集画面「Join Our Circle」の見出し・本文。空欄なら既定の文） ===== */ %>
+<section class="abx-join" aria-labelledby="abx-join-t"><div class="abx-join-inner"><p class="abx-join-kicker" lang="en">JOIN US</p><h2 id="abx-join-t" class="abx-join-title"><%= settings.joinTitle || 'Join Our Circle' %></h2><p class="abx-join-text"><% String(settings.joinText || 'T-Bizは、一緒に「やってみたい」を形にする仲間を募集しています。').split(/\r?\n/).forEach((t, j, all) => { %><%= t %><% if(j < all.length - 1){ %><br><% } %><% }) %></p><a class="abx-join-btn" href="/shinkan" target="_blank" rel="noopener">新歓ページを見る<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">（新しいタブで開く）</span></a></div></section>

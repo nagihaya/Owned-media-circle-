@@ -5139,7 +5139,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
-/* 本文より一回り狭くして中央に寄せ、影を付けて浮かせる */
+/* 本文より一回り狭くして中央に寄せ、欄全体を枠で囲む */
 .qn {
   padding-top: var(--space-7);
 }
@@ -5147,9 +5147,9 @@ body .ab.ab.hx-more:focus-visible {
   max-width: var(--layout-compact);
   margin: 0 auto;
   padding: var(--space-5) var(--space-5) var(--space-3);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
-  box-shadow: var(--shadow-float);
 }
 .qn-main,
 .qn-sub {

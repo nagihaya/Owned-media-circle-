@@ -4802,7 +4802,8 @@ main .section-title.section-title-en {
   /* 横は画面いっぱい、縦は画面の6割ほど（文字が多いときは文字に合わせて伸びる） */
   min-height: clamp(440px, 62svh, 620px);
   margin: 0 calc(50% - 50vw);
-  padding: var(--space-6) 0;
+  /* 下は、上に重ねる入口の欄（.qn）の分もあける */
+  padding: var(--space-6) 0 calc(var(--space-6) + var(--space-8));
   overflow: hidden;
   background: var(--color-accent);
   color: var(--color-paper);
@@ -4811,7 +4812,7 @@ main .section-title.section-title-en {
 }
 /* 右下の新歓ボタン（高さ64px）を出すときは、その分を下にあけて中身と重ならないようにする */
 .hx.has-badge {
-  padding-bottom: calc(var(--space-8) + var(--space-7));
+  padding-bottom: calc(var(--space-8) * 2 + var(--space-7));
 }
 .hx-photo {
   position: absolute;
@@ -5018,9 +5019,10 @@ body .ab.ab.hx-more:focus-visible {
   .hx {
     min-height: clamp(420px, 70svh, 600px);
     place-items: center;
+    padding-bottom: calc(var(--space-6) + var(--space-7));
   }
   .hx.has-badge {
-    padding-bottom: 88px;
+    padding-bottom: calc(88px + var(--space-7));
   }
   .hx-copy {
     gap: var(--space-3);
@@ -5139,17 +5141,19 @@ body .ab.ab.hx-more:focus-visible {
 }
 
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
-/* 本文より一回り狭くして中央に寄せ、欄全体を枠で囲む */
+/* 本文より一回り狭くして中央に寄せ、ヒーローの写真の下端に重ねて浮かせる */
 .qn {
-  padding-top: var(--space-7);
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--space-8));
 }
 .qn-panel {
   max-width: var(--layout-compact);
   margin: 0 auto;
   padding: var(--space-5) var(--space-5) var(--space-3);
-  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
+  box-shadow: var(--shadow-float);
 }
 .qn-main,
 .qn-sub {
@@ -5227,7 +5231,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 @media (max-width: 767px) {
   .qn {
-    padding-top: var(--space-6);
+    margin-top: calc(-1 * var(--space-7));
   }
   .qn-panel {
     padding: var(--space-4) var(--space-4) var(--space-3);

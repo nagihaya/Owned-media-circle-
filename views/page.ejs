@@ -1,5 +1,5 @@
 <%- include('header') %>
-<main class="shell" id="main"><section class="page active<%= route==='/'?' page-home':'' %>">
+<main class="shell<%= route==='/about'?' about-main':'' %>" id="main"><section class="page active<%= route==='/'?' page-home':'' %>">
 <% if(route==='/'){ %>
 <h1 class="sr-only"><%= settings.siteName %> — 企業インタビューとビジネス知識</h1>
 <% /* ===== トップのヒーロー：写真を画面いっぱいに敷き、中央に小さな一文・キャッチコピー（大きな見出し）・説明文・ボタン。右下に新歓へのボタン =====
@@ -32,11 +32,19 @@ const heroHasMark = /[*＊][^*＊\n]+[*＊]/.test(settings.introCatch || ''); %>
 <% const nl=(t)=>String(t).split('\n'); %>
 <div class="about-page">
 <section class="about-hero<%= settings.aboutImageUrl?' has-photo':'' %>"><div class="about-hero-copy"><h1 class="about-title"><span lang="en">About Us</span><span class="about-title-ja">私たちについて</span></h1><% if(settings.aboutLead){ %><p class="about-lead"><%= settings.aboutLead %></p><% } %></div><% if(settings.aboutImageUrl){ %><div class="about-hero-photo"><img src="<%= settings.aboutImageUrl %>" alt="" fetchpriority="high"></div><% } %></section>
-<% if(settings.introCatch){ %><section class="about-statement"><p class="about-statement-text"><% settings.introCatch.split(/\r?\n/).forEach((line,li,all)=>{ %><%= line.replace(/[*＊]/g,'') %><% if(li<all.length-1){ %><br><% } %><% }) %></p><p class="about-purpose"><%= tbizProfile.purpose %></p></section><% } %>
-<%- include('about-sections') %>
-<section class="about-profile abx-detail" aria-labelledby="abx-detail-t"><h2 id="abx-detail-t" class="about-profile-title"><span lang="en">Details</span><span class="about-sub">団体の詳細</span></h2>
+<% /* 目次：PCでは左に固定して表示。中ほどの欄（about-sections）は中身があるものだけ載せる */
+const aboutMid = include('about-sections');
+const aboutToc = [];
+if (settings.introCatch) aboutToc.push(['about-message', '私たちの想い']);
+for (const m of aboutMid.matchAll(/<section id="([\w-]+)" data-toc="([^"]+)"/g)) aboutToc.push([m[1], m[2]]);
+aboutToc.push(['about-details', '団体の詳細']); %>
+<div class="about-layout"><nav class="about-toc" aria-label="このページの目次"><div class="about-toc-inner"><p class="about-toc-title"><%= settings.siteName %>について</p><ol class="about-toc-list"><% for (const [id, label] of aboutToc) { %><li><a href="#<%= id %>"><%= label %></a></li><% } %></ol></div></nav><div class="about-body">
+<% if(settings.introCatch){ %><section id="about-message" class="about-statement"><p class="about-statement-text"><% settings.introCatch.split(/\r?\n/).forEach((line,li,all)=>{ %><%= line.replace(/[*＊]/g,'') %><% if(li<all.length-1){ %><br><% } %><% }) %></p><p class="about-purpose"><%= tbizProfile.purpose %></p></section><% } %>
+<%- aboutMid %>
+<section id="about-details" class="about-profile abx-detail" aria-labelledby="abx-detail-t"><h2 id="abx-detail-t" class="about-profile-title"><span lang="en">Details</span><span class="about-sub">団体の詳細</span></h2>
 <div class="about-outline"><dl class="about-dl"><% for(const [k,v] of tbizProfile.facts){ %><div><dt><%= k %></dt><dd><% nl(v).forEach((line,i,all)=>{ %><%= line %><% if(i<all.length-1){ %><br><% } %><% }) %></dd></div><% } %><div><dt>活動内容</dt><dd><ul class="about-activities"><% for(const act of tbizProfile.activities){ %><li><%= act %></li><% } %></ul></dd></div><div><dt>運営メディア</dt><dd><%= settings.siteName %>（本サイト）<br>企業の経営者・社員へのインタビューや、T-Bizの活動の報告を掲載しています。<% if(settings.noteUrl){ %><br><a class="link" href="<%= settings.noteUrl %>" target="_blank" rel="noopener noreferrer">noteを見る →</a><% } %></dd></div></dl></div>
 </section>
+</div></div>
 </div>
 <% } else if(route==='/contact'){ %>
 <div class="page-intro"><h1>取材・協賛のご相談</h1></div><div class="contact-google-layout"><div class="panel"><h2>ご相談内容の例</h2><p>・経営者・社員インタビュー<br>・学生向けイベントの協賛<br>・採用広報や仕事紹介<br>・T-Bizとの共同企画</p><p>返信までの目安：<%= settings.response %></p><p><%= settings.contact %></p></div><%- include('google-form') %></div>

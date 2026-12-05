@@ -695,3 +695,36 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
     schedule();
   }
 }
+
+// 「T-Bizとは？」の目次：いま画面の上のほうにある欄の項目に印を付ける
+{
+  const links = [...document.querySelectorAll(".about-toc-list a")];
+  const items = links
+    .map((a) => [a, document.getElementById(a.hash.slice(1))])
+    .filter(([, el]) => el);
+  if (items.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.35;
+      let current = items[0][0];
+      for (const [a, el] of items)
+        if (el.getBoundingClientRect().top <= line) current = a;
+      // いちばん下までスクロールしたら最後の項目
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
+        current = items[items.length - 1][0];
+      for (const [a] of items)
+        if (a === current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    update();
+  }
+}

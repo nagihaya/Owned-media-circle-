@@ -117,17 +117,35 @@ html {
 }
 
 /* ===== ヒーロー：左に大きな日本語のキャッチコピー、右に新歓日程と入会フォームへのボタン。下に神楽坂キャンパスから見た街並み ===== */
-.skh {
+/* ヒーローから代表メッセージまでの区間。背景（街並み）は画面に止めたまま、中身だけが流れる */
+.skstage {
   --town-h: 150px;
+  --stage-top: 88px; /* 上に固定したヘッダーの高さ */
   position: relative;
+}
+/* 区間いっぱいの背景の層。中の板（ヘッダーの下から画面の下端まで）を貼り付け（sticky）、
+   区間の終わりで板の下端が区間の下端にそろって、そのまま一緒に流れていく */
+.skstage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.skstage-pin {
+  position: sticky;
+  top: var(--stage-top);
+  height: calc(100vh - var(--stage-top));
+  height: calc(100svh - var(--stage-top));
+}
+.skh {
+  position: relative;
+  z-index: 1;
   /* ヘッダー（高さ88px）の下の残りを埋める */
   min-height: calc(100vh - 88px);
   min-height: calc(100svh - 88px);
   display: grid;
   align-items: center;
   padding: var(--space-8) 0 calc(var(--town-h) + var(--space-8));
-  overflow: hidden;
-  isolation: isolate;
 }
 .skh-inner {
   display: grid;
@@ -265,7 +283,6 @@ html {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: -1;
   height: var(--town-h);
   pointer-events: none;
 }
@@ -346,8 +363,11 @@ html {
 
 /* 狭い画面：コピー → 日程カードの順に縦に並べる */
 @media (max-width: 900px) {
-  .skh {
+  .skstage {
     --town-h: 110px;
+    --stage-top: 56px;
+  }
+  .skh {
     min-height: 0;
     padding-top: var(--space-7);
   }
@@ -1365,7 +1385,14 @@ body.sk {
   padding: 0 28px;
 }
 
-/* ① 代表メッセージ：左に丸い写真、右に本文と署名 */
+/* ① 代表メッセージ：左に丸い写真、右に本文と署名。背景は透明にして、後ろの止まった街並みを見せる。
+   最後の行が街並みより上まで流れてから区間が終わるよう、下に街並みの高さ分の余白 */
+.skx.skmsg {
+  position: relative;
+  z-index: 1;
+  padding-bottom: calc(var(--town-h) + var(--space-8));
+  background: transparent;
+}
 .skmsg .skv-head {
   max-width: 880px;
 }

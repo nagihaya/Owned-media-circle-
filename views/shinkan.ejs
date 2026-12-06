@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><%- include('seo') %><link rel="icon" href="<%= settings.logoUrl %>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/tokens.css?v=<%= assetV %>"><link rel="stylesheet" href="/shinkan.css?v=<%= assetV %>"><script src="/shinkan.js?v=<%= assetV %>" defer></script></head>
 <body class="sk">
 <% /* ===== ヒーロー：キャッチコピー（編集画面「新歓ページ」。空欄なら決まった一文）・新歓日程（⑦入会までの流れの先頭4つ）・入会フォーム（Googleフォーム設定の「メンバー募集」。未設定ならメンバー募集ページ） ===== */
-const skhLines = String(settings.shinkanCatch || 'やってみたいを、\n形にする仲間へ。').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+const skhLines = String(settings.shinkanCatch || 'Shape your ideas,\ntogether.').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 const skhDates = String(settings.shinkanSteps || '').split(/\r?\n/).map((l) => l.trim().split(/\s*[|｜]\s*/)).filter((c) => c[0] && c[1]).slice(0, 4);
 const skhForm = (settings.googleForms && settings.googleForms.recruitment && settings.googleForms.recruitment.url) || '/recruit';
 const skhFormExt = /^https:/.test(skhForm); %>
@@ -10,12 +10,9 @@ const skhFormExt = /^https:/.test(skhForm); %>
 <section class="skh" aria-labelledby="skh-title">
   <div class="skh-inner">
     <div class="skh-copy">
-      <p class="skh-kicker" style="--i:0"><img src="<%= settings.logoUrl %>" alt="" width="36" height="36"><span><%= settings.siteName %></span><span class="sk-dot" aria-hidden="true"></span><span>新歓特設ページ</span></p>
-      <% if (settings.introLabel) { %><p class="skh-label" style="--i:1"><%= settings.introLabel %></p><% } %>
-      <h1 id="skh-title" class="skh-catch"><% skhLines.forEach((l, i) => { %><span class="skh-line" style="--i:<%= i + 2 %>"><%= l %></span><% }) %></h1>
-      <p class="skh-en" lang="en" style="--i:<%= skhLines.length + 2 %>">Welcome to <%= settings.siteName %>.</p>
+      <h1 id="skh-title" class="skh-catch"<%- /^[\x20-\x7e\s]+$/.test(skhLines.join(' ')) ? ' lang="en"' : '' %>><% skhLines.forEach((l, i) => { %><span class="skh-line" style="--i:<%= i %>"><%= l %></span><% }) %></h1>
     </div>
-    <aside class="skh-card" aria-labelledby="skh-card-title" style="--i:<%= skhLines.length + 3 %>">
+    <aside class="skh-card" aria-labelledby="skh-card-title" style="--i:<%= skhLines.length + 1 %>">
       <h2 id="skh-card-title" class="skh-card-title"><span lang="en">Schedule</span>新歓日程</h2>
       <% if (skhDates.length) { %><ol class="skh-dates"><% for (const [when, what, note] of skhDates) { %><li><span class="skh-date"><%= when %></span><span class="skh-event"><%= what %></span><% if (note) { %><span class="skh-place"><%= note %></span><% } %></li><% } %></ol>
       <% } else { %><p class="skh-empty">日程は決まりしだい、ここと Instagram でお知らせします。</p><% } %>

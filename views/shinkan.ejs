@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><%- include('seo') %><link rel="icon" href="<%= settings.logoUrl %>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/tokens.css?v=<%= assetV %>"><link rel="stylesheet" href="/shinkan.css?v=<%= assetV %>"><script src="/shinkan.js?v=<%= assetV %>" defer></script></head>
 <body class="sk">
 <% /* ===== ヒーロー：キャッチコピー（編集画面「新歓ページ」。空欄なら決まった一文）・新歓日程（⑦入会までの流れの先頭4つ）・入会フォーム（Googleフォーム設定の「メンバー募集」。未設定ならメンバー募集ページ） ===== */
-const skhLines = String(settings.shinkanCatch || 'Shape your ideas,\ntogether.').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+const skhLines = String(settings.shinkanCatch || 'アイデアを\n仲間と一緒に形にする').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 const skhDates = String(settings.shinkanSteps || '').split(/\r?\n/).map((l) => l.trim().split(/\s*[|｜]\s*/)).filter((c) => c[0] && c[1]).slice(0, 4);
 const skhForm = (settings.googleForms && settings.googleForms.recruitment && settings.googleForms.recruitment.url) || '/recruit';
 const skhFormExt = /^https:/.test(skhForm); %>

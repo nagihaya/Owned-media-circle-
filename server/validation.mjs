@@ -89,6 +89,7 @@ export const settingSchema = z
     introImageAlt: z.string().trim().max(120).default(""),
     shinkanFaq: z.string().trim().max(6000).default(""),
     // 新歓ページ：代表メッセージ・1年の流れ・数字・活動紹介・入会までの流れ（空欄の欄は表示しない）
+    shinkanCatch: z.string().trim().max(40).default(""),
     shinkanMsgText: z.string().trim().max(1200).default(""),
     shinkanMsgName: z.string().trim().max(40).default(""),
     shinkanMsgRole: z.string().trim().max(40).default(""),

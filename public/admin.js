@@ -83,6 +83,7 @@
       "introLabel",
       "introImageAlt",
       "shinkanFaq",
+      "shinkanCatch",
       "shinkanMsgText",
       "shinkanMsgName",
       "shinkanMsgRole",

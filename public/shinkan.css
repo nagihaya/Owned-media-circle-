@@ -13,37 +13,39 @@ body.sk {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
-.sk-main {
+/* ===== ヒーロー：左に大きな日本語のキャッチコピー、右に新歓日程と入会フォームへのボタン。下に神楽坂キャンパスから見た街並み ===== */
+.skh {
+  --town-h: 150px;
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  place-items: center;
+  align-items: center;
+  padding: var(--space-8) 0 calc(var(--town-h) + var(--space-8));
   overflow: hidden;
-  padding: var(--space-8) var(--space-5);
   isolation: isolate;
 }
-/* 背景：ゆっくり動く光の玉と、薄い方眼 */
-.sk-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.skh-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: center;
+  gap: var(--space-8);
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 28px;
 }
-
-.sk-hero {
-  width: min(100%, 880px);
-}
-.sk-kicker {
+.skh-kicker {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin: 0 0 40px;
+  margin: 0 0 var(--space-7);
   font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: 0.06em;
+  color: var(--color-ink-pressed);
 }
-.sk-kicker img {
+.skh-kicker img {
   border-radius: var(--radius-md);
 }
 .sk-dot {
@@ -52,110 +54,188 @@ body.sk {
   border-radius: 50%;
   background: currentColor;
 }
-.sk-title {
-  margin: 0 0 28px;
-}
-.sk-line {
-  display: block;
-  animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(0.15s + var(--i) * 0.15s);
-}
-.sk-line + .sk-line {
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.sk-catch {
-  margin: 0 0 var(--space-7);
-  font-size: clamp(20px, 2.6vw, 28px);
-  animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
-}
-.sk-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-  border-radius: var(--radius-pill);
+.skh-label {
+  display: inline-block;
+  margin: 0 0 var(--space-5);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid currentColor;
+  font-size: var(--fs-lg);
   font-weight: 600;
-  animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+  letter-spacing: 0.08em;
+}
+.skh-catch {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+.skh-line {
+  display: block;
+}
+/* PC：1行ずつ改行どおりに（途中で折り返さない） */
+@media (min-width: 901px) {
+  .skh-line {
+    white-space: nowrap;
+  }
+}
+.skh-en {
+  margin: var(--space-5) 0 0;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-sub);
 }
 
-.sk-text {
-  margin: 0 0 var(--space-7);
-  max-width: 36em;
-  font-size: var(--fs-lg);
-  line-height: 2;
-  letter-spacing: 0.06em;
-  animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
+/* 右：新歓日程のカード */
+.skh-card {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
 }
-.sk-actions {
+.skh-card-title {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-3);
-  animation: sk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s both;
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-lg);
+  font-weight: 700;
 }
-/* ボタン（ホームの See more と同じ SaaS 風の丸いボタン）：主ボタンは黒、もう一方は白地に細い枠。矢印は押す前に少し右上へ動く */
-.sk-btn,
-.sk-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 48px;
-  padding: 0 var(--space-5);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-pill);
+.skh-card-title span {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+.skh-dates {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.skh-dates li {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line-soft);
+}
+.skh-date {
   font-size: var(--fs-md);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
+  font-weight: 700;
+  color: var(--sk-red);
 }
-.sk-btn {
+.skh-event {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.skh-place {
+  font-size: var(--fs-md);
+  color: var(--color-text-sub);
+}
+.skh-empty {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line-soft);
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  color: var(--color-text-sub);
+}
+.skh-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-paper);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
 }
-.sk-link {
-  border-color: var(--color-line);
-  background: var(--color-paper);
-  color: var(--color-accent);
-}
-.sk-btn .ab-arrow,
-.sk-link .ab-arrow {
-  flex: none;
+.skh-form .ab-arrow {
   width: 16px;
   height: 16px;
   transition: transform 0.2s var(--ease-out);
 }
-@media (hover: hover) {
-  .sk-btn:hover {
-    border-color: var(--color-ink-pressed);
-    background: var(--color-ink-pressed);
-  }
-  .sk-link:hover {
-    border-color: var(--color-accent);
-  }
-  .sk-btn:hover .ab-arrow,
-  .sk-link:hover .ab-arrow {
-    transform: translate(2px, -2px);
-  }
+.skh-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
 }
-.sk-btn:focus-visible,
-.sk-link:focus-visible {
+.skh-links a {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+.skh-form:focus-visible,
+.skh-links a:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
-.sk-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+@media (hover: hover) {
+  .skh-form:hover {
+    background: var(--color-ink-pressed);
+  }
+  .skh-form:hover .ab-arrow {
+    transform: translate(2px, -2px);
+  }
 }
+
+/* 下の街並み（ホームで使っていたイラスト）：建物が左から順に伸び、黄色い電車が走る */
+.th-town {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: var(--town-h);
+  pointer-events: none;
+}
+.th-town-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.th-town-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--town-h) + var(--space-2));
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 28px;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  color: var(--color-text-sub);
+  text-align: right;
+}
+.tt-b {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.tt-train {
+  transform: translateX(-320px);
+}
+@keyframes tt-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes tt-run {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(1480px);
+  }
+}
+
+/* 読み込み時：文字は下から現れ、建物は左から順に伸びる */
 @keyframes sk-rise {
   from {
     opacity: 0;
@@ -166,35 +246,70 @@ body.sk {
     transform: none;
   }
 }
-@media (max-width: 600px) {
-  .sk-kicker {
-    margin-bottom: 28px;
-    font-size: var(--fs-sm);
+@media (prefers-reduced-motion: no-preference) {
+  .skh-kicker,
+  .skh-label,
+  .skh-line,
+  .skh-en,
+  .skh-card {
+    animation: sk-rise 0.9s var(--ease-out) both;
+    animation-delay: calc(0.1s + var(--i, 0) * 0.12s);
   }
-  .sk-catch {
-    margin-bottom: 36px;
+  .tt-b {
+    animation: tt-grow 0.6s var(--ease-out) backwards;
+    animation-delay: calc(0.6s + var(--i) * 0.07s);
   }
-  .sk-text {
-    font-size: var(--fs-md);
-    margin-bottom: 36px;
+  .tt-train {
+    animation: tt-run 30s linear 1.4s infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sk-blob,
-  .sk-line,
-  .sk-catch,
-  .sk-soon,
-  .sk-pulse,
-  .sk-text,
-  .sk-actions {
-    animation: none;
+  /* 動かさないときは電車を赤い建物の前に停めておく */
+  .tt-train {
+    transform: translateX(800px);
   }
-  .sk-btn,
-  .sk-link,
-  .sk-btn .ab-arrow,
-  .sk-link .ab-arrow {
+  .skh-form,
+  .skh-form .ab-arrow {
     transition: none;
   }
+}
+
+/* 狭い画面：コピー → 日程カードの順に縦に並べる */
+@media (max-width: 900px) {
+  .skh {
+    --town-h: 110px;
+    min-height: 0;
+    padding-top: var(--space-7);
+  }
+  .skh-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+    padding: 0 18px;
+  }
+  .skh-kicker {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-sm);
+  }
+  .skh-label {
+    font-size: var(--fs-md);
+  }
+  .skh-en {
+    font-size: var(--fs-base);
+  }
+  .th-town-cap {
+    padding: 0 18px;
+    font-size: var(--fs-xs);
+  }
+}
+
+/* 読み上げ用（画面には出さない） */
+.sk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ===== 新歓ページのフッター（ロゴ・SNS／見出し付きリンク列／右にバナー／最下部にポリシーとコピーライト） ===== */
@@ -440,82 +555,10 @@ body.sk {
   }
 }
 
-/* ===== メインのページと色をそろえる：白地・黒い文字・紹介ブロックと同じ色の図形 ===== */
+/* ===== 白地・黒い文字 ===== */
 body.sk {
   background: var(--color-paper);
   color: var(--color-accent);
-}
-
-.sk-shape {
-  position: absolute;
-  width: var(--s);
-  height: var(--s);
-  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
-  background: var(--c);
-  opacity: 0.8;
-  animation: sk-shape-drift 22s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -2.7s);
-}
-.sk-shape.is-circle {
-  border-radius: 50%;
-}
-.sk-shape.is-square {
-  border-radius: 18%;
-}
-.sk-shape.is-blob {
-  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
-}
-.sk-shape.is-pill {
-  height: calc(var(--s) * 0.46);
-  border-radius: var(--radius-pill);
-}
-.sk-shape.is-ring {
-  background: transparent;
-  border: calc(var(--s) * 0.16) solid var(--c);
-  border-radius: 50%;
-}
-.sk-shape.is-triangle {
-  clip-path: polygon(50% 4%, 96% 92%, 4% 92%);
-}
-@keyframes sk-shape-drift {
-  50% {
-    transform: translate(30px, -24px) rotate(18deg) scale(1.08);
-  }
-  to {
-    transform: translate(-20px, 18px) rotate(-12deg) scale(0.94);
-  }
-}
-.sk-kicker {
-  color: var(--color-ink-pressed);
-}
-.sk-line + .sk-line {
-  background: none;
-  color: var(--color-accent);
-}
-
-.sk-catch {
-  font-weight: 500;
-  letter-spacing: 0.1em;
-}
-.sk-soon {
-  border-color: var(--color-line);
-  color: var(--color-accent);
-}
-
-.sk-text {
-  color: var(--color-ink-pressed);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sk-shape {
-    animation: none;
-  }
-}
-@media (max-width: 600px) {
-  .sk-shape {
-    scale: 0.7;
-    opacity: 0.6;
-  }
 }
 
 /* ===== メンバー紹介：色とりどりのカード。写真は形を変えて切り抜き、吹き出しとタグ ===== */
@@ -1106,217 +1149,6 @@ body.sk {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-paper);
-}
-
-/* ===== 新歓ページの紹介ブロック ===== */
-.sk-title {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: clamp(52px, 9vw, 112px);
-  line-height: 0.95;
-  letter-spacing: 0;
-}
-/* COMING SOON は細い枠の丸いラベル */
-.sk-soon {
-  border: 1px solid var(--color-accent);
-  padding: 8px 20px;
-  font-size: var(--fs-xl);
-  letter-spacing: 0.04em;
-  text-transform: none;
-}
-@keyframes sk-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@media (max-width: 600px) {
-  .sk-title {
-    font-size: clamp(44px, 13vw, 60px);
-  }
-  .sk-soon {
-    font-size: var(--fs-lg);
-  }
-}
-
-/* ===== 下へのスクロール案内：紹介ブロックの右の空いたところに（手書きの scroll と揺れる矢印） ===== */
-.sk-scroll {
-  position: absolute;
-  right: max(28px, calc((100vw - 880px) / 4 - 40px));
-  top: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  transform: translateY(-50%);
-  color: var(--color-accent);
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: 30px;
-  font-weight: 700;
-  animation: sk-fade 0.8s ease 1.6s both;
-}
-.sk-scroll svg {
-  width: 30px;
-  height: 56px;
-  overflow: visible;
-  animation: sk-bob 1.6s ease-in-out 2.2s infinite;
-}
-.sk-scroll path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sk-scroll:hover {
-  color: var(--sk-red);
-}
-.sk-scroll:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: var(--radius-md);
-}
-@keyframes sk-bob {
-  50% {
-    transform: translateY(10px);
-  }
-}
-@keyframes sk-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.sk-next {
-  height: 0;
-}
-html {
-  scroll-behavior: smooth;
-}
-/* 右に空きがない幅では、文章の下の中央に置く */
-@media (max-width: 1100px) {
-  .sk-main {
-    align-content: center;
-    row-gap: var(--space-6);
-  }
-  .sk-scroll {
-    transform: none;
-    justify-self: center;
-  }
-
-}
-@media (prefers-reduced-motion: reduce) {
-  .sk-scroll,
-  .sk-scroll svg {
-    animation: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}
-@media (min-width: 1101px) {
-  .sk-scroll {
-    right: auto;
-    left: calc(50% + 300px);
-  }
-}
-/* スクロールの案内の大きさ（PC は少し大きめ） */
-@media (min-width: 1101px) {
-  .sk-scroll {
-    font-size: 28px;
-    gap: var(--space-2);
-  }
-  .sk-scroll svg {
-    width: 32px;
-    height: 64px;
-  }
-}
-@media (max-width: 1100px) {
-  .sk-scroll {
-    font-size: 20px;
-  }
-  .sk-scroll svg {
-    width: 24px;
-    height: 44px;
-  }
-}
-
-/* スクロール案内を手書きの丸で囲む */
-@media (max-width: 1100px) {
-  .sk-scroll {
-    position: relative;
-  }
-}
-
-.sk-scroll .sk-scroll-ring {
-  position: absolute;
-  overflow: visible;
-  animation: none;
-  pointer-events: none;
-}
-.sk-scroll .sk-scroll-ring path {
-  stroke: var(--sk-blue);
-  stroke-width: 2.5;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 900;
-  stroke-dashoffset: 900;
-  animation: sk-draw 1.2s ease-in-out 2s forwards;
-}
-.sk-scroll:hover .sk-scroll-ring path {
-  stroke: var(--sk-red);
-}
-@media (prefers-reduced-motion: reduce) {
-  .sk-scroll .sk-scroll-ring path {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
-/* 「scroll」の文字だけを手書きの丸で囲む（矢印は丸の外） */
-.sk-scroll {
-  padding: 0;
-}
-.sk-scroll-word {
-  position: relative;
-}
-
-.sk-scroll .sk-scroll-arrow {
-  margin-top: 6px;
-}
-
-/* 「scroll」をきれいな正円で囲む */
-.sk-scroll-word {
-  display: grid;
-  place-items: center;
-  width: 3.4em;
-  height: 3.4em;
-  padding: 0;
-}
-.sk-scroll .sk-scroll-ring {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.sk-scroll .sk-scroll-ring circle {
-  fill: none;
-  stroke: currentColor;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
-  animation: sk-draw 1.2s ease-in-out 2s forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .sk-scroll .sk-scroll-ring circle {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-.sk-scroll .sk-scroll-ring circle {
-  vector-effect: none;
-  stroke-width: 1.6;
 }
 
 /* ===== よくある質問：開いて読む（Q は赤・A は青の文字） ===== */

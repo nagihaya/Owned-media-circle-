@@ -58,7 +58,7 @@ body.sk {
   display: inline-block;
   margin: 0 0 var(--space-5);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid currentColor;
+  border-bottom: 4px solid var(--sk-card-pink);
   font-size: var(--fs-lg);
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -72,6 +72,18 @@ body.sk {
 }
 .skh-line {
   display: block;
+}
+/* 色の順番（メンバーカードの吹き出しと同じ5色）：キャッチコピーのマーカーと日程の日付に使う */
+.skh-mk0 { --mk: var(--sk-bubble-yellow); }
+.skh-mk1 { --mk: var(--sk-bubble-cyan); }
+.skh-mk2 { --mk: var(--sk-bubble-lilac); }
+.skh-mk3 { --mk: var(--sk-bubble-lime); }
+.skh-mk4 { --mk: var(--sk-bubble-blue); }
+/* キャッチコピーの下半分に色のマーカー */
+.skh-mark {
+  background: linear-gradient(transparent 58%, var(--mk) 58%, var(--mk) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 /* PC：1行ずつ改行どおりに（途中で折り返さない） */
 @media (min-width: 901px) {
@@ -87,12 +99,11 @@ body.sk {
   color: var(--color-text-sub);
 }
 
-/* 右：新歓日程のカード */
+/* 右：新歓日程のカード（メンバーカードと同じ、色のベタ塗りの角丸の板。日程は白い札） */
 .skh-card {
   padding: var(--space-6) var(--space-5) var(--space-5);
-  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-  background: var(--color-paper);
+  background: var(--sk-card-yellow);
 }
 .skh-card-title {
   display: flex;
@@ -107,20 +118,26 @@ body.sk {
   font-weight: 800;
 }
 .skh-dates {
+  display: grid;
+  gap: var(--space-2);
   margin: 0 0 var(--space-5);
   padding: 0;
   list-style: none;
 }
 .skh-dates li {
   display: grid;
-  gap: 2px;
-  padding: var(--space-3) 0;
-  border-top: 1px solid var(--color-line-soft);
+  justify-items: start;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
 }
 .skh-date {
-  font-size: var(--fs-md);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--mk);
+  font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--sk-red);
 }
 .skh-event {
   font-size: var(--fs-lg);
@@ -132,11 +149,12 @@ body.sk {
 }
 .skh-empty {
   margin: 0 0 var(--space-5);
-  padding: var(--space-3) 0;
-  border-top: 1px solid var(--color-line-soft);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
   font-size: var(--fs-md);
   line-height: 1.8;
-  color: var(--color-text-sub);
+  color: var(--color-ink-pressed);
 }
 .skh-form {
   display: flex;
@@ -217,6 +235,22 @@ body.sk {
 .tt-b {
   transform-box: fill-box;
   transform-origin: 50% 100%;
+}
+/* 建物と木をメンバーカードと同じ色で塗り分ける（窓の白はそのまま。暗い色の部分は少し濃く） */
+.tt-b:nth-of-type(9n + 1) { --c: var(--sk-card-pink); }
+.tt-b:nth-of-type(9n + 2) { --c: var(--sk-card-green); }
+.tt-b:nth-of-type(9n + 3) { --c: var(--sk-card-blue); }
+.tt-b:nth-of-type(9n + 4) { --c: var(--sk-card-yellow); }
+.tt-b:nth-of-type(9n + 5) { --c: var(--sk-card-purple); }
+.tt-b:nth-of-type(9n + 6) { --c: var(--sk-card-cyan); }
+.tt-b:nth-of-type(9n + 7) { --c: var(--sk-card-orange); }
+.tt-b:nth-of-type(9n + 8) { --c: var(--sk-card-lime); }
+.tt-b:nth-of-type(9n + 9) { --c: var(--sk-card-coral); }
+.tt-b [fill]:not([fill="#fff"]) {
+  fill: var(--c);
+}
+.tt-b [fill="#b3a894"] {
+  fill: color-mix(in srgb, var(--c) 78%, var(--color-ink));
 }
 .tt-train {
   transform: translateX(-320px);

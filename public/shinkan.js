@@ -40,3 +40,33 @@ document.addEventListener("click", (e) => {
     });
   }
 }
+// 新歓ページのヘッダー：いま画面の上のほうにある欄のメニューに下線
+{
+  const items = [...document.querySelectorAll("[data-sk-nav]")]
+    .map((a) => [a, document.querySelector(a.getAttribute("href"))])
+    .filter(([, el]) => el);
+  if (items.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.3;
+      let current = items[0][0];
+      for (const [a, el] of items)
+        if (el.getBoundingClientRect().top <= line) current = a;
+      for (const [a] of items)
+        if (a === current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+}

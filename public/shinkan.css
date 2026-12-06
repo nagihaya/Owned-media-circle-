@@ -13,12 +13,114 @@ body.sk {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
+/* ===== 新歓ページだけのヘッダー：白地に英字のメニューを横一列。いま読んでいる欄に短い下線。画面の上に固定 ===== */
+.skhd {
+  --skhd-h: 88px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-paper);
+}
+html {
+  /* ページ内リンクで移動したとき、見出しがヘッダーに隠れないように（少し余白をとる） */
+  scroll-padding-top: 112px;
+}
+.skhd-nav ul {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 28px;
+  list-style: none;
+}
+.skhd-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--skhd-h);
+  font-family: var(--font-sk-nav);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* 下線：いま読んでいる欄だけ（マウスを乗せると伸びる） */
+.skhd-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 48px;
+  height: 3px;
+  margin-left: -24px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.25s var(--ease-out);
+}
+.skhd-nav a[aria-current]::after {
+  transform: none;
+}
+@media (hover: hover) {
+  .skhd-nav a:hover::after {
+    transform: none;
+  }
+}
+.skhd-nav a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -6px;
+  border-radius: var(--radius-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skhd-nav a::after {
+    transition: none;
+  }
+}
+@media (max-width: 1100px) {
+  .skhd-nav ul {
+    gap: var(--space-6);
+  }
+  .skhd-nav a {
+    font-size: var(--fs-lg);
+  }
+}
+/* 狭い画面：1行のまま横にスクロール */
+@media (max-width: 900px) {
+  .skhd {
+    --skhd-h: 56px;
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  html {
+    scroll-padding-top: 80px;
+  }
+  .skhd-nav ul {
+    justify-content: flex-start;
+    gap: var(--space-5);
+    padding: 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .skhd-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  .skhd-nav a {
+    font-size: var(--fs-md);
+  }
+  .skhd-nav a::after {
+    bottom: 10px;
+    width: 28px;
+    margin-left: -14px;
+  }
+}
+
 /* ===== ヒーロー：左に大きな日本語のキャッチコピー、右に新歓日程と入会フォームへのボタン。下に神楽坂キャンパスから見た街並み ===== */
 .skh {
   --town-h: 150px;
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  /* ヘッダー（高さ88px）の下の残りを埋める */
+  min-height: calc(100vh - 88px);
+  min-height: calc(100svh - 88px);
   display: grid;
   align-items: center;
   padding: var(--space-8) 0 calc(var(--town-h) + var(--space-8));

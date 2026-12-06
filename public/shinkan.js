@@ -70,3 +70,75 @@ document.addEventListener("click", (e) => {
     update();
   }
 }
+// ===== スクロールの動き（動きを減らす設定の端末では何もしない） =====
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("sk-motion");
+  // なめらかスクロール（サイトの他のページと同じ設定）
+  if (window.Lenis)
+    window.skLenis = new window.Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
+
+  // ヒーロー〜代表メッセージ：止まった街並みを、区間を進むにつれて 1.5倍 → 等倍に
+  const stage = document.querySelector(".skstage");
+  if (stage) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = stage.getBoundingClientRect();
+      const span = Math.max(1, r.height - innerHeight);
+      const p = Math.min(1, Math.max(0, -r.top / span));
+      stage.style.setProperty("--stage-p", p.toFixed(4));
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    addEventListener("resize", update);
+    update();
+  }
+
+  // 画面に入ったら現れる欄（見出し・カード・一覧）と、幕が開く写真
+  const fades = document.querySelectorAll(
+    ".skv-head, .skm-head, .skm-filter, .skmsg-text, .sky-pace, .sky-item, .skn-stat, .skn-ratio, .ska-list > li, .ska-more, .skq-list, .skj-step, .skj-cta",
+  );
+  const reveals = document.querySelectorAll(".skmsg-photo, .ska-thumb");
+  for (const el of fades) el.classList.add("sk-fade");
+  for (const el of reveals) el.classList.add("sk-reveal");
+  // 数字：画面に入ったら 0 から数え上げる（「30人」の 30 の部分）
+  const counts = [...document.querySelectorAll(".skn-num")]
+    .map((el) => {
+      const node = el.firstChild;
+      if (!node || node.nodeType !== 3) return null;
+      const to = Number(node.textContent.replace(/,/g, ""));
+      return Number.isFinite(to) && to > 0 ? { el, node, to } : null;
+    })
+    .filter(Boolean);
+  const countUp = ({ node, to }) => {
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 1000);
+      node.textContent = Math.round(to * t).toLocaleString("ja-JP");
+      if (t < 1) requestAnimationFrame(step);
+    };
+    node.textContent = "0";
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("is-in");
+        const c = counts.find((x) => x.el === e.target);
+        if (c) countUp(c);
+        io.unobserve(e.target);
+      }
+    },
+    { rootMargin: "0px 0px -5% 0px" },
+  );
+  for (const el of [...fades, ...reveals, ...counts.map((c) => c.el)]) io.observe(el);
+}

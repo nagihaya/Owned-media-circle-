@@ -120,6 +120,7 @@ html {
 /* ヒーローから代表メッセージまでの区間。背景（街並み）は画面に止めたまま、中身だけが流れる */
 .skstage {
   --town-h: 150px;
+  --sk-glow: 0 0 5px var(--color-paper), 0 0 5px var(--color-paper), 0 0 10px var(--color-paper), 0 0 10px var(--color-paper);
   --stage-top: 88px; /* 上に固定したヘッダーの高さ */
   position: relative;
 }
@@ -162,6 +163,8 @@ html {
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: 0.04em;
+  /* 止まった街並みの上を通るときも読めるよう、文字のまわりを白くぼかす */
+  text-shadow: var(--sk-glow);
 }
 /* 英語のときは行間と字間を詰める */
 .skh-catch:lang(en) {
@@ -285,6 +288,9 @@ html {
   bottom: 0;
   height: var(--town-h);
   pointer-events: none;
+  /* スクロールに合わせて 1.5倍 → 等倍へ（--stage-p：区間の進み具合 0〜1。JS が書き込む。なければ等倍） */
+  transform: scale(calc(1.5 - 0.5 * var(--stage-p, 1)));
+  transform-origin: 50% 100%;
 }
 .th-town-svg {
   display: block;
@@ -295,7 +301,8 @@ html {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: calc(var(--town-h) + var(--space-2));
+  /* 街並みの拡大（1.5倍〜等倍）に合わせて、いつも絵のすぐ上に */
+  bottom: calc(var(--town-h) * (1.5 - 0.5 * var(--stage-p, 1)) + var(--space-2));
   width: min(100%, 1200px);
   margin: 0 auto;
   padding: 0 28px;
@@ -1426,6 +1433,7 @@ body.sk {
   font-size: var(--fs-lg);
   line-height: 2.1;
   letter-spacing: 0.04em;
+  text-shadow: var(--sk-glow);
 }
 .skmsg-text .skmsg-sign {
   display: flex;
@@ -1858,5 +1866,53 @@ body.sk {
   .skj-btn {
     width: 100%;
     min-width: 0;
+  }
+}
+
+/* ===== スクロールの動き（shinkan.js が html に .sk-motion を付けたときだけ。動きを減らす設定では付かない） ===== */
+/* 画面に入ると、下から 50px 浮き上がりながら現れる */
+.sk-motion .sk-fade {
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    opacity 1.3s var(--ease-out),
+    transform 1.3s var(--ease-out);
+}
+.sk-motion .sk-fade.is-in {
+  opacity: 1;
+  transform: none;
+}
+/* 写真：白い幕が上下半分ずつ左右に開いて現れる */
+.sk-motion .sk-reveal {
+  position: relative;
+}
+.sk-motion .sk-reveal::before,
+.sk-motion .sk-reveal::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background: var(--color-paper);
+  pointer-events: none;
+}
+.sk-motion .sk-reveal::before {
+  inset: 0 0 50%;
+}
+.sk-motion .sk-reveal::after {
+  inset: 50% 0 0;
+}
+.sk-motion .sk-reveal.is-in::before {
+  animation: sk-curtain-r 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+.sk-motion .sk-reveal.is-in::after {
+  animation: sk-curtain-l 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+@keyframes sk-curtain-r {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sk-curtain-l {
+  to {
+    transform: translateX(-100%);
   }
 }

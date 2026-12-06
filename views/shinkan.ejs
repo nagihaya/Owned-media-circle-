@@ -12,12 +12,12 @@ const skhFormExt = /^https:/.test(skhForm); %>
     <div class="skh-copy">
       <p class="skh-kicker" style="--i:0"><img src="<%= settings.logoUrl %>" alt="" width="36" height="36"><span><%= settings.siteName %></span><span class="sk-dot" aria-hidden="true"></span><span>新歓特設ページ</span></p>
       <% if (settings.introLabel) { %><p class="skh-label" style="--i:1"><%= settings.introLabel %></p><% } %>
-      <h1 id="skh-title" class="skh-catch"><% skhLines.forEach((l, i) => { %><span class="skh-line skh-mk<%= i % 5 %>" style="--i:<%= i + 2 %>"><span class="skh-mark"><%= l %></span></span><% }) %></h1>
+      <h1 id="skh-title" class="skh-catch"><% skhLines.forEach((l, i) => { %><span class="skh-line" style="--i:<%= i + 2 %>"><%= l %></span><% }) %></h1>
       <p class="skh-en" lang="en" style="--i:<%= skhLines.length + 2 %>">Welcome to <%= settings.siteName %>.</p>
     </div>
     <aside class="skh-card" aria-labelledby="skh-card-title" style="--i:<%= skhLines.length + 3 %>">
       <h2 id="skh-card-title" class="skh-card-title"><span lang="en">Schedule</span>新歓日程</h2>
-      <% if (skhDates.length) { %><ol class="skh-dates"><% skhDates.forEach(([when, what, note], di) => { %><li class="skh-mk<%= di % 5 %>"><span class="skh-date"><%= when %></span><span class="skh-event"><%= what %></span><% if (note) { %><span class="skh-place"><%= note %></span><% } %></li><% }) %></ol>
+      <% if (skhDates.length) { %><ol class="skh-dates"><% for (const [when, what, note] of skhDates) { %><li><span class="skh-date"><%= when %></span><span class="skh-event"><%= what %></span><% if (note) { %><span class="skh-place"><%= note %></span><% } %></li><% } %></ol>
       <% } else { %><p class="skh-empty">日程は決まりしだい、ここと Instagram でお知らせします。</p><% } %>
       <a class="skh-form" href="<%= skhForm %>"<%- skhFormExt ? ' target="_blank" rel="noopener noreferrer"' : '' %>>入会フォームへ<%- include('arrow') %><% if (skhFormExt) { %><span class="sk-sr">（新しいタブで開く）</span><% } %></a>
       <ul class="skh-links"><% if (settings.instagramUrl) { %><li><a href="<%= settings.instagramUrl %>" target="_blank" rel="noopener noreferrer">Instagram<span class="sk-sr">（新しいタブで開く）</span></a></li><% } %><li><a href="/"><%= settings.siteName %>のサイトへ</a></li></ul>

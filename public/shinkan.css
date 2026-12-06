@@ -13,7 +13,7 @@ body.sk {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
-/* ===== 新歓ページだけのヘッダー：白地に英字のメニューを横一列。いま読んでいる欄に短い下線。画面の上に固定 ===== */
+/* ===== 新歓ページだけのヘッダー：白地に英字のメニューを右寄せで横一列。いま読んでいる欄に短い下線。画面の上に固定 ===== */
 .skhd {
   --skhd-h: 88px;
   position: sticky;
@@ -27,9 +27,11 @@ html {
 }
 .skhd-nav ul {
   display: flex;
-  justify-content: center;
+  /* 右寄せ。右端は本文（ヒーローの日程カード）の右端にそろえる */
+  justify-content: flex-end;
   gap: var(--space-8);
-  margin: 0;
+  width: min(100%, 1200px);
+  margin: 0 auto;
   padding: 0 28px;
   list-style: none;
 }

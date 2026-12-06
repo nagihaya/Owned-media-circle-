@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><%- include('seo') %><link rel="icon" href="<%= settings.logoUrl %>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@500&display=swap&text=TopAbuProjectMmbRcrNwsCn"><link rel="stylesheet" href="/tokens.css?v=<%= assetV %>"><link rel="stylesheet" href="/shinkan.css?v=<%= assetV %>"><script src="/shinkan.js?v=<%= assetV %>" defer></script></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><%- include('seo') %><link rel="icon" href="<%= settings.logoUrl %>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@500&display=swap&text=ACJMPTabceijlmnoprstu"><link rel="stylesheet" href="/tokens.css?v=<%= assetV %>"><link rel="stylesheet" href="/shinkan.css?v=<%= assetV %>"><script src="/shinkan.js?v=<%= assetV %>" defer></script></head>
 <body class="sk">
-<% /* ===== 新歓ページだけのヘッダー：ページ内の欄へのリンクを横一列に。中身がない欄は出さない。いま読んでいる欄に下線 ===== */
+<% /* ===== 新歓ページだけのヘッダー：ページ内の欄へのリンクを、ページの並び順に横一列に。中身がない欄は出さない。いま読んでいる欄に下線 ===== */
 const skPartMsg = include('shinkan-sections', { part: 'message' });
 const skPartMid = include('shinkan-sections', { part: 'middle' });
 const skPartJoin = include('shinkan-sections', { part: 'join' });
 const skNav = [
   ['Top', '#main', true],
   ['About', '#skmsg-title', skPartMsg.includes('id="skmsg-title"')],
-  ['Project', '#ska-title', skPartMid.includes('id="ska-title"')],
   ['Member', '#skm-title', (settings.shinkanMembers || []).length > 0],
-  ['Recruit', '#skj-title', skPartJoin.includes('id="skj-title"')],
-  ['News', '/articles', true],
+  ['Project', '#ska-title', skPartMid.includes('id="ska-title"')],
+  ['Join', '#skj-title', skPartJoin.includes('id="skj-title"')],
+  ['Articles', '/articles', true],
   ['Contact', '/contact', true],
 ].filter((n) => n[2]); %>
 <header class="skhd"><nav class="skhd-nav" aria-label="新歓ページのメニュー"><ul lang="en"><% for (const [label, href] of skNav) { %><li><a href="<%= href %>"<%- href[0] === '#' ? ' data-sk-nav' : '' %><%- href === '#main' ? ' aria-current="location"' : '' %>><%= label %></a></li><% } %></ul></nav></header>

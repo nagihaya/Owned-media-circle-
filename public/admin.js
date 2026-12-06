@@ -91,7 +91,6 @@
       "shinkanYear",
       "shinkanNumbers",
       "shinkanRatios",
-      "shinkanActivities",
       "shinkanSteps",
       "lineUrl",
       "aboutLead",

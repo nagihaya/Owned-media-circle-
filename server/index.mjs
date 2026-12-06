@@ -333,7 +333,7 @@ const formatDate = (d) =>
 for (const [route, title] of Object.entries(names))
   app.get(route, async (req, res) => {
     const data =
-      route === "/" || route === "/about"
+      route === "/" || route === "/about" || route === "/shinkan"
         ? await homeData()
         : { settings: publicSettings(await settings()) };
     let listing;

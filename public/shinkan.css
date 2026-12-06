@@ -1473,7 +1473,7 @@ body.sk {
   color: var(--color-text-sub);
 }
 
-/* ④ 数字で見る：大きな数字のタイルと、割合の帯グラフ */
+/* ④ 1分でわかる：大きな数字のタイルと、割合の帯グラフ */
 .skn-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1554,11 +1554,11 @@ body.sk {
   font-weight: 700;
 }
 
-/* ⑤ 活動紹介：「したこと」と「得たこと」をセットにしたカード */
+/* ⑤ 活動紹介：活動記録の記事カード（写真・種類・タイトル・ひとこと）。押すと記事を新しいタブで開く */
 .ska-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1566,44 +1566,102 @@ body.sk {
 .ska-card {
   display: flex;
   flex-direction: column;
-  padding: var(--space-6) var(--space-5);
-  border: 2px solid var(--c);
+  gap: var(--space-3);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.ska-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
-  background: var(--color-paper);
+  overflow: hidden;
+  background: var(--color-surface);
 }
-.ska-title {
-  margin: 0 0 var(--space-4);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  line-height: 1.5;
+.ska-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
 }
-.ska-dl {
+.ska-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin: 0;
+  align-items: flex-start;
+  gap: var(--space-2);
 }
-.ska-dl dt {
-  display: inline-block;
-  margin-bottom: var(--space-1);
-  font-size: var(--fs-sm);
+.ska-chip {
+  padding: 2px var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
   font-weight: 700;
+}
+.ska-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.ska-lead {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  line-height: 1.8;
   color: var(--color-text-sub);
 }
-.ska-dl dd {
-  margin: 0;
-  font-size: var(--fs-base);
-  line-height: 1.9;
+.ska-more {
+  margin: var(--space-7) 0 0;
+  text-align: center;
 }
-/* 得たことは色の面で目立たせる */
-.ska-got {
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  border-left: 4px solid var(--c);
-}
-.ska-got dt {
+.ska-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
   color: var(--color-accent);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ska-more .ab-arrow {
+  width: 14px;
+  height: 14px;
+}
+.ska-card:focus-visible,
+.ska-more a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+@media (hover: hover) {
+  .ska-card:hover .ska-title {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .ska-more a:hover {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ska-card:hover .ska-thumb img {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ska-thumb img {
+    transition: none;
+  }
+}
+@media (max-width: 900px) {
+  .ska-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ⑦ 入会までの流れ：番号付きのステップと、最後の Instagram・LINE ボタン */
@@ -1759,6 +1817,7 @@ body.sk {
   }
   .ska-list {
     grid-template-columns: 1fr;
+    gap: var(--space-5);
   }
   .skj-step {
     gap: var(--space-4);

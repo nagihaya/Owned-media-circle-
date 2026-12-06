@@ -97,7 +97,6 @@ export const settingSchema = z
     shinkanYear: z.string().trim().max(2000).default(""),
     shinkanNumbers: z.string().trim().max(1000).default(""),
     shinkanRatios: z.string().trim().max(1500).default(""),
-    shinkanActivities: z.string().trim().max(5000).default(""),
     shinkanSteps: z.string().trim().max(1500).default(""),
     lineUrl: z
       .string()

@@ -735,6 +735,22 @@
       f.elements[key].disabled = fromWp;
     f.elements.resetImage.checked = false;
     $("#wpImageReset").hidden = !(fromWp && a.imageStatus === "manual");
+    // 著者：空＝WordPress の投稿者名と同じ名前の著者を自動で、"-"＝出さない
+    const names = authors.map((x) => x.name).filter(Boolean);
+    const ref = a?.authorRef || "";
+    const opts = [
+      ["", "自動（WordPress の投稿者名と同じ名前の著者がいれば表示）"],
+      ["-", "表示しない"],
+      ...names.map((n) => [n, n]),
+      ...(ref && ref !== "-" && !names.includes(ref)
+        ? [[ref, `${ref}（著者一覧にいません）`]]
+        : []),
+    ];
+    f.elements.authorRef.innerHTML = opts
+      .map(([v, l]) => `<option value="${h(v)}">${h(l)}</option>`)
+      .join("");
+    f.elements.authorRef.value = ref;
+    $("#wpAuthorField").hidden = !fromWp;
     $("#wpArticleNote").hidden = !fromWp;
     $("#articleDialogTitle").textContent = a ? "記事を編集" : "記事を登録";
     $("#articleStatus").textContent = "";
@@ -766,6 +782,7 @@
                 featured: f.elements.featured.checked,
                 knowRank: v.knowRank ? Number(v.knowRank) : null,
                 resetImage: f.elements.resetImage.checked,
+                authorRef: v.authorRef || "",
               }
             : {
                 title: v.title,

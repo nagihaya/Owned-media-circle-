@@ -605,7 +605,7 @@ admin.put("/articles/:id", async (req, res) => {
       imageArgs.push(url, url ? "stored" : src ? "failed" : "none");
     }
     const r = await query(
-      `UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,manual_tags=1,classification_status='manual'${image},revision=revision+1 WHERE id=? AND revision=?`,
+      `UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,author_ref=?,manual_tags=1,classification_status='manual'${image},revision=revision+1 WHERE id=? AND revision=?`,
       [
         v.industry,
         v.activityKind,
@@ -613,6 +613,7 @@ admin.put("/articles/:id", async (req, res) => {
         v.visible,
         v.featured,
         v.knowRank,
+        v.authorRef,
         ...imageArgs,
         req.params.id,
         v.revision,

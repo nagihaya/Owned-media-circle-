@@ -432,3 +432,23 @@ export async function migrateV23() {
     }
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (23)");
 }
+// v24: 記事ページの下に出す著者（著者一覧の名前。空＝WordPress の投稿者名と同じ名前の著者、"-"＝出さない）
+export async function migrateV24() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=24"))
+      .length
+  )
+    return;
+  const cols = await query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='articles' AND COLUMN_NAME='author_ref'",
+  );
+  if (!cols.length)
+    try {
+      await query(
+        "ALTER TABLE articles ADD COLUMN author_ref VARCHAR(40) NOT NULL DEFAULT ''",
+      );
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (24)");
+}

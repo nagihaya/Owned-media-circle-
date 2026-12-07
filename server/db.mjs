@@ -272,6 +272,7 @@ export function mapArticle(a) {
     href: wp ? `/posts/${a.wp_id}` : `/go/${a.id}`,
     external: !wp,
     authorName: a.author_name || "",
+    authorRef: a.author_ref || "",
     title: a.title,
     lead: a.intro_text,
     noteUrl: a.note_url,

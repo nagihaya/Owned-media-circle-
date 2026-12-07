@@ -191,6 +191,8 @@ export const wpArticleSchema = z
       .regex(/^\/media\/[0-9a-f-]{36}\.webp$/)
       .optional(),
     resetImage: z.boolean().default(false),
+    // 記事ページの下に出す著者（空＝自動、"-"＝出さない、それ以外は著者一覧の名前）
+    authorRef: z.string().trim().max(40).default(""),
     revision: z.number().int().nonnegative(),
   })
   .strip()

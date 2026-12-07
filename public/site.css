@@ -5901,24 +5901,30 @@ body .ab.ab.hx-more:focus-visible {
   font-weight: 700;
   text-decoration: none;
 }
+/* SNS はアイコンだけ（枠で囲まない） */
 .pa-about-links .pa-about-sns {
   justify-content: center;
   width: 40px;
   padding: 0;
+  border-color: transparent;
+  background: transparent;
 }
 .pa-about-sns svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 .pa-about-note {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-md);
   font-weight: 800;
   letter-spacing: 0;
 }
 @media (hover: hover) {
-  .pa-about-links a:hover {
+  .pa-about-links a:not(.pa-about-sns):hover {
     background: var(--color-ink);
     color: var(--color-paper);
+  }
+  .pa-about-links .pa-about-sns:hover {
+    opacity: 0.6;
   }
 }
 .pa-about-links a:focus-visible {

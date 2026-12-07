@@ -47,40 +47,42 @@
   --color-highlight-7: rgba(255, 255, 255, 0.85);
   --color-highlight-8: rgba(255, 255, 255, 0.95);
 
-  /* ---------- 色：新歓ページ（カラフルな配色。新歓ページだけで使う） ---------- */
+  /* ---------- 色：新歓ページ（フェリシモの採用ページのトーン：ピンク・ティール・紺・黄・くすんだ青灰など。新歓ページだけで使う） ---------- */
   --sk-ink: #0b1022;
-  --sk-red: #e5484d;
-  --sk-blue: #2f5bd8;
-  --sk-yellow: #f2b705;
-  --sk-green: #12a26b;
+  --sk-red: #dd090a; /* 日付・Q */
+  --sk-blue: #214fb7;
+  --sk-yellow: #fff402;
+  --sk-green: #5da271;
+  /* Instagram のボタン（Instagram のロゴの色。配色のトーンとは別） */
   --sk-purple: #8e5bd8;
   --sk-orange: #ff7a1a;
+  --sk-ig-pink: #e9367a;
   /* メンバーカードの枠（9色を順番に） */
-  --sk-card-pink: #e9367a;
-  --sk-card-green: #4fb286;
-  --sk-card-blue: #3d9be9;
-  --sk-card-yellow: #fbb024;
-  --sk-card-purple: #8b5be6;
-  --sk-card-cyan: #2ccfcf;
-  --sk-card-orange: #f97a16;
-  --sk-card-lime: #12c35b;
-  --sk-card-coral: #ff6b73;
+  --sk-card-pink: #ff7388;
+  --sk-card-teal: #44c0c4;
+  --sk-card-navy: #214fb7;
+  --sk-card-yellow: #fff402;
+  --sk-card-slate: #82a0b1;
+  --sk-card-sky: #8fd9e3;
+  --sk-card-orange: #f7915a;
+  --sk-card-sage: #799696;
+  --sk-card-aqua: #5dced9;
   /* メンバーカードの吹き出し */
-  --sk-bubble-cyan: #5ee6e0;
-  --sk-bubble-lilac: #c9a7ff;
-  --sk-bubble-lime: #8fe56b;
-  --sk-bubble-yellow: #ffe14d;
-  --sk-bubble-blue: #9fc3ff;
-  /* 新歓ヒーローの街並みの淡い色（カードの9色を薄めたもの） */
-  --sk-pale-pink: #f9c9da;
-  --sk-pale-green: #c4e8d6;
-  --sk-pale-blue: #c6e0f8;
-  --sk-pale-yellow: #fde2a6;
-  --sk-pale-purple: #ddcdf8;
-  --sk-pale-cyan: #c0eeee;
-  --sk-pale-orange: #fdd5b4;
-  --sk-pale-lime: #bfecce;
-  --sk-pale-coral: #ffd1d4;
+  --sk-bubble-sky: #bfeaf1;
+  --sk-bubble-pink: #ffc7cf;
+  --sk-bubble-mist: #d3e0e1;
+  --sk-bubble-yellow: #fffa9e;
+  --sk-bubble-blue: #c3cff0;
+  /* 新歓ヒーローの街並みの淡い色（カードの9色を薄めたもの。同じ名前） */
+  --sk-pale-pink: #ffd3da;
+  --sk-pale-teal: #c4ecee;
+  --sk-pale-navy: #c5d0ee;
+  --sk-pale-yellow: #fffbb0;
+  --sk-pale-slate: #d6e1e7;
+  --sk-pale-sky: #d9f3f7;
+  --sk-pale-orange: #fddbc8;
+  --sk-pale-sage: #d4e1e1;
+  --sk-pale-aqua: #cdf0f4;
   /* 見出しのグラデーション・フッターの面 */
   --sk-grad-peach: #ffb38f;
   --sk-grad-blue: #8fb4ff;

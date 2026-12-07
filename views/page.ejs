@@ -32,6 +32,7 @@ const heroHasMark = /[*＊][^*＊\n]+[*＊]/.test(settings.introCatch || ''); %>
 <% const nl=(t)=>String(t).split('\n'); %>
 <div class="about-page">
 <section class="about-hero<%= settings.aboutImageUrl?' has-photo':'' %>"><div class="about-hero-copy"><h1 class="about-title"><span lang="en">About Us</span><span class="about-title-ja">私たちについて</span></h1><% if(settings.aboutLead){ %><p class="about-lead"><%= settings.aboutLead %></p><% } %></div><% if(settings.aboutImageUrl){ %><div class="about-hero-photo"><img src="<%= settings.aboutImageUrl %>" alt="" fetchpriority="high"></div><% } %></section>
+<% /* 活動写真の帯（編集画面の「ギャラリー」タブの写真。2組並べてつなぎ目なく流す） */ const gallery=settings.gallery||[]; if(gallery.length){ %><section class="gallery-band" aria-label="活動の様子"><div class="gallery-viewport" tabindex="0" aria-label="活動写真（横にスクロールできます）"><div class="gallery-track" style="--n:<%= gallery.length %>"><% for(const copy of [0,1]){ for(const g of gallery){ %><figure class="gallery-item" <%- copy?'aria-hidden="true" data-copy':'' %>><img src="<%= g.url %>" alt="<%= copy?'':g.alt %>" loading="lazy"></figure><% } } %></div></div></section><% } %>
 <% /* 目次：PCでは左に固定して表示。中ほどの欄（about-sections）は中身があるものだけ載せる */
 const aboutMid = include('about-sections');
 const aboutToc = [];

@@ -2894,15 +2894,53 @@ main .section-title.section-title-en {
   }
 }
 
+/* ===== ギャラリー：活動写真の帯（T-Bizとは？の About Us の下。端から端まで、ゆっくり横に流れる） ===== */
+.gallery-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: var(--space-7) 0 var(--space-8);
+  overflow: hidden;
+}
+.gallery-viewport {
+  overflow: hidden;
+}
 .gallery-viewport:focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: -3px;
 }
-
+.gallery-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: gallery-flow calc(var(--n) * 7s) linear infinite;
+}
+.gallery-viewport:hover .gallery-track,
+.gallery-viewport:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+/* 2組並べて半分ずらすと、つなぎ目なく流れ続ける（gap分も含めて揃える） */
+.gallery-track > .gallery-item:last-child {
+  margin-right: 20px;
+}
 @keyframes gallery-flow {
   to {
     transform: translateX(-50%);
   }
+}
+.gallery-item {
+  flex: none;
+  /* 画面幅に合わせて、一度に3枚ほど見える高さ */
+  height: clamp(160px, 18vw, 340px);
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+.gallery-item img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
 }
 
 /* スマホ・動きを減らす設定：自動では流さず、指で横にスクロール */
@@ -2930,6 +2968,14 @@ main .section-title.section-title-en {
   }
   .gallery-track > .gallery-item:last-child {
     margin-right: 0;
+  }
+}
+@media (max-width: 800px) {
+  .gallery-band {
+    padding: var(--space-5) 0 var(--space-7);
+  }
+  .gallery-item {
+    height: 150px;
   }
 }
 
@@ -2985,6 +3031,11 @@ main .section-title.section-title-en {
   }
 }
 
+/* ギャラリーは角を丸めない（ほかの丸み指定に影響されないよう明示） */
+.gallery-band,
+.gallery-viewport,
+.gallery-item,
+.gallery-item img,
 .gallery-admin-item,
 .gallery-admin-item img {
   border-radius: 0;

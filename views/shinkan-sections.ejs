@@ -1,4 +1,4 @@
-<%# 新歓ページに足した欄の組み立て。part で出す欄を選ぶ（message / middle / join）。中身が空の欄は出さない %>
+<%# 新歓ページに足した欄の組み立て。part で出す欄を選ぶ（message / numbers / middle / join）。中身が空の欄は出さない %>
 <% const skSplit = (l) => l.split(/\s*[|｜]\s*/).map((t) => t.trim());
 const skLines = (t) => String(t || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 const skBr = (t) => String(t).split('\n'); %>
@@ -16,7 +16,16 @@ const skBr = (t) => String(t).split('\n'); %>
 <% if (settings.shinkanPace) { %><p class="sky-pace"><span class="sky-pace-label">活動の頻度</span><span class="sky-pace-text"><%= settings.shinkanPace %></span></p><% } %>
 <% if (yItems.length) { %><ol class="sky-list"><% yItems.forEach((y, i) => { %><li class="sky-item sk-c<%= i % 6 %>"><span class="sky-when"><%= y.when %></span><span class="sky-what"><%= y.what %></span><% if (y.note) { %><span class="sky-note"><%= y.note %></span><% } %></li><% }) %></ol><% } %>
 </div></section><% }
-  /* ===== ④ 1分でわかるT-Biz：メンバー数・「数字 | 単位 | 説明」・割合「グループ | 項目 | 人数」 ===== */
+  /* ===== ⑤ 活動紹介：ホームの「“T-Biz”をもっと知る」と同じ記事（指定した記事＋活動記録の新しい順・6件）。記事がなければ出さない ===== */
+  const actItems = ((typeof data !== 'undefined' && data.know) || []).slice(0, 6);
+  const actMore = '/articles?type=' + encodeURIComponent('活動記録');
+  if (actItems.length) { %><section class="skx ska" aria-labelledby="ska-title"><div class="skv-head"><h2 id="ska-title"><span lang="en">Activities</span><span class="skv-sub">活動紹介</span></h2></div><div class="skx-inner">
+<ul class="ska-list"><% actItems.forEach((a) => { const chip = a.type === 'インタビュー' ? a.industry : a.activityKind; %><li><a class="ska-card" href="<%= a.href %>" target="_blank" rel="noopener<%= a.external ? ' noreferrer' : '' %>"><span class="ska-thumb"><% if (a.imageUrl) { %><img src="<%= a.imageUrl %>" alt="" width="640" height="360" loading="lazy"><% } %></span><span class="ska-body"><% if (chip) { %><span class="ska-chip"><%= chip %></span><% } %><span class="ska-title"><%= a.title %></span><% if (a.lead) { %><span class="ska-lead"><%= a.lead %></span><% } %></span><span class="sk-sr">（<%= a.external ? 'noteで読む・' : '' %>新しいタブで開く）</span></a></li><% }) %></ul>
+<p class="ska-more"><a href="<%= actMore %>" target="_blank" rel="noopener">活動記録をもっと見る<%- include('arrow') %><span class="sk-sr">（新しいタブで開く）</span></a></p>
+</div></section><% }
+} %>
+<% if (part === 'numbers') {
+  /* ===== ④ 数字でわかるT-Biz（ヒーローの下・Keyword の上）：メンバー数・「数字 | 単位 | 説明」・割合「グループ | 項目 | 人数」 ===== */
   const nItems = skLines(settings.shinkanNumbers).map(skSplit).filter((c) => c[0]).map((c) => ({ num: c[0], unit: c[1] || '', label: c[2] || '' }));
   if (settings.memberCount) nItems.unshift({ num: Number(settings.memberCount).toLocaleString('ja-JP'), unit: '人', label: 'メンバー' + (settings.memberAsOf ? '（' + settings.memberAsOf + '）' : '') });
   const rGroups = new Map();
@@ -26,16 +35,9 @@ const skBr = (t) => String(t).split('\n'); %>
     if (!rGroups.has(c[0])) rGroups.set(c[0], []);
     rGroups.get(c[0]).push({ label: c[1], n });
   }
-  if (nItems.length || rGroups.size) { %><section class="skx skn" aria-labelledby="skn-title"><div class="skv-head"><h2 id="skn-title"><span lang="en">In a Minute</span><span class="skv-sub">1分でわかる<%= settings.siteName %></span></h2></div><div class="skx-inner">
+  if (nItems.length || rGroups.size) { %><section class="skx skn" aria-labelledby="skn-title"><div class="skv-head"><h2 id="skn-title"><span lang="en">Numbers</span><span class="skv-sub">数字でわかる<%= settings.siteName %></span></h2></div><div class="skx-inner">
 <% if (nItems.length) { %><ul class="skn-stats"><% nItems.forEach((s, i) => { %><li class="skn-stat sk-c<%= i % 6 %>"><span class="skn-num"><%= s.num %><% if (s.unit) { %><span class="skn-unit"><%= s.unit %></span><% } %></span><% if (s.label) { %><span class="skn-label"><%= s.label %></span><% } %></li><% }) %></ul><% } %>
 <% if (rGroups.size) { %><div class="skn-ratios"><% for (const [g, rows] of rGroups) { const total = rows.reduce((a, r) => a + r.n, 0); %><div class="skn-ratio"><h3 class="skn-ratio-title"><%= g %>の割合</h3><div class="skn-bar" aria-hidden="true"><% rows.forEach((r, i) => { %><span class="skn-seg sk-c<%= i % 6 %>" style="width:<%= (r.n / total * 100).toFixed(2) %>%"></span><% }) %></div><ul class="skn-legend"><% rows.forEach((r, i) => { %><li class="sk-c<%= i % 6 %>"><span class="skn-swatch" aria-hidden="true"></span><span class="skn-legend-label"><%= r.label %></span><span class="skn-legend-pct"><%= Math.round(r.n / total * 100) %>%</span></li><% }) %></ul></div><% } %></div><% } %>
-</div></section><% }
-  /* ===== ⑤ 活動紹介：ホームの「“T-Biz”をもっと知る」と同じ記事（指定した記事＋活動記録の新しい順・6件）。記事がなければ出さない ===== */
-  const actItems = ((typeof data !== 'undefined' && data.know) || []).slice(0, 6);
-  const actMore = '/articles?type=' + encodeURIComponent('活動記録');
-  if (actItems.length) { %><section class="skx ska" aria-labelledby="ska-title"><div class="skv-head"><h2 id="ska-title"><span lang="en">Activities</span><span class="skv-sub">活動紹介</span></h2></div><div class="skx-inner">
-<ul class="ska-list"><% actItems.forEach((a) => { const chip = a.type === 'インタビュー' ? a.industry : a.activityKind; %><li><a class="ska-card" href="<%= a.href %>" target="_blank" rel="noopener<%= a.external ? ' noreferrer' : '' %>"><span class="ska-thumb"><% if (a.imageUrl) { %><img src="<%= a.imageUrl %>" alt="" width="640" height="360" loading="lazy"><% } %></span><span class="ska-body"><% if (chip) { %><span class="ska-chip"><%= chip %></span><% } %><span class="ska-title"><%= a.title %></span><% if (a.lead) { %><span class="ska-lead"><%= a.lead %></span><% } %></span><span class="sk-sr">（<%= a.external ? 'noteで読む・' : '' %>新しいタブで開く）</span></a></li><% }) %></ul>
-<p class="ska-more"><a href="<%= actMore %>" target="_blank" rel="noopener">活動記録をもっと見る<%- include('arrow') %><span class="sk-sr">（新しいタブで開く）</span></a></p>
 </div></section><% }
 } %>
 <% if (part === 'join') {

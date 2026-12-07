@@ -3701,6 +3701,9 @@ form.filters.search-form {
   }
   .ft-bottom {
     justify-content: flex-start;
+    /* 右下の「ページの先頭へ」ボタン（52px）と重ならないように、右と下をあける */
+    padding-right: 68px;
+    padding-bottom: var(--space-6);
   }
 }
 @media (prefers-reduced-motion: reduce) {

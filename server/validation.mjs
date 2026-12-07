@@ -185,6 +185,12 @@ export const wpArticleSchema = z
     visible: z.boolean(),
     featured: z.boolean().default(false),
     knowRank: z.number().int().min(1).max(3).nullable().default(null),
+    // 見出し画像を差し替える（アップロード済みのパス）／WordPress の画像に戻す
+    imageUrl: z
+      .string()
+      .regex(/^\/media\/[0-9a-f-]{36}\.webp$/)
+      .optional(),
+    resetImage: z.boolean().default(false),
     revision: z.number().int().nonnegative(),
   })
   .strip()

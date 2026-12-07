@@ -731,8 +731,10 @@
     f.elements.knowRank.value = a?.knowRank ? String(a.knowRank) : "";
     // WordPress の記事は、分類と表示だけここで変える（タイトルなどは WordPress で直す）
     const fromWp = a?.source === "wp";
-    for (const key of ["title", "lead", "noteUrl", "date", "imageUrl", "file"])
+    for (const key of ["title", "lead", "noteUrl", "date", "imageUrl"])
       f.elements[key].disabled = fromWp;
+    f.elements.resetImage.checked = false;
+    $("#wpImageReset").hidden = !(fromWp && a.imageStatus === "manual");
     $("#wpArticleNote").hidden = !fromWp;
     $("#articleDialogTitle").textContent = a ? "記事を編集" : "記事を登録";
     $("#articleStatus").textContent = "";
@@ -763,6 +765,7 @@
                 visible: f.elements.visible.checked,
                 featured: f.elements.featured.checked,
                 knowRank: v.knowRank ? Number(v.knowRank) : null,
+                resetImage: f.elements.resetImage.checked,
               }
             : {
                 title: v.title,

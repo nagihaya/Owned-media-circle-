@@ -37,6 +37,7 @@ import {
   exchangeCode,
   saveToken,
   storedToken,
+  wpFeaturedImage,
 } from "./wp.mjs";
 import { maintenance } from "./maintenance.mjs";
 import { formsSchema, googleFormUrl } from "./google-forms.mjs";
@@ -579,9 +580,10 @@ admin.post("/articles", async (req, res) => {
   }
 });
 admin.put("/articles/:id", async (req, res) => {
-  const [current] = await query("SELECT source FROM articles WHERE id=?", [
-    req.params.id,
-  ]);
+  const [current] = await query(
+    "SELECT source,source_image_url FROM articles WHERE id=?",
+    [req.params.id],
+  );
   if (!current)
     return res.status(404).json({ error: "記事が見つかりません。" });
   // WordPress の記事は、タイトル・本文・画像・投稿日を WordPress 側で直す。ここでは分類と表示だけ変える
@@ -589,8 +591,21 @@ admin.put("/articles/:id", async (req, res) => {
     const v = wpArticleSchema.parse(req.body);
     if (v.featured && (await featuredFull(req.params.id)))
       return res.status(409).json({ error: FEATURED_FULL });
+    // 見出し画像：アップロードした画像は image_status='manual' にして、次の取り込みで上書きしない。
+    // 「WordPress の画像に戻す」は、WordPress のアイキャッチ画像をその場で取り直す
+    let image = "";
+    const imageArgs = [];
+    if (v.imageUrl) {
+      image = ",image_url=?,image_status='manual'";
+      imageArgs.push(v.imageUrl);
+    } else if (v.resetImage) {
+      const src = current.source_image_url || "";
+      const url = src ? await wpFeaturedImage(src) : "";
+      image = ",image_url=?,image_status=?";
+      imageArgs.push(url, url ? "stored" : src ? "failed" : "none");
+    }
     const r = await query(
-      "UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,manual_tags=1,classification_status='manual',revision=revision+1 WHERE id=? AND revision=?",
+      `UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,manual_tags=1,classification_status='manual'${image},revision=revision+1 WHERE id=? AND revision=?`,
       [
         v.industry,
         v.activityKind,
@@ -598,6 +613,7 @@ admin.put("/articles/:id", async (req, res) => {
         v.visible,
         v.featured,
         v.knowRank,
+        ...imageArgs,
         req.params.id,
         v.revision,
       ],

@@ -276,6 +276,7 @@ export function mapArticle(a) {
     lead: a.intro_text,
     noteUrl: a.note_url,
     imageUrl: a.image_url || "",
+    imageStatus: a.image_status || "none",
     publishedAt: a.published_at.toISOString(),
     createdAt: a.created_at.toISOString(),
     type: a.article_type,

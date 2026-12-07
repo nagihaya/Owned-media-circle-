@@ -181,6 +181,14 @@ async function localImage(url, store) {
   ]);
   return path;
 }
+// WordPress のアイキャッチ画像を取り直す（編集画面の「WordPress の画像に戻す」用。失敗したら空）
+export async function wpFeaturedImage(url) {
+  try {
+    return await localImage(url, storeImageUrl);
+  } catch {
+    return "";
+  }
+}
 // 本文中の画像を保存した画像に置き換える（失敗した画像は元の URL のまま。1記事30枚まで）
 async function localizeBody(html, store) {
   const srcs = [
@@ -369,7 +377,7 @@ async function savePost(p, site, existing, store) {
   const link = `https://${site}/?p=${wpId}`;
   if (existing) {
     await query(
-      "UPDATE articles SET note_url=?,title=?,intro_text=?,body_html=?,image_url=?,source_image_url=?,image_status=?,published_at=?,modified_at=?,author_name=?," +
+      "UPDATE articles SET note_url=?,title=?,intro_text=?,body_html=?,image_url=IF(image_status='manual',image_url,?),source_image_url=?,image_status=IF(image_status='manual',image_status,?),published_at=?,modified_at=?,author_name=?," +
         "article_type=IF(manual_tags=1,article_type,?),industry=IF(manual_tags=1,industry,?),activity_kind=IF(manual_tags=1,activity_kind,?),classification_status=IF(manual_tags=1,classification_status,?),revision=revision+1 WHERE id=?",
       [
         link,

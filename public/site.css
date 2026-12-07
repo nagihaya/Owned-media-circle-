@@ -2676,9 +2676,11 @@ main .post-card h3 {
 
 /* ===== 絞り込み欄：記事タイプ → キーワード → 業界／コンテンツ → 並べ替え ===== */
 /* 業界はインタビュー、コンテンツは活動記録を選んだときだけ表示する */
-/* !important：hidden 属性で隠すとき、ラベルの display 指定に負けないため（JS が記事の種類に合わせて付け外しする） */
+/* !important：hidden 属性で隠すとき、ラベルの display 指定に負けないため（JS が記事の種類に合わせて付け外しする。
+   WordPress の画像に戻す欄も、アップロードした画像がある WordPress の記事だけ表示する） */
 form.search-form [data-for-type][hidden],
-#articleForm [data-for-type][hidden] {
+#articleForm [data-for-type][hidden],
+#articleForm .check-label[hidden] {
   display: none !important;
 }
 form.filters.search-form {

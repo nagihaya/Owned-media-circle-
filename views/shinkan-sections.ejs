@@ -35,9 +35,11 @@ const skBr = (t) => String(t).split('\n'); %>
     if (!rGroups.has(c[0])) rGroups.set(c[0], []);
     rGroups.get(c[0]).push({ label: c[1], n });
   }
-  if (nItems.length || rGroups.size) { %><section class="skx skn" aria-labelledby="skn-title"><div class="skv-head"><h2 id="skn-title"><span lang="en">Numbers</span><span class="skv-sub">数字でわかる<%= settings.siteName %></span></h2></div><div class="skx-inner">
+  if (nItems.length || rGroups.size) { %><section class="skx skn" aria-labelledby="skn-title"><div class="skv-head"><h2 id="skn-title"><span>数字でわかる<%= settings.siteName %></span></h2></div><div class="skx-inner">
 <% if (nItems.length) { %><ul class="skn-stats"><% nItems.forEach((s, i) => { %><li class="skn-stat sk-c<%= i % 6 %>"><span class="skn-num"><%= s.num %><% if (s.unit) { %><span class="skn-unit"><%= s.unit %></span><% } %></span><% if (s.label) { %><span class="skn-label"><%= s.label %></span><% } %></li><% }) %></ul><% } %>
-<% if (rGroups.size) { %><div class="skn-ratios"><% for (const [g, rows] of rGroups) { const total = rows.reduce((a, r) => a + r.n, 0); %><div class="skn-ratio"><h3 class="skn-ratio-title"><%= g %>の割合</h3><div class="skn-bar" aria-hidden="true"><% rows.forEach((r, i) => { %><span class="skn-seg sk-c<%= i % 6 %>" style="width:<%= (r.n / total * 100).toFixed(2) %>%"></span><% }) %></div><ul class="skn-legend"><% rows.forEach((r, i) => { %><li class="sk-c<%= i % 6 %>"><span class="skn-swatch" aria-hidden="true"></span><span class="skn-legend-label"><%= r.label %></span><span class="skn-legend-pct"><%= Math.round(r.n / total * 100) %>%</span></li><% }) %></ul></div><% } %></div><% } %>
+<% if (rGroups.size) { %><div class="skn-ratios"><% /* 割合は円グラフ（ドーナツ）。色は sk-c0〜5 と同じ順 */ const pieColors = ['--sk-card-pink', '--sk-card-blue', '--sk-card-green', '--sk-card-yellow', '--sk-card-purple', '--sk-card-orange'];
+for (const [g, rows] of rGroups) { const total = rows.reduce((a, r) => a + r.n, 0); let acc = 0;
+const pie = rows.map((r, i) => { const from = acc; acc += r.n / total * 100; return `var(${pieColors[i % 6]}) ${from.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(', '); %><div class="skn-ratio"><h3 class="skn-ratio-title"><%= g %>の割合</h3><div class="skn-pie" style="--pie: conic-gradient(<%= pie %>)" aria-hidden="true"><span class="skn-pie-center"><span class="skn-pie-total"><%= Number(total.toFixed(1)).toLocaleString('ja-JP') %></span>人</span></div><ul class="skn-legend"><% rows.forEach((r, i) => { %><li class="sk-c<%= i % 6 %>"><span class="skn-swatch" aria-hidden="true"></span><span class="skn-legend-label"><%= r.label %></span><span class="skn-legend-pct"><%= Math.round(r.n / total * 100) %>%</span></li><% }) %></ul></div><% } %></div><% } %>
 </div></section><% }
 } %>
 <% if (part === 'join') {

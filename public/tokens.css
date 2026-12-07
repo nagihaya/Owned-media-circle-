@@ -71,6 +71,16 @@
   --sk-bubble-lime: #8fe56b;
   --sk-bubble-yellow: #ffe14d;
   --sk-bubble-blue: #9fc3ff;
+  /* 新歓ヒーローの街並みの淡い色（カードの9色を薄めたもの） */
+  --sk-pale-pink: #f9c9da;
+  --sk-pale-green: #c4e8d6;
+  --sk-pale-blue: #c6e0f8;
+  --sk-pale-yellow: #fde2a6;
+  --sk-pale-purple: #ddcdf8;
+  --sk-pale-cyan: #c0eeee;
+  --sk-pale-orange: #fdd5b4;
+  --sk-pale-lime: #bfecce;
+  --sk-pale-coral: #ffd1d4;
   /* 見出しのグラデーション・フッターの面 */
   --sk-grad-peach: #ffb38f;
   --sk-grad-blue: #8fb4ff;

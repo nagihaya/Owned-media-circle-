@@ -311,7 +311,7 @@ html {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
-/* 建物と木はキーワードのカードと同じ淡い色に（窓の白はそのまま） */
+/* 建物と木は、キーワードのカードの色を薄めた淡い色に（窓の白はそのまま） */
 .tt-b :not([fill="#fff"]) { fill: var(--b); }
 .tt-b:nth-of-type(1) { --b: var(--sk-pale-pink); }
 .tt-b:nth-of-type(2) { --b: var(--sk-pale-yellow); }
@@ -792,11 +792,11 @@ body.sk {
 .skm-bubble.is-bottom::after {
   right: 40px;
 }
-.skm-bb0 { background: var(--sk-pale-cyan); }
-.skm-bb1 { background: var(--sk-pale-purple); }
-.skm-bb2 { background: var(--sk-pale-lime); }
-.skm-bb3 { background: var(--sk-pale-yellow); }
-.skm-bb4 { background: var(--sk-pale-blue); }
+.skm-bb0 { background: var(--sk-bubble-cyan); }
+.skm-bb1 { background: var(--sk-bubble-lilac); }
+.skm-bb2 { background: var(--sk-bubble-lime); }
+.skm-bb3 { background: var(--sk-bubble-yellow); }
+.skm-bb4 { background: var(--sk-bubble-blue); }
 /* タグ */
 .skm-tags {
   list-style: none;
@@ -988,15 +988,15 @@ body.sk {
   border-radius: 26px;
   overflow: hidden;
 }
-.skm-bg0 { --frame: var(--sk-pale-pink); background: var(--color-paper); }
-.skm-bg1 { --frame: var(--sk-pale-green); background: var(--color-paper); }
-.skm-bg2 { --frame: var(--sk-pale-blue); background: var(--color-paper); }
-.skm-bg3 { --frame: var(--sk-pale-yellow); background: var(--color-paper); }
-.skm-bg4 { --frame: var(--sk-pale-purple); background: var(--color-paper); }
-.skm-bg5 { --frame: var(--sk-pale-cyan); background: var(--color-paper); }
-.skm-bg6 { --frame: var(--sk-pale-orange); background: var(--color-paper); }
-.skm-bg7 { --frame: var(--sk-pale-lime); background: var(--color-paper); }
-.skm-bg8 { --frame: var(--sk-pale-coral); background: var(--color-paper); }
+.skm-bg0 { --frame: var(--sk-card-pink); background: var(--color-paper); }
+.skm-bg1 { --frame: var(--sk-card-green); background: var(--color-paper); }
+.skm-bg2 { --frame: var(--sk-card-blue); background: var(--color-paper); }
+.skm-bg3 { --frame: var(--sk-card-yellow); background: var(--color-paper); }
+.skm-bg4 { --frame: var(--sk-card-purple); background: var(--color-paper); }
+.skm-bg5 { --frame: var(--sk-card-cyan); background: var(--color-paper); }
+.skm-bg6 { --frame: var(--sk-card-orange); background: var(--color-paper); }
+.skm-bg7 { --frame: var(--sk-card-lime); background: var(--color-paper); }
+.skm-bg8 { --frame: var(--sk-card-coral); background: var(--color-paper); }
 
 /* 裏面の答えの背景は枠の色をうすく */
 
@@ -1223,21 +1223,21 @@ body.sk {
 
 /* 絞り込みのタグ：マウスを乗せると色が変わる（カードと同じ色を順番に） */
 .skm-chip {
-  --hover: var(--sk-pale-pink);
+  --hover: var(--sk-card-pink);
 }
-.skm-chip:nth-of-type(9n + 2) { --hover: var(--sk-pale-green); }
-.skm-chip:nth-of-type(9n + 3) { --hover: var(--sk-pale-blue); }
-.skm-chip:nth-of-type(9n + 4) { --hover: var(--sk-pale-yellow); }
-.skm-chip:nth-of-type(9n + 5) { --hover: var(--sk-pale-purple); }
-.skm-chip:nth-of-type(9n + 6) { --hover: var(--sk-pale-cyan); }
-.skm-chip:nth-of-type(9n + 7) { --hover: var(--sk-pale-orange); }
-.skm-chip:nth-of-type(9n + 8) { --hover: var(--sk-pale-lime); }
-.skm-chip:nth-of-type(9n + 9) { --hover: var(--sk-pale-coral); }
+.skm-chip:nth-of-type(9n + 2) { --hover: var(--sk-card-green); }
+.skm-chip:nth-of-type(9n + 3) { --hover: var(--sk-card-blue); }
+.skm-chip:nth-of-type(9n + 4) { --hover: var(--sk-card-yellow); }
+.skm-chip:nth-of-type(9n + 5) { --hover: var(--sk-card-purple); }
+.skm-chip:nth-of-type(9n + 6) { --hover: var(--sk-card-cyan); }
+.skm-chip:nth-of-type(9n + 7) { --hover: var(--sk-card-orange); }
+.skm-chip:nth-of-type(9n + 8) { --hover: var(--sk-card-lime); }
+.skm-chip:nth-of-type(9n + 9) { --hover: var(--sk-card-coral); }
 @media (hover: hover) {
   .skm-chip:hover {
     background: var(--hover);
     border-color: var(--hover);
-    color: var(--color-ink);
+    color: var(--color-paper);
   }
 }
 .skm-chip[aria-pressed="true"],

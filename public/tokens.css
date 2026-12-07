@@ -65,7 +65,13 @@
   --sk-card-orange: #f97a16;
   --sk-card-lime: #12c35b;
   --sk-card-coral: #ff6b73;
-  /* キーワードのカードと新歓ヒーローの淡い色（上の9色を薄めたもの。同じ順番） */
+  /* メンバーカードの吹き出し */
+  --sk-bubble-cyan: #5ee6e0;
+  --sk-bubble-lilac: #c9a7ff;
+  --sk-bubble-lime: #8fe56b;
+  --sk-bubble-yellow: #ffe14d;
+  --sk-bubble-blue: #9fc3ff;
+  /* 新歓ヒーローの街並みの淡い色（カードの9色を薄めたもの） */
   --sk-pale-pink: #f9c9da;
   --sk-pale-green: #c4e8d6;
   --sk-pale-blue: #c6e0f8;

@@ -88,6 +88,11 @@
   --sk-grad-blue: #8fb4ff;
   --sk-grad-mint: #6be3b4;
   --sk-cream: #fff4c4;
+  /* 新歓ヒーローの空（上ほど濃い青 → 地平線で白） */
+  --sk-sky-top: #7ccbea;
+  --sk-sky-mid: #bfe6f5;
+  --sk-sky-low: #eaf7fc;
+  --sk-cloud: rgba(255, 255, 255, 0.92);
   --sk-line-green: #06c755; /* LINE のボタン（LINE の公式の緑） */
 
   /* ---------- 文字 ---------- */

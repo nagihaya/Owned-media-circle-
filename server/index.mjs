@@ -437,8 +437,15 @@ app.get("/posts/:wpId", async (req, res, next) => {
   if (!row) return next();
   const a = mapArticle(row);
   const s = publicSettings(await settings());
-  // 関連記事：同じ記事タイプの新しい記事を3件（足りなければ新しい記事で補う）
+  // 関連記事：3件。近いものから順に「同じ業界・同じコンテンツ（ビジコンなど）」→「同じ記事タイプ」→「新しい記事」で補う
   const pool = [
+    ...(a.type === "インタビュー" && a.industry
+      ? (await articleList({ type: a.type, industry: a.industry })).items
+      : []),
+    ...(a.type === "活動記録" && a.activityKind
+      ? (await articleList({ type: a.type, activityKind: a.activityKind }))
+          .items
+      : []),
     ...(a.type ? (await articleList({ type: a.type })).items : []),
     ...(await articleList({})).items,
   ];

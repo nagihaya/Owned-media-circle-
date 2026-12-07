@@ -77,31 +77,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   if (window.Lenis)
     window.skLenis = new window.Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
 
-  // ヒーロー〜代表メッセージ：止まった街並みを、区間を進むにつれて 1.5倍 → 等倍に
-  const stage = document.querySelector(".skstage");
-  if (stage) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = stage.getBoundingClientRect();
-      const span = Math.max(1, r.height - innerHeight);
-      const p = Math.min(1, Math.max(0, -r.top / span));
-      stage.style.setProperty("--stage-p", p.toFixed(4));
-    };
-    addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      },
-      { passive: true },
-    );
-    addEventListener("resize", update);
-    update();
-  }
-
   // 画面に入ったら現れる欄（見出し・カード・一覧）と、幕が開く写真
   const fades = document.querySelectorAll(
     ".skv-head, .skm-head, .skm-filter, .skmsg-text, .sky-pace, .sky-item, .skn-stat, .skn-ratio, .ska-list > li, .ska-more, .skq-list, .skj-step, .skj-cta",

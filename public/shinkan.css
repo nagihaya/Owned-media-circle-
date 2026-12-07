@@ -288,9 +288,6 @@ html {
   bottom: 0;
   height: var(--town-h);
   pointer-events: none;
-  /* スクロールに合わせて 1.5倍 → 等倍へ（--stage-p：区間の進み具合 0〜1。JS が書き込む。なければ等倍） */
-  transform: scale(calc(1.5 - 0.5 * var(--stage-p, 1)));
-  transform-origin: 50% 100%;
 }
 .th-town-svg {
   display: block;
@@ -301,8 +298,7 @@ html {
   position: absolute;
   left: 0;
   right: 0;
-  /* 街並みの拡大（1.5倍〜等倍）に合わせて、いつも絵のすぐ上に */
-  bottom: calc(var(--town-h) * (1.5 - 0.5 * var(--stage-p, 1)) + var(--space-2));
+  bottom: calc(var(--town-h) + var(--space-2));
   width: min(100%, 1200px);
   margin: 0 auto;
   padding: 0 28px;

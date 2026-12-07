@@ -3809,6 +3809,10 @@ main .page:has(.about-page) {
   letter-spacing: 0.06em;
   color: var(--color-ink-pressed);
 }
+/* 段落を分けたとき（編集画面の「私たちの想い」の文章で空行を入れたとき） */
+.about-purpose + .about-purpose {
+  margin-top: 1.2em;
+}
 /* Profile */
 .about-profile {
   padding-top: 160px;

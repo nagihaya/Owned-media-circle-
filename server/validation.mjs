@@ -118,6 +118,7 @@ export const settingSchema = z
       }, "LINEのURLは https://lin.ee/… または https://line.me/… の形で入力してください（空欄なら非表示）。")
       .default(""),
     aboutLead: z.string().trim().max(300).default(""),
+    aboutMessage: z.string().trim().max(800).default(""),
     aboutHistory: z.string().trim().max(3000).default(""),
     // 「T-Bizとは？」のメンバー数（数字だけ・空欄なら非表示）と、いつ時点か
     memberCount: z

@@ -94,6 +94,7 @@
       "shinkanSteps",
       "lineUrl",
       "aboutLead",
+      "aboutMessage",
       "aboutHistory",
       "memberCount",
       "memberAsOf",

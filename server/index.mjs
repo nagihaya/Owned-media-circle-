@@ -253,10 +253,8 @@ const shareImage = (s) =>
   s.introImageUrl || s.gallery?.[0]?.url || s.logoUrl || "";
 const absolute = (origin, u) =>
   !u ? "" : /^https:\/\//.test(u) ? u : u.startsWith("/") ? origin + u : "";
-// トップのタイトルに添える団体の正式な説明。サイト名だけだと短すぎて、「理科大」などの言葉で
+// 団体の正式な説明。サイト名だけだとトップのタイトルが短すぎて、「理科大」などの言葉で
 // 検索したときに About の方が選ばれやすいため、トップのタイトルにも入れる
-const HOME_TAGLINE =
-  "東京理科大学ビジネスサークル 企業インタビュー・ビジネス知識";
 const ORG_FULL_NAME = "東京理科大学ビジネスサークル";
 // 団体とサイトの情報（Google が「T-Biz」を正しく理解するための構造化データ）
 const orgJsonLd = (origin, s) => {
@@ -374,7 +372,7 @@ for (const [route, title] of Object.entries(names))
       route,
       title:
         route === "/"
-          ? `${s.siteName} | ${HOME_TAGLINE}`
+          ? `${s.siteName} | ${ORG_FULL_NAME}`
           : title + " | " + s.siteName,
       heading: title,
       data,

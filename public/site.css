@@ -5873,11 +5873,18 @@ body .ab.ab.hx-more:focus-visible {
   font-size: var(--fs-md);
   line-height: 1.9;
 }
-.pa-about-links {
+/* 左に「T-Bizとは？」「新歓」、右に SNS のアイコン（幅が足りなければ SNS をまとめて次の行へ） */
+.pa-about-nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin: var(--space-4) 0 0;
+}
+.pa-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -5893,6 +5900,20 @@ body .ab.ab.hx-more:focus-visible {
   font-size: var(--fs-sm);
   font-weight: 700;
   text-decoration: none;
+}
+.pa-about-links .pa-about-sns {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+.pa-about-sns svg {
+  width: 18px;
+  height: 18px;
+}
+.pa-about-note {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0;
 }
 @media (hover: hover) {
   .pa-about-links a:hover {

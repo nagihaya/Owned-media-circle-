@@ -248,45 +248,6 @@ html {
   top: var(--stage-top);
   height: calc(100vh - var(--stage-top));
   height: calc(100svh - var(--stage-top));
-  overflow: hidden;
-  /* 空：上ほど濃い青。街並み（下端の --town-h）の手前で白にして、淡い色の建物が空に溶けないように */
-  background: linear-gradient(180deg, var(--sk-sky-top) 0%, var(--sk-sky-mid) 40%, var(--sk-sky-low) 62%, var(--color-paper) calc(100% - var(--town-h)));
-}
-/* 雲：楕円を重ねたふんわりした形を2つ */
-.skstage-pin::before,
-.skstage-pin::after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 110px;
-  background:
-    radial-gradient(closest-side, var(--sk-cloud) 98%, transparent) 0 40px / 140px 70px no-repeat,
-    radial-gradient(closest-side, var(--sk-cloud) 98%, transparent) 70px 0 / 150px 110px no-repeat,
-    radial-gradient(closest-side, var(--sk-cloud) 98%, transparent) 160px 20px / 140px 90px no-repeat,
-    radial-gradient(closest-side, var(--sk-cloud) 98%, transparent) 220px 50px / 100px 60px no-repeat;
-}
-.skstage-pin::before {
-  top: 9%;
-  left: 4%;
-}
-.skstage-pin::after {
-  top: 30%;
-  right: 34%;
-  transform: scale(0.7);
-  opacity: 0.85;
-}
-/* 狭い画面：キャッチコピーと日程カードで埋まるので、雲は1つだけ小さく、1行目（短い行）の右に */
-@media (max-width: 900px) {
-  .skstage-pin::before {
-    top: 28px;
-    right: -40px;
-    left: auto;
-    transform: scale(0.45);
-    transform-origin: right top;
-  }
-  .skstage-pin::after {
-    display: none;
-  }
 }
 .skh {
   position: relative;
@@ -1558,8 +1519,6 @@ body.sk {
   z-index: 1;
   padding-bottom: calc(var(--town-h) + var(--space-8));
   background: transparent;
-  /* 空の上に区切り線が白く浮かないように、線は付けない */
-  border-top: 0;
 }
 .skmsg .skv-head {
   max-width: 880px;

@@ -1519,6 +1519,8 @@ body.sk {
   z-index: 1;
   padding-bottom: calc(var(--town-h) + var(--space-8));
   background: transparent;
+  /* ヒーローと地続きの区間なので、上の区切り線は付けない */
+  border-top: 0;
 }
 .skmsg .skv-head {
   max-width: 880px;

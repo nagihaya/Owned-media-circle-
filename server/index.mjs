@@ -240,6 +240,7 @@ app.get("/admin", async (req, res) => {
 });
 const names = {
   "/": "ホーム",
+  "/media": "オウンドメディア",
   "/articles": "記事検索",
   "/interviews": "インタビュー",
   "/knowledge": "ビジネス知識",
@@ -261,6 +262,7 @@ const describe = (route, s) => {
   return (
     {
       "/": `${(s.org || "").trim().replace(/[^。！？!?]$/, "$&。")}${n}が運営する、企業インタビュー・ビジネス知識・活動記録のメディアです。`,
+      "/media": `${n}が運営するオウンドメディア。企業インタビュー・ビジネス知識・活動記録の記事を掲載しています。`,
       "/articles": `${n}の記事を、キーワード・記事の種類・業界から探せます。企業インタビュー、ビジネス知識、活動記録を掲載しています。`,
       "/interviews": `${n}のインタビュー記事の一覧。経営者や社員の方に、仕事やキャリアについて大学生が話を聞きました。`,
       "/knowledge": `${n}のビジネス知識の記事の一覧。大学生がビジネスの基礎を学び、わかりやすくまとめています。`,
@@ -366,7 +368,7 @@ const formatDate = (d) =>
 for (const [route, title] of Object.entries(names))
   app.get(route, async (req, res) => {
     const data =
-      route === "/" || route === "/about" || route === "/shinkan"
+      ["/", "/about", "/shinkan", "/media"].includes(route)
         ? await homeData()
         : { settings: publicSettings(await settings()) };
     let listing;

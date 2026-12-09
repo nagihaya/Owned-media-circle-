@@ -6094,6 +6094,51 @@ body .ab.ab.hx-more:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
+/* ===== オウンドメディア（/media）：紹介文・種類へのジャンプ・種類ごとの新着 ===== */
+.md-lead {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-md);
+  line-height: 1.9;
+}
+.md-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .md-jump a:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+.md-jump a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.md-sec {
+  scroll-margin-top: var(--space-7);
+}
+.md-sec-lead {
+  margin: var(--space-2) 0 var(--space-5);
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
 .pa-back {
   margin: var(--space-7) 0 0;
   text-align: center;

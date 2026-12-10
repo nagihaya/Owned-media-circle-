@@ -371,6 +371,7 @@ export async function homeData() {
     interview,
     knowledge,
     activity,
+    blog,
     latest,
     featuredRows,
     knowRows,
@@ -380,6 +381,7 @@ export async function homeData() {
     articleList({ category: "interviews" }),
     articleList({ category: "knowledge" }),
     articleList({ type: "活動記録" }),
+    articleList({ type: "メンバーブログ" }),
     articleList({}),
     query(
       "SELECT * FROM articles WHERE visible=1 AND featured=1 ORDER BY published_at DESC,created_at DESC,id DESC LIMIT 5",
@@ -420,6 +422,7 @@ export async function homeData() {
     interviews: interview.items.slice(0, 4),
     activity: activity.items.slice(0, 4),
     knowledge: knowledge.items.slice(0, 4),
+    blog: blog.items.slice(0, 3),
     featured,
     latest: latestRest,
     know,

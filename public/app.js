@@ -609,11 +609,11 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
 // 指のスワイプやトラックパッドの横スクロールでも動く（横スクロール＋1枚ずつ止まる）。
 // 自動の切り替えは、丸を押す・スワイプする・キーボードで動かすなど自分で操作したら止める（止める手段の代わり）。
 // マウスを乗せている間・キーボードで中を選んでいる間・動きを減らす設定の端末でも自動で切り替えない。
-{
-  const root = document.querySelector(".fs");
+// 左右の矢印（オウンドメディアのページ）でも1枚ずつ動かす。ページに複数あってもそれぞれ動く
+for (const root of document.querySelectorAll(".fs")) {
   const viewport = root?.querySelector(".fs-viewport");
   const slides = root ? [...root.querySelectorAll(".fs-slide")] : [];
-  if (root && viewport && slides.length) {
+  if (viewport && slides.length) {
     const dots = [...root.querySelectorAll(".fs-dot")];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let index = 0;
@@ -667,11 +667,12 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
       }, 120);
     }, { passive: true });
     root.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-fs-step]");
       const b = e.target.closest("[data-fs-go]");
-      if (!b) return;
+      if (!b && !step) return;
       stop();
-      auto = true; // 丸で動かしたスクロールは、ここで止めているので数えない
-      go(Number(b.dataset.fsGo));
+      auto = true; // 丸・矢印で動かしたスクロールは、ここで止めているので数えない
+      go(step ? index + Number(step.dataset.fsStep) : Number(b.dataset.fsGo));
     });
     root.addEventListener("pointerenter", (e) => {
       if (e.pointerType === "mouse") { hold = true; schedule(); }

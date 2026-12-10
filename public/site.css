@@ -6411,6 +6411,16 @@ body .ab.ab.hx-more:focus-visible {
   outline-offset: 2px;
 }
 /* ===== オウンドメディア（/media）：紹介文・種類へのジャンプ・種類ごとの新着 ===== */
+/* オウンドメディアのページの欄の見出し：日本語だけ */
+main .section-title.md-title {
+  margin: 0;
+  font-size: 26px;
+}
+@media (max-width: 800px) {
+  main .section-title.md-title {
+    font-size: 22px;
+  }
+}
 /* キーワードで絞り込む：種類ごとに「#タグ」を並べる */
 .md-tags {
   padding-top: var(--space-7);

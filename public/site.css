@@ -5674,6 +5674,10 @@ body .ab.ab.hx-more:focus-visible {
   padding-top: 0;
   margin-bottom: var(--space-7);
 }
+/* 説明のある記事・ない記事で高さが違っても、写真の上端をそろえる */
+.fs-media .fs-track {
+  align-items: flex-start;
+}
 .fs-media .fs-slide {
   transform: none;
   transition: none;
@@ -5713,6 +5717,19 @@ body .ab.ab.hx-more:focus-visible {
 @media (hover: hover) {
   .fs-media .fs-link:hover img {
     opacity: 0.85;
+  }
+}
+/* 写真の下の説明（編集画面の「スライドの説明」） */
+.fs-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+@media (hover: hover) {
+  .fs-media .fs-link:hover .fs-note {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 /* 下の操作：‹ 横棒 › */

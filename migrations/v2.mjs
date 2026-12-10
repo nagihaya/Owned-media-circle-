@@ -452,3 +452,23 @@ export async function migrateV24() {
     }
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (24)");
 }
+// 記事のスライド用の説明（オウンドメディアのページで写真の下に出す。空なら出さない）
+export async function migrateV25() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=25"))
+      .length
+  )
+    return;
+  const cols = await query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='articles' AND COLUMN_NAME='feature_note'",
+  );
+  if (!cols.length)
+    try {
+      await query(
+        "ALTER TABLE articles ADD COLUMN feature_note VARCHAR(200) NOT NULL DEFAULT ''",
+      );
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (25)");
+}

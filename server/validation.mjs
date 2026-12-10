@@ -172,6 +172,8 @@ export const articleSchema = z
     visible: z.boolean(),
     featured: z.boolean().default(false),
     knowRank: z.number().int().min(1).max(3).nullable().default(null),
+    // オウンドメディアのページのスライドで、写真の下に出す説明（空なら出さない）
+    featureNote: z.string().trim().max(120).default(""),
     imageUrl: webUrl.or(z.literal("")),
     revision: z.number().int().nonnegative().optional(),
   })
@@ -194,6 +196,8 @@ export const wpArticleSchema = z
     resetImage: z.boolean().default(false),
     // 記事ページの下に出す著者（空＝自動、"-"＝出さない、それ以外は著者一覧の名前）
     authorRef: z.string().trim().max(40).default(""),
+    // オウンドメディアのページのスライドで、写真の下に出す説明（空なら出さない）
+    featureNote: z.string().trim().max(120).default(""),
     revision: z.number().int().nonnegative(),
   })
   .strip()

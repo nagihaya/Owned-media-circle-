@@ -730,6 +730,7 @@
     f.elements.visible.checked = a ? a.visible : false;
     f.elements.featured.checked = a ? Boolean(a.featured) : false;
     f.elements.knowRank.value = a?.knowRank ? String(a.knowRank) : "";
+    f.elements.featureNote.value = a?.featureNote || "";
     // WordPress の記事は、分類と表示だけここで変える（タイトルなどは WordPress で直す）
     const fromWp = a?.source === "wp";
     for (const key of ["title", "lead", "noteUrl", "date", "imageUrl"])
@@ -784,6 +785,7 @@
                 knowRank: v.knowRank ? Number(v.knowRank) : null,
                 resetImage: f.elements.resetImage.checked,
                 authorRef: v.authorRef || "",
+                featureNote: v.featureNote || "",
               }
             : {
                 title: v.title,
@@ -798,6 +800,7 @@
                 visible: f.elements.visible.checked,
                 featured: f.elements.featured.checked,
                 knowRank: v.knowRank ? Number(v.knowRank) : null,
+                featureNote: v.featureNote || "",
               };
         if (!f.elements.file.disabled && f.elements.file.files[0])
           body.imageUrl = await upload(f.elements.file.files[0]);

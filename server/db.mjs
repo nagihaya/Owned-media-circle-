@@ -275,6 +275,7 @@ export function mapArticle(a) {
     external: !wp,
     authorName: a.author_name || "",
     authorRef: a.author_ref || "",
+    featureNote: a.feature_note || "",
     title: a.title,
     lead: a.intro_text,
     noteUrl: a.note_url,

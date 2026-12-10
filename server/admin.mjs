@@ -554,7 +554,7 @@ admin.post("/articles", async (req, res) => {
   const id = randomUUID();
   try {
     await query(
-      "INSERT INTO articles (id,note_url,title,intro_text,image_url,published_at,industry,activity_kind,article_type,visible,featured,know_rank,manual_tags,classification_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,?)",
+      "INSERT INTO articles (id,note_url,title,intro_text,image_url,published_at,industry,activity_kind,article_type,visible,featured,know_rank,feature_note,manual_tags,classification_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,1,?)",
       [
         id,
         v.noteUrl,
@@ -568,6 +568,7 @@ admin.post("/articles", async (req, res) => {
         v.visible,
         v.featured,
         v.knowRank,
+        v.featureNote,
         "manual",
       ],
     );
@@ -605,7 +606,7 @@ admin.put("/articles/:id", async (req, res) => {
       imageArgs.push(url, url ? "stored" : src ? "failed" : "none");
     }
     const r = await query(
-      `UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,author_ref=?,manual_tags=1,classification_status='manual'${image},revision=revision+1 WHERE id=? AND revision=?`,
+      `UPDATE articles SET industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,author_ref=?,feature_note=?,manual_tags=1,classification_status='manual'${image},revision=revision+1 WHERE id=? AND revision=?`,
       [
         v.industry,
         v.activityKind,
@@ -614,6 +615,7 @@ admin.put("/articles/:id", async (req, res) => {
         v.featured,
         v.knowRank,
         v.authorRef,
+        v.featureNote,
         ...imageArgs,
         req.params.id,
         v.revision,
@@ -634,7 +636,7 @@ admin.put("/articles/:id", async (req, res) => {
   const image = v.imageUrl ? await storeImageUrl(v.imageUrl) : "";
   try {
     const r = await query(
-      "UPDATE articles SET note_url=?,title=?,intro_text=?,image_url=?,published_at=?,industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,manual_tags=1,classification_status=?,revision=revision+1 WHERE id=? AND revision=?",
+      "UPDATE articles SET note_url=?,title=?,intro_text=?,image_url=?,published_at=?,industry=?,activity_kind=?,article_type=?,visible=?,featured=?,know_rank=?,feature_note=?,manual_tags=1,classification_status=?,revision=revision+1 WHERE id=? AND revision=?",
       [
         v.noteUrl,
         v.title,
@@ -647,6 +649,7 @@ admin.put("/articles/:id", async (req, res) => {
         v.visible,
         v.featured,
         v.knowRank,
+        v.featureNote,
         "manual",
         req.params.id,
         v.revision,

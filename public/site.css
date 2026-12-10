@@ -338,7 +338,7 @@ button:disabled {
 .page {
   padding-top: clamp(var(--space-6), 6vw, 60px);
 }
-/* オウンドメディアのページは、専用のヘッダー（.mdh）をサイトのヘッダーのすぐ下に付ける */
+/* オウンドメディアのページは、専用のヘッダー（.mdh）をページのいちばん上に付ける */
 .page.page-media {
   padding-top: 0;
 }
@@ -6417,14 +6417,16 @@ body .ab.ab.hx-more:focus-visible {
   line-height: 1.9;
 }
 /* ページの上：SaaS のサイトのようなヘッダー（白い帯・細い下線・文字のリンク・右に黒いボタン） */
-/* オウンドメディアのページは、このヘッダーをサイトのヘッダーのすぐ下に付ける（上の余白なし） */
+/* オウンドメディアのページでは、サイトのヘッダーの代わりにこれを使う。スクロールしても上に残る */
 .mdh {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   align-items: center;
   gap: var(--space-6);
   margin: 0 calc(50% - 50vw) var(--space-6);
   padding: var(--space-3) max(var(--space-5), calc(50vw - 560px));
-  border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
   background: var(--color-paper);
 }

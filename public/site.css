@@ -6412,7 +6412,19 @@ body .ab.ab.hx-more:focus-visible {
   font-size: var(--fs-md);
   line-height: 1.9;
 }
+/* ページの上（ヘッダーの役）と下（フッターの役）に同じリンクを並べる */
+.md-jump-top {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+.md-jump-bottom {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
 .md-jump ul {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -6442,6 +6454,27 @@ body .ab.ab.hx-more:focus-visible {
 .md-jump a:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  /* スマホの上のリンクは1行で横にスクロール */
+  .md-jump-top {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: var(--space-4);
+  }
+  .md-jump-top ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    /* 選んだときの枠が切れないよう、上下に少し余白 */
+    padding-block: var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .md-jump-top ul::-webkit-scrollbar {
+    display: none;
+  }
+  .md-jump-top li {
+    flex: none;
+  }
 }
 .md-sec {
   scroll-margin-top: var(--space-7);

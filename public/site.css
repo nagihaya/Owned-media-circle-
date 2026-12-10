@@ -5665,40 +5665,36 @@ body .ab.ab.hx-more:focus-visible {
     transition: none;
   }
 }
-/* ----- オウンドメディアのページ：写真が上・記事の情報が下のカード（横7：縦5くらい）。左右の記事を少し見せ、矢印でも動かす ----- */
+/* ----- オウンドメディアのページ：見出し画像だけの大きなスライド。左右の記事は画面の端で切れて見える。
+   記事の種類は画像の左上、下に「‹ 横棒 ›」 ----- */
 .fs.fs-media {
-  --fs-slide-w: min(640px, calc(100vw - 2 * var(--space-8) - 2 * var(--space-6)));
-  --fs-gap: var(--space-5);
+  --fs-slide-w: min(1100px, calc(100vw - 2 * var(--space-8) - 2 * var(--space-7)));
+  --fs-gap: var(--space-6);
   /* ページのいちばん上に置くので、上の余白は本文の余白だけにする */
   padding-top: 0;
   margin-bottom: var(--space-7);
 }
-.fs-stage {
-  position: relative;
-}
 .fs-media .fs-slide {
   transform: none;
-  opacity: 0.45;
-  transition: opacity 0.45s var(--ease-out);
-}
-.fs-media .fs-slide.is-current {
-  opacity: 1;
+  transition: none;
 }
 .fs-media .fs-link {
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
   color: var(--color-ink);
 }
 .fs-media .fs-img {
   position: relative;
+  display: grid;
+  place-items: center;
 }
-/* 記事の種類：写真の左上に重ねる黒いラベル */
+/* 画像のない記事は、灰色の地にタイトルを出す */
+.fs-media .fs-title {
+  padding: var(--space-6);
+  text-align: center;
+}
 .fs-type {
   position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
+  top: var(--space-4);
+  left: var(--space-4);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-md);
   background: var(--color-ink);
@@ -5707,93 +5703,85 @@ body .ab.ab.hx-more:focus-visible {
   font-weight: 700;
   letter-spacing: 0.04em;
 }
-.fs-media .fs-body {
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-5) var(--space-5);
+@media (hover: hover) {
+  .fs-media .fs-link:hover img {
+    opacity: 0.85;
+  }
 }
-.fs-media .fs-title {
-  font-size: clamp(var(--fs-lg), 1.6vw, var(--fs-xl));
-  line-height: 1.6;
-}
-/* 日付・著者・タグを1行に（タグは「#金融」のような文字だけ） */
-.fs-sub {
+/* 下の操作：‹ 横棒 › */
+.fs-ctrl {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
 }
-.fs-chip {
-  color: var(--color-ink);
-  font-weight: 700;
+.fs-media .fs-dots {
+  margin-top: 0;
 }
-/* 矢印：真ん中の記事の左右の端に重ねる */
 .fs-arrow {
-  position: absolute;
-  top: 50%;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-top: -22px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: none;
+  color: var(--color-ink);
   cursor: pointer;
 }
 .fs-arrow svg {
-  width: 16px;
-  height: 16px;
-}
-.fs-prev {
-  left: calc(50% - var(--fs-slide-w) / 2 - 22px);
-}
-.fs-next {
-  right: calc(50% - var(--fs-slide-w) / 2 - 22px);
+  width: 18px;
+  height: 18px;
 }
 .fs-arrow:focus-visible {
   outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 @media (hover: hover) {
   .fs-arrow:hover {
-    background: var(--color-ink-pressed);
+    opacity: 0.6;
   }
 }
-/* 下の印は丸ではなく横棒 */
 .fs-media .fs-dot {
-  width: 56px;
+  width: clamp(48px, 10vw, 120px);
 }
 .fs-media .fs-dot::before {
-  width: 44px;
+  left: var(--space-1);
+  right: var(--space-1);
+  width: auto;
   height: 3px;
-  margin: -1.5px 0 0 -22px;
+  margin: -1.5px 0 0;
   border: 0;
   border-radius: 0;
   background: var(--color-line);
 }
 .fs-media .fs-dot[aria-current="true"]::before {
-  background: var(--color-accent);
+  background: var(--color-ink);
+}
+@media (hover: hover) {
+  .fs-media .fs-dot:hover::before {
+    background: var(--color-line-strong);
+  }
+  .fs-media .fs-dot[aria-current="true"]:hover::before {
+    background: var(--color-ink);
+  }
 }
 @media (max-width: 767px) {
-  /* スマホは矢印を出さずスワイプで動かす */
   .fs.fs-media {
     --fs-slide-w: calc(100vw - 2 * (var(--fs-gap) + var(--fs-peek)));
-    padding-top: 0;
   }
-  .fs-media .fs-body {
-    padding: var(--space-3) var(--space-4) var(--space-4);
+  .fs-media .fs-dot {
+    width: 40px;
   }
-  .fs-arrow {
-    display: none;
+  .fs-type {
+    top: var(--space-2);
+    left: var(--space-2);
+    font-size: var(--fs-xs);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .fs-slide,
-  .fs-media .fs-slide,
   .fs-dot::before {
     transition: none;
   }

@@ -6411,10 +6411,81 @@ body .ab.ab.hx-more:focus-visible {
   outline-offset: 2px;
 }
 /* ===== オウンドメディア（/media）：紹介文・種類へのジャンプ・種類ごとの新着 ===== */
-.md-lead {
-  margin: var(--space-4) 0 0;
+/* キーワードで絞り込む：種類ごとに「#タグ」を並べる */
+.md-tags {
+  padding-top: var(--space-7);
+}
+.md-tag-group {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-line);
+}
+.md-tag-group:first-of-type {
+  margin-top: var(--space-5);
+}
+.md-tag-label {
+  margin: 0;
+  padding-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.md-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
   font-size: var(--fs-md);
-  line-height: 1.9;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.md-tag-n {
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .md-tag:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .md-tag:hover .md-tag-n {
+    color: var(--color-paper);
+  }
+}
+.md-tag:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .md-tag-group {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .md-tag-label {
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-tag {
+    transition: none;
+  }
 }
 /* ページの上：SaaS のサイトのようなヘッダー（白い帯・細い下線・文字のリンク・右に黒いボタン） */
 /* オウンドメディアのページでは、サイトのヘッダーの代わりにこれを使う。スクロールしても上に残る */

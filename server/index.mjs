@@ -387,6 +387,28 @@ for (const [route, title] of Object.entries(names))
       ["/", "/about", "/shinkan", "/media"].includes(route)
         ? await homeData()
         : { settings: publicSettings(await settings()) };
+    // オウンドメディアの「キーワードで絞り込む」：記事のある業界・活動の種類と、その記事数
+    if (route === "/media") {
+      const [ind, act] = await Promise.all([
+        query(
+          "SELECT industry AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type='インタビュー' AND industry IS NOT NULL GROUP BY industry",
+        ),
+        query(
+          "SELECT activity_kind AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type='活動記録' AND activity_kind IS NOT NULL GROUP BY activity_kind",
+        ),
+      ]);
+      const counts = (rows, order) =>
+        order
+          .map((name) => ({
+            name,
+            n: Number(rows.find((r) => r.name === name)?.n || 0),
+          }))
+          .filter((x) => x.n);
+      data.tags = {
+        industries: counts(ind, INDUSTRIES),
+        activityKinds: counts(act, ACTIVITY_KINDS),
+      };
+    }
     let listing;
     if (["/articles", "/interviews", "/knowledge"].includes(route))
       listing = await articleList({

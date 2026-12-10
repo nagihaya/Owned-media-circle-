@@ -729,3 +729,61 @@ for (const root of document.querySelectorAll(".fs")) {
     update();
   }
 }
+
+// 取材・協賛のお問い合わせフォーム：このサイトに送って保存し、担当者と送り主にメールを送る。
+// 送り直しても二重に受け付けないよう、開いたときに決めた受付用の番号（requestId）を毎回付ける
+{
+  const form = document.getElementById("contactForm");
+  if (form) {
+    const status = document.getElementById("contactStatus");
+    const done = document.getElementById("contactDone");
+    const requestId =
+      crypto.randomUUID?.() ||
+      "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+        (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16),
+      );
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.textContent = "";
+      status.classList.remove("is-error");
+      // 入力漏れは、最初の欄に移って知らせる
+      const bad = [...form.elements].find((el) => el.willValidate && !el.checkValidity());
+      if (bad) {
+        status.textContent = "入力されていない、または形式が正しくない項目があります。";
+        status.classList.add("is-error");
+        bad.focus();
+        bad.reportValidity?.();
+        return;
+      }
+      const v = new FormData(form);
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      try {
+        await api("/api/contact", {
+          method: "POST",
+          body: {
+            kind: v.get("kind"),
+            company: v.get("company"),
+            name: v.get("name"),
+            email: v.get("email"),
+            phone: v.get("phone"),
+            message: v.get("message"),
+            consent: form.elements.consent.checked,
+            website: v.get("website") || "",
+            requestId,
+          },
+        });
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch (err) {
+        status.textContent = err.message;
+        status.classList.add("is-error");
+      } finally {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+      }
+    });
+  }
+}

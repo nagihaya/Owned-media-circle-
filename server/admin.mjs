@@ -40,6 +40,7 @@ import {
   wpFeaturedImage,
 } from "./wp.mjs";
 import { maintenance } from "./maintenance.mjs";
+import { sendPending, mailReady } from "./mail.mjs";
 import { formsSchema, googleFormUrl } from "./google-forms.mjs";
 export const admin = Router();
 admin.use(requireEditor);
@@ -748,17 +749,45 @@ admin.delete("/invites/:id", requireAdmin, async (req, res) => {
   await query("DELETE FROM role_invites WHERE email_hash=?", [req.params.id]);
   res.json({ ok: true });
 });
-admin.get("/mail", requireAdmin, (req, res) =>
-  res
-    .status(410)
-    .json({ error: "フォーム回答はGoogleフォーム側で確認してください。" }),
-);
+// 届いたお問い合わせ（個人情報なので管理者だけ。受付から6か月で自動で消える）
+admin.get("/mail", requireAdmin, async (req, res) => {
+  res.set("Cache-Control", "private, no-store");
+  const rows = await query(
+    "SELECT c.id,c.payload,c.created_at,c.expires_at,GROUP_CONCAT(CONCAT(o.kind,':',o.status)) AS mail FROM contacts c LEFT JOIN mail_outbox o ON o.contact_id=c.id WHERE c.expires_at>UTC_TIMESTAMP() GROUP BY c.id ORDER BY c.created_at DESC LIMIT 100",
+  );
+  res.json({
+    ready: mailReady(),
+    contacts: rows.map((r) => {
+      const p = parseJson(r.payload);
+      const mail = Object.fromEntries(
+        String(r.mail || "")
+          .split(",")
+          .filter(Boolean)
+          .map((x) => x.split(":")),
+      );
+      return {
+        id: r.id,
+        createdAt: r.created_at,
+        expiresAt: r.expires_at,
+        kind: p.kind,
+        company: p.company,
+        name: p.name,
+        email: p.email,
+        phone: p.phone,
+        message: p.message,
+        mail,
+      };
+    }),
+  });
+});
 admin.post("/maintenance", requireAdmin, async (req, res) =>
   res.json(await maintenance()),
 );
-admin.post("/mail/retry", requireAdmin, (req, res) =>
-  res.status(410).json({
-    error:
-      "サイト側のメール送信は停止しています。Googleフォーム側で通知を設定してください。",
-  }),
-);
+admin.post("/mail/retry", requireAdmin, async (req, res) => {
+  if (!mailReady())
+    return res.status(409).json({
+      error:
+        "メールの送信設定（TBIZ_SMTP_USER・TBIZ_SMTP_PASSWORD・TBIZ_NOTIFY_EMAIL）が Render にありません。",
+    });
+  res.json(await sendPending());
+});

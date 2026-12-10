@@ -134,15 +134,13 @@ test("editor template includes four URL inputs, height inputs and previews", asy
   }
   assert.match(html, /id="googleFormsForm"/);
 });
-test("production has no native form submission or SMTP dependency and private gates remain", () => {
+test("contact form posts to the site with CSRF and rate limit; private gates remain", () => {
   const client = fs.readFileSync("public/app.js", "utf8"),
     server = fs.readFileSync("server/index.mjs", "utf8"),
-    admin = fs.readFileSync("server/admin.mjs", "utf8"),
-    maintenance = fs.readFileSync("server/maintenance.mjs", "utf8");
-  assert.ok(!client.includes("/api/contact"));
-  assert.ok(!server.includes('from "./mail.mjs"'));
-  assert.ok(!admin.includes("sendPending"));
-  assert.ok(!maintenance.includes("sendPending"));
+    admin = fs.readFileSync("server/admin.mjs", "utf8");
+  assert.ok(client.includes("/api/contact"));
+  assert.match(server, /app\.post\("\/api\/contact", contactLimiter, csrfGuard,/);
+  assert.match(admin, /admin\.get\("\/mail", requireAdmin,/);
   assert.match(admin, /admin\.use\(requireEditor\)/);
   assert.match(admin, /csrfGuard\(req, res, next\)/);
   assert.match(admin, /AND revision=\?/);

@@ -27,7 +27,13 @@ import {
   scheduledAuthorized,
   configuredOrigin,
 } from "./auth.mjs";
-import { INDUSTRIES, ACTIVITY_KINDS, TYPES } from "./validation.mjs";
+import {
+  INDUSTRIES,
+  ACTIVITY_KINDS,
+  TYPES,
+  contactSchema,
+} from "./validation.mjs";
+import { createContact, sendPending } from "./mail.mjs";
 import { maintenance } from "./maintenance.mjs";
 import { formView, FORM_SLOTS } from "./google-forms.mjs";
 import { syncRss, enrichPending } from "./rss.mjs";
@@ -148,14 +154,24 @@ app.get("/api/articles", async (req, res) =>
   res.json(await articleList(req.query)),
 );
 app.use("/api/admin", admin);
-app.post("/api/contact", (req, res) =>
-  res.status(410).json({
-    error:
-      "受付はGoogleフォームに移行しました。お問い合わせページからご回答ください。",
-    formProvider: "google",
-    contactPath: "/contact",
-  }),
-);
+// 取材・協賛のお問い合わせ（このサイトのフォーム）。保存してから、担当者への通知と自動返信のメールを送る。
+// メールの設定がない・送れなかったときも受付は済んでいる（保存した内容は定期実行と編集画面から送り直す）
+const contactLimiter = rateLimit({
+  windowMs: 10 * 60000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: "短い時間に送信が続いています。時間をおいてからお試しください。",
+  },
+});
+app.post("/api/contact", contactLimiter, csrfGuard, async (req, res) => {
+  const v = contactSchema.parse(req.body);
+  const r = await createContact(v);
+  // メールの送信は待たずに返す（送れなかった分は定期実行で送り直す）
+  if (!r.duplicate) sendPending(r.id).catch(() => {});
+  res.json({ ok: true, id: r.id });
+});
 // Called by GitHub Actions (.github/workflows/scheduled.yml) with
 // "Authorization: Bearer <TBIZ_CRON_SECRET>".
 app.post("/api/scheduled/run", async (req, res) => {

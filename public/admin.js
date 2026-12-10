@@ -1154,6 +1154,37 @@
       await loadOperations();
     }),
   );
+  // お問い合わせ（管理者だけ）
+  async function loadContacts() {
+    if (!$("#contactList")) return;
+    const r = await api("/api/admin/mail");
+    const label = { pending: "未送信", sending: "送信中", sent: "送信済み", failed: "失敗", unknown: "不明" };
+    $("#contactsStatus").textContent = r.ready
+      ? `${r.contacts.length}件`
+      : `${r.contacts.length}件。メールの送信設定が Render にないため、メールは送られていません。`;
+    $("#contactList").innerHTML = r.contacts.length
+      ? r.contacts
+          .map(
+            (c) =>
+              `<article class="contact-item"><p class="date">${h(new Date(c.createdAt).toLocaleString("ja-JP"))}　${h(c.kind)}　通知：${h(label[c.mail.notify] || "-")}／自動返信：${h(label[c.mail.reply] || "-")}</p><h3>${h(c.company)}　${h(c.name)} 様</h3><p><a href="mailto:${h(c.email)}">${h(c.email)}</a>　${h(c.phone)}</p><p class="contact-message">${h(c.message)}</p></article>`,
+          )
+          .join("")
+      : "<p>まだお問い合わせはありません。</p>";
+  }
+  $("#reloadContacts")?.addEventListener("click", (e) =>
+    action(e.currentTarget, loadContacts, "#contactsStatus"),
+  );
+  $("#retryMail")?.addEventListener("click", (e) =>
+    action(
+      e.currentTarget,
+      async () => {
+        const r = await api("/api/admin/mail/retry", { method: "POST" });
+        await loadContacts();
+        message("#contactsStatus", `${r.sent}件のメールを送りました。`);
+      },
+      "#contactsStatus",
+    ),
+  );
   async function loadUsers() {
     if (!$("#userList")) return;
     const r = await api("/api/admin/users");
@@ -1241,6 +1272,7 @@
         loadMetrics(),
         loadOperations(),
         loadUsers(),
+        loadContacts(),
       ]);
     } catch (e) {
       message("#globalStatus", e.message, true);

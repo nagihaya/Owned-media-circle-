@@ -1,5 +1,6 @@
 import { query } from "./db.mjs";
 import { enrichPending } from "./rss.mjs";
+import { sendPending } from "./mail.mjs";
 export async function maintenance() {
   const result = await query(
     "DELETE FROM contacts WHERE expires_at<=UTC_TIMESTAMP()",
@@ -13,10 +14,11 @@ export async function maintenance() {
       JSON.stringify({
         deleted: result.affectedRows,
         at: new Date().toISOString(),
-        formProvider: "google",
       }),
     ],
   );
+  // 送れていないお問い合わせのメールを送り直す
+  const mail = await sendPending().catch(() => ({ sent: 0, pending: true }));
   const enrichment = await enrichPending();
-  return { deleted: result.affectedRows, enrichment, formProvider: "google" };
+  return { deleted: result.affectedRows, mail, enrichment };
 }

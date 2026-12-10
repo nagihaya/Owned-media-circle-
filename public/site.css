@@ -5668,8 +5668,8 @@ body .ab.ab.hx-more:focus-visible {
 /* ----- オウンドメディアのページ：見出し画像だけの大きなスライド。左右の記事は画面の端で切れて見える。
    記事の種類は画像の左上、下に「‹ 横棒 ›」 ----- */
 .fs.fs-media {
-  --fs-slide-w: min(1100px, calc(100vw - 2 * var(--space-8) - 2 * var(--space-7)));
-  --fs-gap: var(--space-6);
+  --fs-slide-w: min(800px, calc(100vw - 2 * var(--space-8) - 2 * var(--space-7)));
+  --fs-gap: var(--space-5);
   /* ページのいちばん上に置くので、上の余白は本文の余白だけにする */
   padding-top: 0;
   margin-bottom: var(--space-7);
@@ -5681,10 +5681,17 @@ body .ab.ab.hx-more:focus-visible {
 .fs-media .fs-link {
   color: var(--color-ink);
 }
+/* 写真は横2：縦1の枠に、真ん中を切り抜いて出す（上下が少し切れる） */
 .fs-media .fs-img {
   position: relative;
   display: grid;
   place-items: center;
+  aspect-ratio: 2 / 1;
+}
+.fs-media .fs-img img {
+  position: absolute;
+  inset: 0;
+  object-position: center;
 }
 /* 画像のない記事は、灰色の地にタイトルを出す */
 .fs-media .fs-title {

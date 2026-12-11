@@ -227,7 +227,7 @@ app.get("/admin", async (req, res) => {
 });
 const names = {
   "/": "ホーム",
-  "/media": "オウンドメディア",
+  "/media": "T-Biz Journal",
   "/articles": "記事検索",
   "/interviews": "インタビュー",
   "/knowledge": "ビジネス知識",
@@ -249,7 +249,7 @@ const describe = (route, s) => {
   return (
     {
       "/": `${(s.org || "").trim().replace(/[^。！？!?]$/, "$&。")}${n}が運営する、企業インタビュー・ビジネス知識・活動記録のメディアです。`,
-      "/media": `${n}が運営するオウンドメディア。企業インタビュー・ビジネス知識・活動記録の記事を掲載しています。`,
+      "/media": `${n} Journal は、理科大発のビジネスメディア。理系学生のキャリアを考える。東京理科大学ビジネスサークル${n}が運営しています。`,
       "/articles": `${n}の記事を、キーワード・記事の種類・業界から探せます。企業インタビュー、ビジネス知識、活動記録を掲載しています。`,
       "/interviews": `${n}のインタビュー記事の一覧。経営者や社員の方に、仕事やキャリアについて大学生が話を聞きました。`,
       "/knowledge": `${n}のビジネス知識の記事の一覧。大学生がビジネスの基礎を学び、わかりやすくまとめています。`,
@@ -274,6 +274,21 @@ const absolute = (origin, u) =>
 // 団体の正式な説明。サイト名だけだとトップのタイトルが短すぎて、「理科大」などの言葉で
 // 検索したときに About の方が選ばれやすいため、トップのタイトルにも入れる
 const ORG_FULL_NAME = "東京理科大学ビジネスサークル";
+// T-Biz Journal（/media）の構造化データ：「T-Biz が運営するメディア」という関係を検索エンジンに伝える
+const journalJsonLd = (origin, s) => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: `${s.siteName} Journal`,
+  url: origin + "/media",
+  description: describe("/media", s),
+  inLanguage: "ja",
+  publisher: {
+    "@type": "Organization",
+    name: s.siteName,
+    alternateName: `${ORG_FULL_NAME}${s.siteName}`,
+    url: origin + "/",
+  },
+});
 // 団体とサイトの情報（Google が「T-Biz」を正しく理解するための構造化データ）
 const orgJsonLd = (origin, s) => {
   const sameAs = [s.instagramUrl, s.xUrl, s.noteUrl].filter((u) =>
@@ -403,7 +418,12 @@ for (const [route, title] of Object.entries(names))
         ["q", "industry", "activityKind", "sort", "exact", "page"].some(
           (k) => req.query[k],
         ),
-      jsonLd: route === "/" ? orgJsonLd(origin, s) : null,
+      jsonLd:
+        route === "/"
+          ? orgJsonLd(origin, s)
+          : route === "/media"
+            ? journalJsonLd(origin, s)
+            : null,
     };
     res.set("Cache-Control", "no-store");
     const csrf = csrfToken(req, res);
@@ -413,7 +433,9 @@ for (const [route, title] of Object.entries(names))
       title:
         route === "/"
           ? `${s.siteName} | ${ORG_FULL_NAME}`
-          : title + " | " + s.siteName,
+          : route === "/media"
+            ? `${s.siteName} Journal｜${ORG_FULL_NAME} ${s.siteName} のメディア`
+            : title + " | " + s.siteName,
       heading: title,
       data,
       listing,

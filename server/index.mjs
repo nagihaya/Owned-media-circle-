@@ -80,35 +80,6 @@ app.use((req, res, next) => {
     target + req.originalUrl,
   );
 });
-// 言語の切り替え：Google 翻訳のページ表示（translate.goog）で開くリンクを作る。
-// 外部のスクリプトは読み込まないので、日本語で見る人には何も増えない（翻訳は機械翻訳）
-const LANGS = [
-  ["ja", "日本語"],
-  ["en", "English"],
-  ["zh-CN", "简体中文"],
-  ["ko", "한국어"],
-];
-app.use((req, res, next) => {
-  try {
-    const origin =
-      configuredOrigin(process.env.TBIZ_PUBLIC_ORIGIN) ||
-      `${req.protocol}://${req.get("host")}`;
-    const page = new URL(req.originalUrl, origin);
-    // 例：www.t-biztus.com → www-t--biztus-com.translate.goog
-    const proxy = `https://${page.hostname.replace(/-/g, "--").replace(/\./g, "-")}.translate.goog`;
-    res.locals.langLinks = LANGS.map(([code, label]) => {
-      if (code === "ja") return { code, label, href: page.href };
-      const t = new URL(page.pathname + page.search, proxy);
-      t.searchParams.set("_x_tr_sl", "ja");
-      t.searchParams.set("_x_tr_tl", code);
-      t.searchParams.set("_x_tr_hl", code);
-      return { code, label, href: t.href };
-    });
-  } catch {
-    res.locals.langLinks = [];
-  }
-  next();
-});
 app.get("/health", async (req, res) => {
   try {
     await query("SELECT version FROM schema_migrations WHERE version=1");

@@ -116,10 +116,6 @@ html {
     overflow-x: auto;
     scrollbar-width: none;
   }
-  /* 狭い画面：地球のアイコンだけ（「Language」の文字は隠す） */
-  .skhd .lang > summary [lang="en"] {
-    display: none;
-  }
   .skhd-nav > ul::-webkit-scrollbar {
     display: none;
   }
@@ -131,100 +127,6 @@ html {
     width: 28px;
     margin-left: -14px;
   }
-}
-
-/* ===== 言語の切り替え（ヘッダー右端。Google 翻訳のページ表示へのリンク） ===== */
-.lang {
-  position: relative;
-}
-.lang > summary {
-  display: inline-flex;
-  font-family: var(--font-sk-nav);
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  color: var(--color-accent);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-.lang > summary::-webkit-details-marker {
-  display: none;
-}
-.lang > summary:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-md);
-}
-.lang-icon {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-.lang-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.lang-list {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 30;
-  display: grid;
-  min-width: 200px;
-  margin: var(--space-1) 0 0;
-  padding: var(--space-2);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background: var(--color-paper);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  list-style: none;
-}
-.skhd .lang-list a {
-  display: flex;
-  align-items: center;
-  height: auto; /* メニューのリンク（.skhd-nav a）の高さを使わない */
-  min-height: 40px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
-  color: var(--color-accent);
-  font-family: var(--font-body);
-  font-size: var(--fs-md);
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.skhd .lang-list a[aria-current] {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.skhd .lang-list a::after {
-  content: none;
-}
-@media (hover: hover) {
-  .skhd .lang-list a:hover {
-    background: var(--color-surface);
-    color: var(--color-ink);
-  }
-}
-.skhd .lang-list a:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: -3px;
-}
-.lang-note {
-  margin-top: var(--space-1);
-  padding: var(--space-2) var(--space-3) var(--space-1);
-  border-top: 1px solid var(--color-line-soft);
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
-  line-height: 1.6;
 }
 
 /* ===== ヒーロー：左に大きな日本語のキャッチコピー、右に新歓日程と入会フォームへのボタン。下に神楽坂キャンパスから見た街並み ===== */

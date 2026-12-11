@@ -97,6 +97,8 @@
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   /* 新歓ページのヘッダーの英字（横に広い書体。読み込めないときは本文の書体） */
   --font-sk-nav: "Lexend Exa", var(--font-body);
+  /* サイト名・メディア名のロゴの書体（ヘッダー左上と同じ） */
+  --font-brand: "Zen Kaku Gothic New", var(--font-body);
   --font-ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;

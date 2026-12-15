@@ -225,6 +225,9 @@ app.get("/admin", async (req, res) => {
     formSlots: FORM_SLOTS,
   });
 });
+// 新歓特設ページを公開するか。false の間は「準備中」を表示し、検索にも載せない
+// （編集者・管理者としてログインしていれば、確認のため本来のページを表示する）
+const SHINKAN_PUBLIC = false;
 const names = {
   "/": "ホーム",
   "/media": "T-Biz Journal",
@@ -340,12 +343,14 @@ app.get("/sitemap.xml", async (req, res) => {
   const day = latest?.d ? new Date(latest.d).toISOString().slice(0, 10) : "";
   const esc = (v) =>
     String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const urls = Object.keys(names).map((route) => {
-    const listPage = ["/", "/articles", "/interviews", "/knowledge"].includes(
-      route,
-    );
-    return `<url><loc>${esc(origin + route)}</loc>${listPage && day ? `<lastmod>${day}</lastmod>` : ""}</url>`;
-  });
+  const urls = Object.keys(names)
+    .filter((route) => route !== "/shinkan" || SHINKAN_PUBLIC)
+    .map((route) => {
+      const listPage = ["/", "/articles", "/interviews", "/knowledge"].includes(
+        route,
+      );
+      return `<url><loc>${esc(origin + route)}</loc>${listPage && day ? `<lastmod>${day}</lastmod>` : ""}</url>`;
+    });
   // このサイトで本文を読める記事（WordPress から取り込んだ記事）
   const posts = await query(
     "SELECT wp_id,COALESCE(modified_at,published_at) AS d FROM articles WHERE source='wp' AND visible=1 AND wp_id IS NOT NULL ORDER BY published_at DESC LIMIT 5000",
@@ -369,10 +374,9 @@ const formatDate = (d) =>
   });
 for (const [route, title] of Object.entries(names))
   app.get(route, async (req, res) => {
-    const data =
-      ["/", "/about", "/shinkan", "/media"].includes(route)
-        ? await homeData()
-        : { settings: publicSettings(await settings()) };
+    const data = ["/", "/about", "/shinkan", "/media"].includes(route)
+      ? await homeData()
+      : { settings: publicSettings(await settings()) };
     // オウンドメディアの「キーワードで絞り込む」：記事のある業界・活動の種類と、その記事数
     if (route === "/media") {
       const [ind, act] = await Promise.all([
@@ -425,17 +429,26 @@ for (const [route, title] of Object.entries(names))
             ? journalJsonLd(origin, s)
             : null,
     };
+    // 新歓特設ページが非公開の間は「準備中」（編集者・管理者には本来のページを見せる）
+    let shinkanClosed = false;
+    if (route === "/shinkan" && !SHINKAN_PUBLIC) {
+      const user = await currentUser(req).catch(() => null);
+      shinkanClosed = !user || !["admin", "editor"].includes(user.role);
+      seo.noindex = true;
+    }
     res.set("Cache-Control", "no-store");
     const csrf = csrfToken(req, res);
     // 新歓特設ページは、サイト共通のヘッダー・フッターを使わない独立したデザイン
-    res.render(route === "/shinkan" ? "shinkan" : "page", {
+    res.render(route === "/shinkan" && !shinkanClosed ? "shinkan" : "page", {
       route,
       title:
         route === "/"
           ? `${s.siteName} | ${ORG_FULL_NAME}`
           : route === "/media"
             ? `${s.siteName} Journal｜${ORG_FULL_NAME} ${s.siteName} のメディア`
-            : title + " | " + s.siteName,
+            : shinkanClosed
+              ? `新歓特設ページ（準備中） | ${s.siteName}`
+              : title + " | " + s.siteName,
       heading: title,
       data,
       listing,

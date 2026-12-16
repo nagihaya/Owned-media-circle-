@@ -5855,14 +5855,14 @@ body .ab.ab.hx-more:focus-visible {
   background: var(--color-line);
 }
 .fs-media .fs-dot[aria-current="true"]::before {
-  background: var(--color-ink);
+  background: var(--jn-accent);
 }
 @media (hover: hover) {
   .fs-media .fs-dot:hover::before {
     background: var(--color-line-strong);
   }
   .fs-media .fs-dot[aria-current="true"]:hover::before {
-    background: var(--color-ink);
+    background: var(--jn-accent);
   }
 }
 @media (max-width: 767px) {
@@ -6392,6 +6392,186 @@ main .section-title.md-title {
 @media (prefers-reduced-motion: reduce) {
   .md-tag {
     transition: none;
+  }
+}
+/* ===== T-Biz Journal のヒーロー：淡い空色〜ミントの背景・グラデーションのキャッチコピー・白い検索カード ===== */
+.jh {
+  position: relative;
+  overflow: hidden;
+  margin: calc(var(--space-6) * -1) calc(50% - 50vw) var(--space-7);
+  padding: var(--space-8) var(--space-5) var(--space-8);
+  background:
+    radial-gradient(40% 60% at 85% 20%, var(--jn-glow-sky), transparent 70%),
+    radial-gradient(35% 55% at 70% 90%, var(--jn-glow-mint), transparent 70%),
+    linear-gradient(120deg, var(--jn-bg-sky), var(--jn-bg-mint));
+}
+.jh-inner {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+}
+.jh-title {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+.jh-kicker {
+  color: var(--color-ink-pressed);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+/* キャッチコピー：空色からミントへのグラデーションの文字 */
+.jh-catch {
+  width: fit-content;
+  background: linear-gradient(90deg, var(--jn-catch-from), var(--jn-catch-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(34px, 5.6vw, 64px);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+.jh-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  box-shadow: 0 12px 40px rgba(26, 143, 208, 0.12);
+}
+.jh-search {
+  padding: var(--space-6);
+}
+.jh-search-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-xl);
+}
+.jh-form {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--jn-field);
+}
+.jh-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-left: var(--space-4);
+  color: var(--color-muted);
+}
+.jh-search-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.jh-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--fs-base);
+}
+.jh-field input:focus-visible {
+  outline: none;
+}
+.jh-form:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.jh-submit {
+  min-width: 112px;
+  padding: 0 var(--space-5);
+  border: 0;
+  background: var(--jn-accent);
+  color: var(--color-paper);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .jh-submit:hover {
+    background: var(--jn-accent-pressed);
+  }
+}
+.jh-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jh-words a {
+  color: var(--jn-accent-pressed);
+  font-size: var(--fs-md);
+  text-underline-offset: 4px;
+}
+.jh-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--jn-side);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.jh-side-label {
+  width: fit-content;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--jn-accent);
+  border-radius: var(--radius-pill);
+  color: var(--jn-accent-pressed);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.jh-side-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.jh-side-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--jn-accent-pressed);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.jh-side-more svg {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) {
+  .jh-side:hover .jh-side-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.jh-side:focus-visible,
+.jh-words a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+@media (max-width: 860px) {
+  .jh {
+    padding: var(--space-7) var(--space-4);
+  }
+  .jh-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jh-search,
+  .jh-side {
+    padding: var(--space-5);
+  }
+  .jh-submit {
+    min-width: 80px;
   }
 }
 /* ページの上：SaaS のサイトのようなヘッダー（白い帯・細い下線・文字のリンク・右に黒いボタン） */

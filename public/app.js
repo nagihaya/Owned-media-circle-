@@ -697,39 +697,6 @@ for (const root of document.querySelectorAll(".fs")) {
   }
 }
 
-// 「T-Bizとは？」の目次：いま画面の上のほうにある欄の項目に印を付ける
-{
-  const links = [...document.querySelectorAll(".about-toc-list a")];
-  const items = links
-    .map((a) => [a, document.getElementById(a.hash.slice(1))])
-    .filter(([, el]) => el);
-  if (items.length) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const line = window.innerHeight * 0.35;
-      let current = items[0][0];
-      for (const [a, el] of items)
-        if (el.getBoundingClientRect().top <= line) current = a;
-      // いちばん下までスクロールしたら最後の項目
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
-        current = items[items.length - 1][0];
-      for (const [a] of items)
-        if (a === current) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
-    update();
-  }
-}
-
 // 取材・協賛のお問い合わせフォーム：このサイトに送って保存し、担当者と送り主にメールを送る。
 // 送り直しても二重に受け付けないよう、開いたときに決めた受付用の番号（requestId）を毎回付ける
 {

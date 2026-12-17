@@ -12,7 +12,7 @@ const listUrl = a.type==='インタビュー'?'/interviews':a.type==='ビジネ�
 const auRef = a.authorRef || '';
 const au = auRef === '-' ? null : (settings.authors || []).find((x) => x.name === (auRef || a.authorName)) || null;
 const paExt = (u) => /^https:/.test(u || '');
-const paLinks = [['T-Bizとは？', '/about', false], ['新歓', '/shinkan', true]];
+const paLinks = [['T-Bizとは？', '/#about', false], ['新歓', '/shinkan', true]];
 const paSns = [['Instagram', settings.instagramUrl], ['X', settings.xUrl], ['note', settings.noteUrl]].filter((l) => paExt(l[1])); %>
 <div class="pa-cards">
 <% if(au){ %><section class="pa-card au-card" aria-labelledby="pa-author-title"><% if(au.url){ %><img class="au-photo" src="<%= au.url %>" alt="" width="160" height="160" loading="lazy"><% } else { %><span class="au-photo au-noimg" aria-hidden="true"><%= au.name.slice(0,1) %></span><% } %><div class="au-body"><p class="pa-card-label" lang="en">Writer</p><h2 class="au-name" id="pa-author-title"><%= au.name %></h2><% if(au.role){ %><p class="au-role"><%= au.role %></p><% } %><% if(au.bio){ %><p class="au-bio"><%= au.bio %></p><% } %><% if(au.noteUrl){ %><a class="au-note" href="<%= au.noteUrl %>" target="_blank" rel="noopener noreferrer">note で記事を読む<span class="sr-only">（新しいタブで開く）</span></a><% } %></div></section><% } %>

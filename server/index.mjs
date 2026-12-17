@@ -234,7 +234,6 @@ const names = {
   "/articles": "記事検索",
   "/interviews": "インタビュー",
   "/knowledge": "ビジネス知識",
-  "/about": "T-Bizとは？",
   "/contact": "取材・協賛",
   "/policy": "各種ポリシー",
   "/recruit": "メンバー募集",
@@ -256,8 +255,6 @@ const describe = (route, s) => {
       "/articles": `${n}の記事を、キーワード・記事の種類・業界から探せます。企業インタビュー、ビジネス知識、活動記録を掲載しています。`,
       "/interviews": `${n}のインタビュー記事の一覧。経営者や社員の方に、仕事やキャリアについて大学生が話を聞きました。`,
       "/knowledge": `${n}のビジネス知識の記事の一覧。大学生がビジネスの基礎を学び、わかりやすくまとめています。`,
-      "/about":
-        s.aboutLead || `${n}の活動内容・沿革・数字で見る${n}を紹介します。`,
       "/contact": `${n}への取材のご依頼・協賛・その他のお問い合わせはこちらから。`,
       "/policy": `${n}のプライバシーポリシー・利用規約などの各種ポリシー。`,
       "/recruit": `${n}のメンバー募集のご案内。`,
@@ -375,9 +372,11 @@ const formatDate = (d) =>
     month: "2-digit",
     day: "2-digit",
   });
+// 「T-Bizとは？」はホームの下部（#about）に統合した。古いURLは恒久的にホームへ転送し、検索結果からも外す
+app.get("/about", (req, res) => res.redirect(301, "/#about"));
 for (const [route, title] of Object.entries(names))
   app.get(route, async (req, res) => {
-    const data = ["/", "/about", "/shinkan", "/media"].includes(route)
+    const data = ["/", "/shinkan", "/media"].includes(route)
       ? await homeData()
       : { settings: publicSettings(await settings()) };
     // オウンドメディアの「キーワードで絞り込む」：記事のある業界・活動の種類と、その記事数

@@ -343,8 +343,11 @@ app.get("/sitemap.xml", async (req, res) => {
   const day = latest?.d ? new Date(latest.d).toISOString().slice(0, 10) : "";
   const esc = (v) =>
     String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  // 著者が0人の間の著者一覧は「準備中」だけのページなので、サイトマップに載せない
+  const s = publicSettings(await settings());
   const urls = Object.keys(names)
     .filter((route) => route !== "/shinkan" || SHINKAN_PUBLIC)
+    .filter((route) => route !== "/authors" || (s.authors || []).length)
     .map((route) => {
       const listPage = ["/", "/articles", "/interviews", "/knowledge"].includes(
         route,
@@ -429,6 +432,12 @@ for (const [route, title] of Object.entries(names))
             ? journalJsonLd(origin, s)
             : null,
     };
+    // 中身が空のページ（記事0件の一覧・著者0人の著者一覧）は、Google に「ソフト404」と判定されるので検索に載せない
+    if (
+      (listing && !listing.total) ||
+      (route === "/authors" && !(s.authors || []).length)
+    )
+      seo.noindex = true;
     // 新歓特設ページが非公開の間は「準備中」（編集者・管理者には本来のページを見せる）
     let shinkanClosed = false;
     if (route === "/shinkan" && !SHINKAN_PUBLIC) {

@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module'; const { chromium } = createRequire((process.env.PWROOT || '/usr/local/lib/node_modules') + '/x')('playwright');
 import fs from 'node:fs';
 const out = process.argv[2]; const port = process.argv[3] || '3000'; fs.mkdirSync(out, { recursive: true });
-const pages = [['top','/'],['articles','/articles'],['about','/about'],['shinkan','/shinkan'],['contact','/contact'],['interviews','/interviews']];
+const pages = [['top','/'],['articles','/articles'],['shinkan','/shinkan'],['contact','/contact'],['interviews','/interviews']];
 const b = await chromium.launch();
 for (const motion of ['reduce','no-preference']) for (const w of [1280,375]) for (const [name,url] of pages) {
   const ctx = await b.newContext({ viewport: { width: w, height: w === 375 ? 812 : 800 }, reducedMotion: motion, deviceScaleFactor: 1 });

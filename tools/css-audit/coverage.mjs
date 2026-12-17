@@ -14,7 +14,7 @@ const jwt = await new SignJWT({ openId: "local:admin", appId: "tbiz-media", jti 
 const b = await pw.chromium.launch();
 const used = {};
 const texts = {};
-const pages = ["/", "/articles", "/interviews", "/knowledge", "/articles?type=" + encodeURIComponent("活動記録"), "/about", "/contact", "/recruit", "/policy", "/shinkan", "/nope-404"];
+const pages = ["/", "/articles", "/interviews", "/knowledge", "/articles?type=" + encodeURIComponent("活動記録"), "/contact", "/recruit", "/policy", "/shinkan", "/nope-404"];
 async function run(width, url, admin) {
   const ctx = await b.newContext({ viewport: { width, height: 800 } });
   if (admin) await ctx.addCookies([{ name: "webdev_app_session", value: jwt, domain: "127.0.0.1", path: "/" }]);

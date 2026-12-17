@@ -23,14 +23,14 @@ async function snap(p, key) {
     return o;
   }, PROPS);
 }
-const pages = ["/", "/articles", "/interviews", "/about", "/contact", "/recruit"];
+const pages = ["/", "/articles", "/interviews", "/contact", "/recruit"];
 for (const w of [1280, 1000, 375]) {
   for (const u of pages) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, reducedMotion: "reduce" });
     const p = await ctx.newPage();
     await p.goto(`http://127.0.0.1:${port}${u}`, { waitUntil: "networkidle" });
     await snap(p, `${w}${u}|通常`);
-    if (u === "/" || u === "/about") {
+    if (u === "/") {
       const pills = await p.$(".nav-pills");
       if (pills && (await pills.isVisible())) {
         await pills.hover(); await p.waitForTimeout(300); await snap(p, `${w}${u}|ナビにマウス`);

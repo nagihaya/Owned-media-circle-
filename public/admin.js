@@ -544,7 +544,7 @@
     ),
   );
   loadMembers().catch((e) => message("#membersStatus", e.message, true));
-  // ===== プロジェクト：画像・名前・説明2行・リンク（ホームの「PROJECT」欄） =====
+  // ===== プロジェクト：画像・名前・説明2行・リンク（ホームの「Project」欄） =====
   let projects = [];
   function renderProjects() {
     $("#projectList").innerHTML = projects.length

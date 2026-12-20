@@ -7030,45 +7030,17 @@ main .section-title.md-title {
   }
 }
 
-/* ===== ホーム：PROJECT（取り組んでいるプロジェクト）。薄い灰色の帯に白いカード。PCは2列で、右の列を少し下げて互い違い ===== */
+/* ===== ホーム：Project（見出しは他の欄と同じ section-title）（取り組んでいるプロジェクト）。薄い灰色の帯に白いカード。PCは2列で、右の列を少し下げて互い違い ===== */
 .pj {
   margin: var(--space-8) calc(50% - 50vw) 0;
-  padding: var(--space-8) var(--space-5) calc(var(--space-8) + var(--space-7));
+  padding: var(--space-8) var(--gutter-end) calc(var(--space-8) + var(--space-7))
+    var(--gutter-start);
   background: var(--pj-bg);
 }
+/* 中身の幅と左端は、ほかの欄（main.shell の本文）とそろえる */
 .pj-inner {
-  width: min(100%, 1000px);
+  width: min(100%, calc(var(--layout-max) - var(--gutter-start) - var(--gutter-end)));
   margin: 0 auto;
-}
-.pj-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-5);
-  margin: 0 0 var(--space-7);
-}
-.pj-title-en {
-  position: relative;
-  padding-right: 0.45em;
-  font-size: clamp(36px, 5vw, 48px);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-/* 見出しの右肩の「＋」 */
-.pj-title-en::after {
-  content: "+";
-  position: absolute;
-  top: -0.35em;
-  right: 0;
-  color: var(--pj-number);
-  font-size: 0.55em;
-  font-weight: 700;
-}
-.pj-title-ja {
-  color: var(--color-text-sub);
-  font-size: var(--fs-md);
-  font-weight: 600;
 }
 .pj-list {
   display: grid;
@@ -7172,10 +7144,7 @@ a.pj-card:focus-visible {
 }
 @media (max-width: 760px) {
   .pj {
-    padding: var(--space-7) var(--space-4) var(--space-8);
-  }
-  .pj-title {
-    margin-bottom: var(--space-6);
+    padding-block: var(--space-7) var(--space-8);
   }
   .pj-list {
     grid-template-columns: minmax(0, 1fr);

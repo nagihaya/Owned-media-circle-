@@ -454,7 +454,7 @@ admin.put("/shinkan-members", async (req, res) => {
     });
   res.json({ ok: true });
 });
-// プロジェクト（12件まで、並び順どおり）。ホームの「PROJECT」欄に出す
+// プロジェクト（12件まで、並び順どおり）。ホームの「Project」欄に出す
 admin.put("/projects", async (req, res) => {
   const { projects } = z
     .object({

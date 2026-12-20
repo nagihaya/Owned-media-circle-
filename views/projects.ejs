@@ -1,8 +1,8 @@
-<% /* ===== ホーム：PROJECT（取り組んでいるプロジェクト）。編集画面「プロジェクト」で登録した順。0件なら出さない =====
+<% /* ===== ホーム：Project（取り組んでいるプロジェクト）。編集画面「プロジェクト」で登録した順。0件なら出さない =====
    白いカードを2列に並べ、右の列は少し下げて互い違いにする。カードの上に「Project 01 | 名前」、画像、下に説明2行 */
 const projects = settings.projects || []; if (projects.length) { %>
 <section class="pj" id="projects" aria-labelledby="pj-title"><div class="pj-inner">
-<h2 class="pj-title" id="pj-title"><span class="pj-title-en" lang="en">PROJECT</span><span class="pj-title-ja">取り組んでいるプロジェクト</span></h2>
+<div class="section-head"><h2 id="pj-title" class="section-title section-title-en"><span class="en" lang="en">Project</span><span class="ja">プロジェクト</span></h2></div>
 <ul class="pj-list"><% projects.forEach((p, i) => { const no = String(i + 1).padStart(2, '0'); const ext = /^https:/.test(p.linkUrl); const tag = p.linkUrl ? 'a' : 'div'; %>
 <li class="pj-item"><<%= tag %> class="pj-card"<% if (p.linkUrl) { %> href="<%= p.linkUrl %>"<%- ext ? ' target="_blank" rel="noopener noreferrer"' : '' %><% } %>>
 <p class="pj-head"><span class="pj-no" lang="en">Project <b><%= no %></b></span><span class="pj-name"><%= p.name %></span></p>

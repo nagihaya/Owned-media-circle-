@@ -10,6 +10,7 @@ import {
   articleList,
   metrics,
   parseJson,
+  PROJECT_LINK,
 } from "./db.mjs";
 import {
   requireEditor,
@@ -446,6 +447,46 @@ admin.put("/shinkan-members", async (req, res) => {
   const r = await query(
     "UPDATE site_settings SET data=?,revision=revision+1 WHERE id=1 AND revision=?",
     [JSON.stringify({ ...data, shinkanMembers: members }), row.revision],
+  );
+  if (!r.affectedRows)
+    return res.status(409).json({
+      error: "別の編集者が同時に更新しました。もう一度保存してください。",
+    });
+  res.json({ ok: true });
+});
+// プロジェクト（12件まで、並び順どおり）。ホームの「PROJECT」欄に出す
+admin.put("/projects", async (req, res) => {
+  const { projects } = z
+    .object({
+      projects: z
+        .array(
+          z
+            .object({
+              url: z.string().regex(MEDIA_PATH).max(768).or(z.literal("")),
+              name: z.string().trim().min(1).max(40),
+              lead: z.string().trim().max(60).default(""),
+              text: z.string().trim().max(80).default(""),
+              linkUrl: z
+                .string()
+                .trim()
+                .regex(PROJECT_LINK)
+                .max(300)
+                .or(z.literal(""))
+                .default(""),
+            })
+            .strict(),
+        )
+        .max(12),
+    })
+    .strict()
+    .parse(req.body);
+  const [row] = await query(
+    "SELECT data,revision FROM site_settings WHERE id=1",
+  );
+  const data = typeof row.data === "string" ? JSON.parse(row.data) : row.data;
+  const r = await query(
+    "UPDATE site_settings SET data=?,revision=revision+1 WHERE id=1 AND revision=?",
+    [JSON.stringify({ ...data, projects }), row.revision],
   );
   if (!r.affectedRows)
     return res.status(409).json({

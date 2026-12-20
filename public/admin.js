@@ -544,6 +544,115 @@
     ),
   );
   loadMembers().catch((e) => message("#membersStatus", e.message, true));
+  // ===== プロジェクト：画像・名前・説明2行・リンク（ホームの「PROJECT」欄） =====
+  let projects = [];
+  function renderProjects() {
+    $("#projectList").innerHTML = projects.length
+      ? projects
+          .map(
+            (p, i) =>
+              `<li class="member-admin-item">${p.url ? `<img src="${h(p.url)}" alt="">` : '<span class="member-admin-noimg">画像なし</span>'}<div class="gallery-admin-fields"><span class="gallery-admin-no">Project ${String(i + 1).padStart(2, "0")}</span><label>画像（JPEG/PNG/WebP・8MB以内・横長がおすすめ）<input type="file" accept="image/jpeg,image/png,image/webp" data-pphoto="${i}"></label>${p.url ? `<button class="btn small alt" type="button" data-pnoimg="${i}">画像を外す</button>` : ""}<label>プロジェクト名（必須・40文字まで）<input data-pname="${i}" maxlength="40" value="${h(p.name || "")}" placeholder="例：企業インタビュー"></label><label>説明の1行目（60文字まで）<input data-plead="${i}" maxlength="60" value="${h(p.lead || "")}" placeholder="例：経営者や社員の方に、仕事やキャリアの話を聞く"></label><label>説明の2行目（80文字まで）<input data-ptext="${i}" maxlength="80" value="${h(p.text || "")}" placeholder="例：理系学生のためのインタビュー企画"></label><label>リンク先（任意。https:// から、またはサイト内の / から）<input data-plink="${i}" maxlength="300" value="${h(p.linkUrl || "")}" placeholder="例：/interviews または https://note.com/..."></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-pmove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-pmove="${i}" data-dir="1" ${i === projects.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-premove="${i}">削除</button></div></div></li>`,
+          )
+          .join("")
+      : '<li class="gallery-admin-empty">プロジェクトはまだありません。</li>';
+  }
+  async function loadProjects() {
+    const s = await api("/api/admin/settings");
+    projects = Array.isArray(s.projects) ? s.projects.map((p) => ({ ...p })) : [];
+    renderProjects();
+  }
+  $("#projectList").addEventListener("input", (e) => {
+    const t = e.target,
+      d = t.dataset;
+    for (const [k, f] of [
+      ["pname", "name"],
+      ["plead", "lead"],
+      ["ptext", "text"],
+      ["plink", "linkUrl"],
+    ])
+      if (d[k] !== undefined) projects[Number(d[k])][f] = t.value;
+  });
+  $("#projectList").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.pphoto === undefined || !t.files[0]) return;
+    const i = Number(t.dataset.pphoto);
+    action(
+      t,
+      async () => {
+        message("#projectsStatus", "画像をアップロード中…");
+        projects[i].url = await upload(t.files[0]);
+        renderProjects();
+        message(
+          "#projectsStatus",
+          "画像を追加しました。「プロジェクトを保存」で公開されます。",
+        );
+      },
+      "#projectsStatus",
+    );
+  });
+  $("#projectList").addEventListener("click", (e) => {
+    const mv = e.target.closest("[data-pmove]");
+    if (mv) {
+      const i = Number(mv.dataset.pmove),
+        j = i + Number(mv.dataset.dir);
+      if (j < 0 || j >= projects.length) return;
+      [projects[i], projects[j]] = [projects[j], projects[i]];
+      return renderProjects();
+    }
+    const ni = e.target.closest("[data-pnoimg]");
+    if (ni) {
+      projects[Number(ni.dataset.pnoimg)].url = "";
+      return renderProjects();
+    }
+    const rm = e.target.closest("[data-premove]");
+    if (rm) {
+      projects.splice(Number(rm.dataset.premove), 1);
+      renderProjects();
+    }
+  });
+  $("#addProject").addEventListener("click", () => {
+    if (projects.length >= 12)
+      return message("#projectsStatus", "プロジェクトは12件までです。", true);
+    projects.push({ url: "", name: "", lead: "", text: "", linkUrl: "" });
+    renderProjects();
+    document.querySelector(`[data-pname="${projects.length - 1}"]`)?.focus();
+  });
+  $("#saveProjects").addEventListener("click", (e) =>
+    action(
+      e.currentTarget,
+      async () => {
+        const list = projects.map((p) => ({
+          url: p.url || "",
+          name: (p.name || "").trim(),
+          lead: (p.lead || "").trim(),
+          text: (p.text || "").trim(),
+          linkUrl: (p.linkUrl || "").trim(),
+        }));
+        const n = list.findIndex((p) => !p.name);
+        if (n >= 0)
+          throw new Error(`${n + 1}件目のプロジェクト名を入れてください。`);
+        const bad = list.findIndex(
+          (p) =>
+            p.linkUrl && !/^(https:\/\/\S+|\/(?!\/)\S*)$/.test(p.linkUrl),
+        );
+        if (bad >= 0)
+          throw new Error(
+            `${bad + 1}件目のリンク先は https:// か / から入れてください。`,
+          );
+        await api("/api/admin/projects", {
+          method: "PUT",
+          body: { projects: list },
+        });
+        await loadSettings();
+        message(
+          "#projectsStatus",
+          "保存しました。ホームの再読み込みで確認できます。",
+        );
+      },
+      "#projectsStatus",
+    ),
+  );
+  loadProjects().catch((e) => message("#projectsStatus", e.message, true));
   // ===== 著者一覧：写真・名前・所属・ひとこと・note のリンク =====
   let authors = [];
   function renderAuthors() {

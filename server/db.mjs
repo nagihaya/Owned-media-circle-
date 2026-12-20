@@ -113,6 +113,22 @@ export function cleanGallery(list) {
     .slice(0, 12)
     .map((p) => ({ url: p.url, alt: String(p.alt || "").slice(0, 80) }));
 }
+// プロジェクト：画像（保存済み画像のみ）・名前・説明2行・リンク（https か / から始まるサイト内のページ）
+export const PROJECT_LINK = /^(https:\/\/[^\s"'<>]+|\/(?!\/)[^\s"'<>]*)$/;
+export function cleanProjects(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((p) => p && typeof p === "object" && String(p.name || "").trim())
+    .slice(0, 12)
+    .map((p) => ({
+      url: typeof p.url === "string" && GALLERY_PATH.test(p.url) ? p.url : "",
+      name: String(p.name || "").trim().slice(0, 40),
+      lead: String(p.lead || "").trim().slice(0, 60),
+      text: String(p.text || "").trim().slice(0, 80),
+      linkUrl: PROJECT_LINK.test(String(p.linkUrl || ""))
+        ? String(p.linkUrl).slice(0, 300)
+        : "",
+    }));
+}
 // 著者一覧：写真（保存済み画像のみ）・名前・所属・ひとこと・note（https のみ）
 export function cleanAuthors(list) {
   return (Array.isArray(list) ? list : [])
@@ -262,6 +278,7 @@ export function publicSettings(s) {
     gallery: cleanGallery(s.gallery),
     shinkanMembers: cleanShinkanMembers(s.shinkanMembers),
     authors: cleanAuthors(s.authors),
+    projects: cleanProjects(s.projects),
   };
 }
 export function mapArticle(a) {

@@ -103,11 +103,10 @@
   --jn-side: #f4f9fc; /* 「はじめての方へ」の地 */
   /* ホームのヒーロー（T-Biz のアイコンの地と同じ濃紺） */
   --hero-bg: #0a1124;
-  /* サイトのヘッダー（白い帯に黒い文字） */
-  --gh-bg: var(--color-paper);
-  --gh-text: var(--color-ink);
-  --gh-line: var(--color-line); /* 下の細い線・スマホのメニューの区切り */
-  --gh-text-sub: var(--color-muted); /* スマホのメニューの日本語 */
+  /* サイトのヘッダー（ヒーローと同じ濃紺の帯に白い文字） */
+  --gh-bg: var(--hero-bg);
+  --gh-line: rgba(255, 255, 255, 0.28); /* 下の細い線・スマホのメニューの区切り */
+  --gh-text-sub: rgba(255, 255, 255, 0.7); /* スマホのメニューの日本語 */
   /* ホームの「PROJECT」欄（薄い灰色の帯に白いカード） */
   --pj-bg: #f6f6f6; /* 帯の地 */
   --pj-number: #1a8fd0; /* 「Project 01」の番号 */

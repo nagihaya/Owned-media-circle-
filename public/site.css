@@ -5857,13 +5857,13 @@ a.pj-card:focus-visible {
   }
 }
 
-/* ===================== サイトのヘッダー：白い帯に、左にロゴとサイト名、右に大文字の英語のメニュー（字間広め）。下に細い線 ===================== */
+/* ===================== サイトのヘッダー：濃紺の帯に、左にロゴとサイト名、右に大文字の英語のメニュー（字間広め・白）。下に細い線 ===================== */
 .gh {
   position: sticky;
   top: 0;
   z-index: 60;
   background: var(--gh-bg);
-  color: var(--gh-text);
+  color: var(--color-paper);
   border-bottom: 1px solid var(--gh-line);
 }
 .gh-inner {
@@ -5977,7 +5977,7 @@ a.pj-card:focus-visible {
 .gh-link:focus-visible,
 .gh-sns a:focus-visible,
 .gh-toggle:focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-paper);
   outline-offset: 4px;
 }
 .gh-toggle {

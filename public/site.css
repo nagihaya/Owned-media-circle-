@@ -2365,11 +2365,12 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
 }
 
 /* ===== ホームの記事（Latest・Member Blog・“T-Biz”をもっと知る）：角の丸い白い枠のカード
-   枠の中に 角の丸い写真 → 記事タイプ・業界 → タイトル → 下線つきの「View more」。
-   冒頭文は出さない（3列だと枠が縦長になりすぎるため。冒頭文は注目の記事の枠にだけ出す）。
+   パソコン・タブレットは2列で1枚を横に大きく。スマホは1列。
+   枠の中に 角の丸い写真 → 記事タイプ・業界 → タイトル → 冒頭文（2行）→ 下線つきの「View more」。
    一覧ページのカードは上の枠なしの形のまま ===== */
 .article-grid-boxed {
-  gap: var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
 }
 .article-grid-boxed .card.post-card,
 .article-grid-boxed .card.post-card:is(:hover, :focus-within, :active, .is-touched) {
@@ -2382,13 +2383,25 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   box-shadow: var(--shadow-card-hover);
 }
 .article-grid-boxed .post-card-link {
-  padding: var(--space-5);
+  padding: var(--space-6);
 }
 .article-grid-boxed .post-card .thumb {
   border-radius: var(--radius-lg);
 }
 .article-grid-boxed .card.post-card .card-body {
   align-content: flex-start;
+}
+.article-grid-boxed .card.post-card .card-lead {
+  display: -webkit-box;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 .card-more {
   display: inline-flex;
@@ -2413,6 +2426,14 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   /* 白い枠のカードは枠に余白があるので、カードどうしの間は狭めでよい */
   .article-grid-boxed {
     gap: var(--space-5);
+  }
+  .article-grid-boxed .post-card-link {
+    padding: var(--space-5);
+  }
+}
+@media (max-width: 640px) {
+  .article-grid-boxed {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

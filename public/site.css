@@ -2376,7 +2376,7 @@ main .section-title.section-title-en {
   line-height: 1.1;
 }
 .section-title-en .en {
-  font-size: 34px;
+  font-size: var(--title-en-size);
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -2388,7 +2388,7 @@ main .section-title.section-title-en {
 }
 @media (max-width: 800px) {
   .section-title-en .en {
-    font-size: 28px;
+    font-size: var(--title-en-size-sm);
   }
   .section-title-en .ja {
     font-size: var(--fs-xs);
@@ -3343,12 +3343,10 @@ form.filters.search-form {
   }
 }
 
-/* T-Bizとは？：太字の見出しを一回り小さく */
-.about-title > span:first-child {
-  font-size: clamp(36px, 4vw, 56px);
-}
+/* T-Bizとは？：ABOUT US・DETAILS は、ほかの欄の見出し（LATEST など）と同じ大きさ */
+.about-title > span:first-child,
 .about-profile-title > span:first-child {
-  font-size: clamp(var(--fs-3xl), 3.6vw, 52px);
+  font-size: var(--title-en-size);
 }
 .about-col-title > span:first-child {
   font-size: clamp(26px, 2.4vw, 34px);
@@ -3361,10 +3359,20 @@ form.filters.search-form {
 }
 .about-title-ja,
 .about-sub {
-  font-size: var(--fs-base);
+  font-size: var(--fs-sm);
 }
 .about-dl dt {
   font-size: var(--fs-md);
+}
+@media (max-width: 800px) {
+  .about-title > span:first-child,
+  .about-profile-title > span:first-child {
+    font-size: var(--title-en-size-sm);
+  }
+  .about-title-ja,
+  .about-sub {
+    font-size: var(--fs-xs);
+  }
 }
 @media (max-width: 900px) {
   .about-statement-text {

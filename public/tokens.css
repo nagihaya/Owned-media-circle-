@@ -135,6 +135,9 @@
   --fs-xl: 18px;
   --fs-2xl: 24px;
   --fs-3xl: 32px;
+  /* 欄の見出し（LATEST・ABOUT US など）：英語の大きな見出しと、下の小さな日本語。すべての欄でこの大きさにそろえる */
+  --title-en-size: 34px;
+  --title-en-size-sm: 28px; /* 800px 以下 */
 
   /* ---------- 余白 ---------- */
   --space-1: 4px;

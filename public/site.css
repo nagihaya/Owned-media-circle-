@@ -5029,231 +5029,48 @@ main .section-title.section-title-en {
   }
 }
 
-/* ===================== トップのヒーロー：全面写真＋中央に大きな英語の見出し ===================== */
-.hx {
-  position: relative;
-  isolation: isolate;
+/* ===================== トップのヒーロー：アイコンと同じ濃紺の帯に、小さな一文と T-Biz のアイコンを大きく ===================== */
+.hi {
   display: grid;
-  place-items: center;
-  /* 横は画面いっぱい、縦は画面の6割ほど（文字が多いときは文字に合わせて伸びる） */
-  min-height: clamp(440px, 62svh, 620px);
+  justify-items: center;
+  align-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  /* 横は画面いっぱい、縦は画面の6割ほど */
+  min-height: clamp(440px, 64svh, 640px);
   margin: 0 calc(50% - 50vw);
-  padding: var(--space-6) 0;
-  overflow: hidden;
-  background: var(--color-accent);
+  padding: var(--space-7) var(--space-4);
+  background: var(--hero-bg);
   color: var(--color-paper);
-  /* 触れたときの灰色の点滅を出さない */
-  -webkit-tap-highlight-color: transparent;
-}
-/* 右下の新歓ボタン（高さ64px）を出すときは、その分を下にあけて中身と重ならないようにする */
-.hx.has-badge {
-  padding-bottom: calc(var(--space-8) + var(--space-7));
-}
-.hx-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.4s ease;
-  /* スマホで写真に触れたとき、長押しの画像プレビュー（浮き上がる動き）や保存メニュー・選択が出ないようにする。
-     写真はただの背景なので、指の操作はそのままページのスクロールに渡す */
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-.hx-photo.is-on {
-  opacity: 1;
-}
-/* 文字が読めるよう、写真を少し暗く */
-.hx-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, var(--color-shade-3) 0%, var(--color-shade-5) 55%, var(--color-shade-6) 100%);
-  pointer-events: none;
-}
-.hx-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  max-width: 1280px;
-  padding: 0 var(--space-5);
   text-align: center;
 }
-/* キャッチコピー：ヒーローのいちばん大きな見出し。改行どおりに並べ、マーカーは白の半透明の帯 */
-.hx-catch {
+.hi-label {
   margin: 0;
-  font-size: clamp(34px, 5vw, 68px);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 20px var(--color-shade-4);
+  font-size: clamp(16px, 2.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
 }
-.hx-line {
+/* 画像の四角い縁が見えないよう、外側をぼかして背景になじませる */
+.hi-icon {
   display: block;
-}
-.hx-mark {
-  padding: 0 0.08em;
-  background: linear-gradient(transparent 64%, var(--color-highlight-3) 64%);
-}
-/* 写真の上の小さな一文（下線付き）と説明文 */
-.hx-label {
-  margin: 0;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-highlight-6);
-  font-size: var(--fs-md);
-  letter-spacing: 0.12em;
-  text-shadow: 0 1px 8px var(--color-shade-4);
-}
-.hx-body {
-  max-width: 36em;
-  margin: 0;
-  font-size: var(--fs-base);
-  line-height: 2;
-  letter-spacing: 0.06em;
-  text-shadow: 0 1px 10px var(--color-shade-5);
-}
-/* 右下の四角いボタン（新歓へ）：「WELCOME!」と「新歓・入会受付中！」が1列で横に流れ続ける */
-.hx-badge {
-  position: absolute;
-  right: clamp(16px, 3vw, 40px);
-  bottom: clamp(16px, 3vw, 40px);
-  display: flex;
-  align-items: stretch;
-  width: min(380px, calc(100% - 32px));
-  height: 64px;
-  background: var(--color-paper);
-  color: var(--color-accent);
-  text-decoration: none;
-  box-shadow: 0 10px 30px var(--color-shade-3);
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-.hx-badge-view {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-.hx-badge-track {
-  display: flex;
-  width: max-content;
-}
-.hx-badge-set {
-  display: flex;
-  align-items: center;
-  flex: none;
-}
-.hx-badge-set > span {
-  padding: 0 0 0 18px;
-  white-space: nowrap;
-}
-.hx-badge-dot {
-  font-size: 8px;
-  color: var(--color-muted);
-}
-.hx-badge-go {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  background: var(--color-accent);
-  color: var(--color-paper);
-}
-.hx-badge-go svg {
-  width: 20px;
-  height: 20px;
-  transition: transform 0.2s ease;
+  width: min(78vw, 440px);
+  height: auto;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hx-badge-track {
-    animation: hx-marquee 14s linear infinite;
+  .hi-label,
+  .hi-icon {
+    animation: hi-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .hx-badge:focus-visible .hx-badge-track {
-    animation-play-state: paused;
-  }
-}
-/* マウスを乗せたときだけ止める（スマホは触れると「乗せたまま」扱いになり、流れが止まったままになるため） */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hx-badge:hover .hx-badge-track {
-    animation-play-state: paused;
+  .hi-icon {
+    animation-delay: 0.15s;
   }
 }
-@keyframes hx-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (hover: hover) {
-  .hx-badge:hover .hx-badge-go svg {
-    transform: translate(3px, -3px);
-  }
-}
-.hx-badge:focus-visible {
-  outline: 3px solid var(--color-paper);
-  outline-offset: 4px;
-}
-/* 読み込み時：小さな一文 → キャッチコピー → 説明文 → ボタンの順にふわっと */
-/* 表示中の写真はゆっくり寄る（PC のみ。スマホは写真が動くと落ち着かないので、切り替わりだけにする） */
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  .hx-photo.is-on {
-    animation: hx-zoom 7.5s ease-out both;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hx-label,
-  .hx-catch,
-  .hx-body,
-  .hx-badge {
-    animation: hx-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hx-catch {
-    animation-delay: 0.1s;
-  }
-  .hx-body {
-    animation-delay: 0.3s;
-  }
-  .hx-badge {
-    animation-delay: 0.6s;
-  }
-}
-@keyframes hx-zoom {
-  from {
-    transform: scale(1.08);
-  }
-}
-@keyframes hx-rise {
+@keyframes hi-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
-  }
-}
-@media (max-width: 767px) {
-  .hx {
-    min-height: clamp(420px, 70svh, 600px);
-    place-items: center;
-  }
-  .hx.has-badge {
-    padding-bottom: 88px;
-  }
-  .hx-copy {
-    gap: var(--space-3);
-  }
-  .hx-badge {
-    height: 54px;
-    font-size: var(--fs-md);
-  }
-  .hx-badge-go {
-    width: 54px;
+    transform: translateY(16px);
   }
 }
 

@@ -125,15 +125,26 @@ export const DEFAULT_PROJECTS = [
   { icon: "study", name: "勉強会", text: "起業・経営に関する勉強会やワークショップを開催しています。", linkUrl: "" },
   { icon: "media", name: "メディア", text: "企業の経営者・社員の方へのインタビューや、活動の報告を発信しています。", linkUrl: "/media" },
 ];
+// アイコン未設定（旧「プロジェクト」で登録したもの）は、名前から選ぶ
+function guessIcon(name) {
+  const n = String(name || "");
+  if (/コンテスト|ビジコン|コンペ|ピッチ/i.test(n)) return "contest";
+  if (/ポップアップ|出店|販売|ショップ/i.test(n)) return "popup";
+  if (/メディア|Journal|インタビュー|記事|発信/i.test(n)) return "media";
+  return "study";
+}
 export function cleanProjects(list) {
   if (list === undefined) return DEFAULT_PROJECTS.map((p) => ({ ...p }));
   return (Array.isArray(list) ? list : [])
     .filter((p) => p && typeof p === "object" && String(p.name || "").trim())
     .slice(0, 8)
     .map((p) => ({
-      icon: PROJECT_ICONS.includes(p.icon) ? p.icon : "study",
+      icon: PROJECT_ICONS.includes(p.icon) ? p.icon : guessIcon(p.name),
       name: String(p.name || "").trim().slice(0, 40),
-      text: String(p.text || p.lead || "").trim().slice(0, 120),
+      // 旧形式は説明が2行（lead・text）。つなげて1つの説明にする
+      text: (p.icon ? String(p.text || "") : [p.lead, p.text].filter(Boolean).join(" "))
+        .trim()
+        .slice(0, 120),
       linkUrl: PROJECT_LINK.test(String(p.linkUrl || ""))
         ? String(p.linkUrl).slice(0, 300)
         : "",

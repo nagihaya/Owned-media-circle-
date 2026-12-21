@@ -112,7 +112,6 @@
   --ua-icon-popup: #e2725b; /* ポップアップ（お店） */
   --ua-icon-study: #3d5566; /* 勉強会（本） */
   --ua-icon-media: #45adb5; /* メディア（新聞） */
-  --ua-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
 
   /* ---------- 文字 ---------- */
   /* 新歓ページの本文の書体（サイトの本文はヘッダーと同じ --font-ui） */
@@ -162,13 +161,13 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-xl: 24px; /* ホームの記事カードの白い枠 */
+  --radius-xl: 24px; /* About Us の活動カードの白い枠 */
   --radius-pill: 999px;
 
   /* ---------- 影 ---------- */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
-  --shadow-card: 0 4px 24px rgba(10, 17, 36, 0.07); /* ホームの記事カードの白い枠の影 */
-  --shadow-card-hover: 0 8px 32px rgba(10, 17, 36, 0.12); /* 同・マウスを乗せたとき */
+  --shadow-card: 0 4px 24px rgba(10, 17, 36, 0.07); /* About Us の活動カードの白い枠の影 */
+  --shadow-ac: 0 1px 4px rgba(10, 17, 36, 0.06); /* ホームの記事カード（枠線）のごく薄い影 */
 
   /* ---------- イージング ---------- */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* ふわっと止まる */

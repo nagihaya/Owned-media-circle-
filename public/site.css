@@ -6903,7 +6903,7 @@ main .section-title.md-title {
 .pj-card {
   display: block;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: var(--pj-card-radius);
   background: var(--color-paper);
   box-shadow: var(--pj-card-shadow);
   color: inherit;

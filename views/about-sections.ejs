@@ -28,8 +28,9 @@ for (let i = 0; i + 2 < tlEvents.length; i++) tlMinGap = Math.min(tlMinGap, Math
 </div></div><p class="abx-tl-hint" aria-hidden="true">横にスクロールできます →</p></section><% } %>
 <% /* ===== メンバー数（編集画面「T-Bizとは？」ページのメンバー数。空欄なら非表示） ===== */ %>
 <% if(settings.memberCount){ %><section id="about-members" data-toc="メンバー数" class="section abx abx-members" aria-labelledby="abx-members-t"><div class="hs-head"><h2 id="abx-members-t" class="section-title section-title-en"><span class="en" lang="en">Members</span><span class="ja">メンバー数</span></h2></div><p class="abx-members-count"><span class="abx-members-num"><%= Number(settings.memberCount).toLocaleString('ja-JP') %></span><span class="abx-members-unit">人</span></p><% if(settings.memberAsOf){ %><p class="abx-members-asof"><%= settings.memberAsOf %></p><% } %></section><% } %>
-<% /* ===== メンバーの声（新歓メンバー紹介の「入った理由」から先頭6人） ===== */
-const hVoices = (settings.shinkanMembers || []).filter((m) => m.bubble).slice(0, 6); %>
+<% /* ===== メンバーの声（新歓メンバー紹介の「入った理由」から先頭6人）。いったん非表示。出すときは true に ===== */
+const showVoices = false;
+const hVoices = showVoices ? (settings.shinkanMembers || []).filter((m) => m.bubble).slice(0, 6) : []; %>
 <% if(hVoices.length){ %><section id="about-voices" data-toc="メンバーの声" class="section hs hs-voices" aria-labelledby="hs-voices-t"><div class="hs-head"><h2 id="hs-voices-t" class="section-title section-title-en"><span class="en" lang="en">Voices</span><span class="ja">メンバーの声</span></h2></div><ul class="hs-voices-list"><% hVoices.forEach((m, i) => { %><li class="hs-voice hs-voice-<%= i %>"><% if(m.url){ %><img src="<%= m.url %>" alt="" width="96" height="96" loading="lazy"><% } else { %><span class="hs-voice-noimg" aria-hidden="true"></span><% } %><p class="hs-voice-text"><%= m.bubble %></p><% if(m.tags && m.tags.length){ %><p class="hs-voice-tags"><%= m.tags.slice(0, 2).map((t) => '#' + t).join(' ') %></p><% } %></li><% }) %></ul></section><% } %>
 <% /* ===== 新歓への誘導：左に写真、右に見出しと「詳しく見る」（丸い矢印）。全体が新歓特設ページへのリンク =====
    写真：編集画面「Join Our Circle」の左の写真 → 右の写真 → ギャラリーの先頭 → トップの写真 の順に、あるものを使う */

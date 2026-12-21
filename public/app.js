@@ -53,8 +53,8 @@ if (
     anchors: true,
   });
 }
-// スマホ：三本線ボタンでメニューを開閉
-const menuToggle = document.querySelector(".menu-toggle");
+// スマホ：ヘッダーの三本線ボタンでメニューを開閉（開いている間は html に menu-open。下のページはスクロールさせない）
+const menuToggle = document.querySelector(".gh-toggle");
 const mainNav = document.getElementById("mainNav");
 if (menuToggle && mainNav) {
   const setMenu = (open) => {
@@ -78,7 +78,7 @@ if (menuToggle && mainNav) {
       menuToggle.focus();
     }
   });
-  matchMedia("(min-width: 801px)").addEventListener("change", (m) => {
+  matchMedia("(min-width: 961px)").addEventListener("change", (m) => {
     if (m.matches) setMenu(false);
   });
 }
@@ -500,63 +500,6 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
   if (/^https:/.test(href) || href === "/shinkan") window.open(href, "_blank", "noopener");
   else location.assign(href);
 });
-// 少しスクロールしたら html に is-scrolled を付ける（ヘッダーのロゴを隠し、メニューだけ残す）
-{
-  const mark = () =>
-    document.documentElement.classList.toggle("is-scrolled", scrollY > 24);
-  mark();
-  addEventListener("scroll", mark, { passive: true });
-}
-// ヘッダーのメニュー（パソコン）：マウスを乗せる・キーボードで選ぶ・Menu を押すと開く。×・外側・Esc・マウスが離れると閉じる
-// 開閉は is-open だけで決める（CSS の :hover で開くと、×を押してもマウスが乗ったままで閉じないため）
-{
-  const pills = document.querySelector(".nav-pills");
-  const toggle = pills?.querySelector(".nav-pills-toggle");
-  if (pills && toggle) {
-    const hoverable = matchMedia("(min-width: 960px) and (hover: hover)");
-    let held = false; // ×で閉じた直後は、マウスがヘッダーの外へ出るまで乗せても開かない
-    const set = (open) => {
-      pills.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    };
-    toggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = !pills.classList.contains("is-open");
-      set(open);
-      held = !open;
-    });
-    pills.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse" && hoverable.matches && !held) set(true);
-    });
-    // マウスが離れたら閉じる（指で開いたときは、外側を押すまで開いたまま）
-    pills.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") set(false);
-    });
-    // ×で閉じたあとは、マウスがヘッダーの外へ出るまで、乗せても開かない（閉じるとメニューが縮み、すぐ下に戻ってしまうため）
-    (pills.closest("header") || pills).addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") held = false;
-    });
-    // キーボードで中のリンクに移ったら開き、外へ出たら閉じる
-    pills.addEventListener("focusin", (e) => {
-      if (e.target !== toggle && e.target.matches(":focus-visible")) set(true);
-    });
-    pills.addEventListener("focusout", (e) => {
-      if (!pills.contains(e.relatedTarget) && !pills.matches(":hover")) set(false);
-    });
-    document.addEventListener("click", (e) => {
-      if (!pills.contains(e.target)) set(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && pills.classList.contains("is-open")) {
-        set(false);
-        held = pills.matches(":hover");
-        toggle.focus();
-      }
-    });
-  }
-}
-
 // ページの先頭へ戻るボタン：少しスクロールすると右下に出る。まわりの線はページをどこまで読んだか
 {
   const btn = document.querySelector(".to-top");

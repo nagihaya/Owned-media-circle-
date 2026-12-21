@@ -100,6 +100,8 @@ export async function settings() {
   return {
     ...parseJson(rows[0].data),
     googleForms: cleanForms(parseJson(rows[0].data).googleForms),
+    // About Us の活動：未保存なら初期値（編集画面でも同じ内容を最初から編集できるように）
+    projects: cleanProjects(parseJson(rows[0].data).projects),
     revision: rows[0].revision,
     rssUrl: rows[0].rssUrl,
     wpSite: rows[0].wpSite || "",
@@ -113,17 +115,25 @@ export function cleanGallery(list) {
     .slice(0, 12)
     .map((p) => ({ url: p.url, alt: String(p.alt || "").slice(0, 80) }));
 }
-// プロジェクト：画像（保存済み画像のみ）・名前・説明2行・リンク（https か / から始まるサイト内のページ）
+// About Us の活動（アイコン付きのカード）：アイコン・名前・説明・リンク（https か / から始まるサイト内のページ）
 export const PROJECT_LINK = /^(https:\/\/[^\s"'<>]+|\/(?!\/)[^\s"'<>]*)$/;
+export const PROJECT_ICONS = ["contest", "popup", "study", "media"];
+// 編集画面で一度も保存していないときの初期値（説明は運営規約・サイト内の既存の文言から）
+export const DEFAULT_PROJECTS = [
+  { icon: "contest", name: "ビジネスコンテスト", text: "企画立案、プレゼンテーション作成、ピッチ練習を重ね、ビジネスコンテストに挑戦しています。", linkUrl: "" },
+  { icon: "popup", name: "ポップアップ", text: "学園祭などでポップアップ出店を企画・運営し、実際に商品を販売しています。", linkUrl: "" },
+  { icon: "study", name: "勉強会", text: "起業・経営に関する勉強会やワークショップを開催しています。", linkUrl: "" },
+  { icon: "media", name: "メディア", text: "企業の経営者・社員の方へのインタビューや、活動の報告を発信しています。", linkUrl: "/media" },
+];
 export function cleanProjects(list) {
+  if (list === undefined) return DEFAULT_PROJECTS.map((p) => ({ ...p }));
   return (Array.isArray(list) ? list : [])
     .filter((p) => p && typeof p === "object" && String(p.name || "").trim())
-    .slice(0, 12)
+    .slice(0, 8)
     .map((p) => ({
-      url: typeof p.url === "string" && GALLERY_PATH.test(p.url) ? p.url : "",
+      icon: PROJECT_ICONS.includes(p.icon) ? p.icon : "study",
       name: String(p.name || "").trim().slice(0, 40),
-      lead: String(p.lead || "").trim().slice(0, 60),
-      text: String(p.text || "").trim().slice(0, 80),
+      text: String(p.text || p.lead || "").trim().slice(0, 120),
       linkUrl: PROJECT_LINK.test(String(p.linkUrl || ""))
         ? String(p.linkUrl).slice(0, 300)
         : "",

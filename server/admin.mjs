@@ -11,6 +11,7 @@ import {
   metrics,
   parseJson,
   PROJECT_LINK,
+  PROJECT_ICONS,
 } from "./db.mjs";
 import {
   requireEditor,
@@ -454,7 +455,7 @@ admin.put("/shinkan-members", async (req, res) => {
     });
   res.json({ ok: true });
 });
-// プロジェクト（12件まで、並び順どおり）。ホームの「Project」欄に出す
+// About Us の活動（8件まで、並び順どおり）。ホームの About Us にアイコン付きのカードで出す
 admin.put("/projects", async (req, res) => {
   const { projects } = z
     .object({
@@ -462,10 +463,9 @@ admin.put("/projects", async (req, res) => {
         .array(
           z
             .object({
-              url: z.string().regex(MEDIA_PATH).max(768).or(z.literal("")),
+              icon: z.enum(PROJECT_ICONS),
               name: z.string().trim().min(1).max(40),
-              lead: z.string().trim().max(60).default(""),
-              text: z.string().trim().max(80).default(""),
+              text: z.string().trim().max(120).default(""),
               linkUrl: z
                 .string()
                 .trim()
@@ -476,7 +476,7 @@ admin.put("/projects", async (req, res) => {
             })
             .strict(),
         )
-        .max(12),
+        .max(8),
     })
     .strict()
     .parse(req.body);

@@ -3415,6 +3415,14 @@ main .section-title,
 .join-title {
   letter-spacing: 0.04em;
 }
+/* 英語の項目名（About Us・Latest・Details など）は大文字にそろえる。“T-Biz”のような日本語まじりの見出しは対象外 */
+.section-title-en .en[lang="en"],
+.about-title > span[lang="en"],
+.about-profile-title > span[lang="en"],
+.ft-col h2[lang="en"],
+.pa-card-label[lang="en"] {
+  text-transform: uppercase;
+}
 .about-statement-text {
   letter-spacing: 0.1em;
 }
@@ -5728,132 +5736,106 @@ main .section-title.md-title {
   }
 }
 
-/* ===== ホーム：Project（見出しは他の欄と同じ section-title）（取り組んでいるプロジェクト）。薄い灰色の帯に白いカード。PCは2列で、右の列を少し下げて互い違い ===== */
-.pj {
-  margin: var(--space-8) calc(50% - 50vw) 0;
-  padding: var(--space-8) var(--gutter-end) calc(var(--space-8) + var(--space-7))
-    var(--gutter-start);
-  background: var(--pj-bg);
-}
-/* 中身の幅と左端は、ほかの欄（main.shell の本文）とそろえる */
-.pj-inner {
-  width: min(100%, calc(var(--layout-max) - var(--gutter-start) - var(--gutter-end)));
-  margin: 0 auto;
-}
-.pj-list {
+/* ===== About Us の活動：アイコン・名前・説明のカード。PCは4つを1行に、細い線で区切った白い板（見出しの下） ===== */
+.ua {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--space-6) var(--space-6);
-  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--space-7) 0 var(--space-8);
   padding: 0;
   list-style: none;
-}
-/* 右の列だけ少し下げる */
-.pj-item:nth-child(2n) {
-  transform: translateY(var(--space-7));
-}
-.pj-card {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--pj-card-radius);
   background: var(--color-paper);
-  box-shadow: var(--pj-card-shadow);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+  box-shadow: var(--ua-shadow);
 }
-.pj-head {
+.ua-item + .ua-item {
+  border-left: 1px solid var(--color-line-soft);
+}
+.ua-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  margin: 0;
-  padding: var(--space-4) var(--space-6);
-  font-size: var(--fs-sm);
-}
-.pj-no {
-  font-weight: 700;
-}
-.pj-no b {
-  color: var(--pj-number);
-}
-.pj-name {
-  padding-left: var(--space-3);
-  border-left: 1px solid var(--color-ink);
-  line-height: 1;
-  letter-spacing: 0.04em;
-}
-/* 画像：横長（12:5）で中央を切り抜く。画像がないときは名前を大きく */
-.pj-visual {
-  position: relative;
-  aspect-ratio: 12 / 5;
-  background: var(--color-surface);
-}
-.pj-visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
+  gap: var(--space-4);
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  padding: var(--space-7) var(--space-5) var(--space-6);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
 }
-.pj-visual.is-text {
+.ua-icon {
   display: grid;
   place-items: center;
-  padding: var(--space-5);
-  background: var(--color-paper);
+  width: 72px;
+  height: 72px;
 }
-.pj-visual-name {
-  font-family: var(--font-brand);
-  font-size: clamp(24px, 3.4vw, 40px);
+.ua-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.ua-contest .ua-icon {
+  color: var(--ua-icon-contest);
+}
+.ua-popup .ua-icon {
+  color: var(--ua-icon-popup);
+}
+.ua-study .ua-icon {
+  color: var(--ua-icon-study);
+}
+.ua-media .ua-icon {
+  color: var(--ua-icon-media);
+}
+/* 4つ並びでも「ビジネスコンテスト」が1行に収まる大きさ */
+.ua-name {
+  margin-top: var(--space-2);
+  font-size: clamp(18px, 1.6vw, 22px);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-align: center;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
 }
-.pj-desc {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-  padding: var(--space-5) var(--space-6) var(--space-6);
+.ua-text {
   font-size: var(--fs-md);
   line-height: 1.9;
-  letter-spacing: 0.08em;
-  text-align: center;
+  letter-spacing: 0.06em;
 }
-a.pj-card:focus-visible {
+.ua-more {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+a.ua-card:focus-visible {
   outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 @media (hover: hover) {
-  a.pj-card:hover {
-    box-shadow: var(--pj-card-shadow-hover);
-    transform: translateY(-4px);
+  a.ua-card:hover .ua-more {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pj-card {
-    transition: none;
+@media (max-width: 960px) {
+  .ua {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  a.pj-card:hover {
-    transform: none;
+  .ua-item:nth-child(2n + 1) {
+    border-left: 0;
+  }
+  .ua-item:nth-child(n + 3) {
+    border-top: 1px solid var(--color-line-soft);
   }
 }
-@media (max-width: 760px) {
-  .pj {
-    padding-block: var(--space-7) var(--space-8);
-  }
-  .pj-list {
+@media (max-width: 560px) {
+  .ua {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-7);
   }
-  .pj-item:nth-child(2n) {
-    transform: none;
+  .ua-item + .ua-item {
+    border-top: 1px solid var(--color-line-soft);
+    border-left: 0;
   }
-  .pj-head,
-  .pj-desc {
-    padding-inline: var(--space-5);
+  .ua-card {
+    padding: var(--space-6) var(--space-4);
+  }
+  .ua-icon {
+    width: 56px;
+    height: 56px;
   }
 }
 

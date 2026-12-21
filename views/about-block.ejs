@@ -2,8 +2,10 @@
 <section id="about" class="home-about" aria-labelledby="about-title">
 <% const nl=(t)=>String(t).split('\n'); %>
 <div class="about-page">
+<% /* About Us（見出し・紹介文・活動カード）は画面の端から端までの灰色の帯にのせる */ %><div class="about-band">
 <section class="about-hero<%= settings.aboutImageUrl?' has-photo':'' %>"><div class="about-hero-copy"><h2 class="about-title" id="about-title"><span lang="en">About Us</span><span class="about-title-ja">私たちについて</span></h2><% if(settings.aboutLead){ %><p class="about-lead"><%= settings.aboutLead %></p><% } %></div><% if(settings.aboutImageUrl){ %><div class="about-hero-photo"><img src="<%= settings.aboutImageUrl %>" alt="" loading="lazy"></div><% } %></section>
 <%- include('about-cards') %>
+</div>
 <% /* 活動写真の帯（編集画面の「ギャラリー」タブの写真。2組並べてつなぎ目なく流す） */ const gallery=settings.gallery||[]; if(gallery.length){ %><section class="gallery-band" aria-label="活動の様子"><div class="gallery-viewport" tabindex="0" aria-label="活動写真（横にスクロールできます）"><div class="gallery-track" style="--n:<%= gallery.length %>"><% for(const copy of [0,1]){ for(const g of gallery){ %><figure class="gallery-item" <%- copy?'aria-hidden="true" data-copy':'' %>><img src="<%= g.url %>" alt="<%= copy?'':g.alt %>" loading="lazy"></figure><% } } %></div></div></section><% } %>
 <% const aboutMid = include('about-sections'); %>
 <div class="about-body">

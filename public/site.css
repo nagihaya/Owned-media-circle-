@@ -3108,6 +3108,15 @@ form.filters.search-form {
   }
 }
 
+/* About Us の灰色の帯：画面の端から端まで灰色にし、中身の幅はほかの欄と同じ。
+   flow-root は、中の活動カードの下の余白を帯の内側に収めるため */
+.about-band {
+  display: flow-root;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  background: var(--color-surface);
+}
+
 /* ===== T-Bizとは？（ホーム下部の #about）：About Us（左に見出しと紹介文、右に写真）→ 大きな一文 → Profile（Outline / History） ===== */
 .about-hero {
   display: grid;

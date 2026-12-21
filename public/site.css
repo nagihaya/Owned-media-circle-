@@ -4328,9 +4328,9 @@ header.nav .navlinks {
 }
 
 /* !important：見出しや記事タイトルの太さを、各所に残る詳細度の高い太字指定（main .card.post-card h3 など）より優先して 500 にそろえるため。
-   注目の記事のタイトル（.fs-title）と「よく検索されているキーワード」の見出し（.ks-title）だけは太字にするので外す */
+   注目の記事のタイトル（.fs-title）だけは太字にするので外す */
 main h1,
-main h2:not(.ks-title),
+main h2,
 main h3:not(.fs-title),
 main .section-title,
 .section-title-en .en,
@@ -5119,15 +5119,6 @@ main .section-title.section-title-en {
   letter-spacing: 0.06em;
   text-shadow: 0 1px 10px var(--color-shade-5);
 }
-/* 写真の上のボタンは白い文字と白い線 */
-body .ab.ab.hx-more {
-  margin-top: var(--space-3);
-  border-color: var(--color-highlight-6);
-  color: var(--color-paper);
-}
-body .ab.ab.hx-more:focus-visible {
-  outline-color: var(--color-paper);
-}
 /* 右下の四角いボタン（新歓へ）：「WELCOME!」と「新歓・入会受付中！」が1列で横に流れ続ける */
 .hx-badge {
   position: absolute;
@@ -5222,7 +5213,6 @@ body .ab.ab.hx-more:focus-visible {
   .hx-label,
   .hx-catch,
   .hx-body,
-  .hx-more,
   .hx-badge {
     animation: hx-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
@@ -5231,9 +5221,6 @@ body .ab.ab.hx-more:focus-visible {
   }
   .hx-body {
     animation-delay: 0.3s;
-  }
-  .hx-more {
-    animation-delay: 0.4s;
   }
   .hx-badge {
     animation-delay: 0.6s;
@@ -5395,7 +5382,7 @@ body .ab.ab.hx-more:focus-visible {
 }
 .qn-main {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
 .qn-btn {
@@ -5885,148 +5872,6 @@ body .ab.ab.hx-more:focus-visible {
 /* ===================== 最新の記事（3件×2段） ===================== */
 .section.hl {
   padding-top: var(--space-8);
-}
-
-/* ===================== キーワード・記事検索（最新の記事の下・横いっぱいの灰色の帯） ===================== */
-.ks {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-  margin: var(--space-8) calc(50% - 50vw) 0;
-  padding: var(--space-8) var(--space-4);
-  background: var(--color-surface);
-}
-.ks-title {
-  margin: 0;
-  color: var(--color-ink);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.ks-words,
-.ks-cats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-  max-width: var(--layout-max);
-  margin: calc(var(--space-6) * -0.5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.ks-cats {
-  margin: 0;
-}
-.ks-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-paper);
-  color: var(--color-ink-pressed);
-  font-size: var(--fs-md);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-.ks-chip-lg {
-  min-height: 48px;
-  padding: 0 var(--space-5);
-  font-size: var(--fs-base);
-}
-@media (hover: hover) {
-  .ks-chip:hover {
-    border-color: var(--color-ink);
-    color: var(--color-ink);
-  }
-}
-.ks-form {
-  display: flex;
-  gap: var(--space-3);
-  width: 100%;
-  max-width: var(--layout-narrow);
-}
-.ks-field {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  min-width: 0;
-  gap: var(--space-3);
-  min-height: 56px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background: var(--color-paper);
-  cursor: text;
-}
-.ks-field:focus-within {
-  border-color: var(--color-ink);
-}
-.ks-icon {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: var(--color-muted);
-}
-.ks-field input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-ink);
-  font: inherit;
-  font-size: var(--fs-lg);
-  outline: none;
-}
-.ks-field input::placeholder {
-  color: var(--color-muted);
-}
-.ks-submit {
-  flex: none;
-  min-width: 96px;
-  min-height: 56px;
-  padding: 0 var(--space-5);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font: inherit;
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-@media (hover: hover) {
-  .ks-submit:hover {
-    background: var(--color-ink-pressed);
-  }
-}
-@media (max-width: 767px) {
-  .ks {
-    gap: var(--space-5);
-    padding: var(--space-7) var(--space-4);
-  }
-  .ks-words {
-    gap: var(--space-2);
-    margin-top: calc(var(--space-5) * -0.5);
-  }
-  .ks-field,
-  .ks-submit {
-    min-height: 48px;
-  }
-  .ks-submit {
-    min-width: 72px;
-    padding: 0 var(--space-4);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ks-chip,
-  .ks-submit {
-    transition: none;
-  }
 }
 
 /* ===================== 記事ページ（WordPress で書いた記事の本文・/posts/番号） ===================== */

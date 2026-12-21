@@ -116,7 +116,7 @@
   --pj-card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.1); /* カードにマウスを乗せたとき */
 
   /* ---------- 文字 ---------- */
-  /* 本文の書体（ホーム・新歓ページ共通） */
+  /* 新歓ページの本文の書体（サイトの本文はヘッダーと同じ --font-ui） */
   --font-body:
     -apple-system, BlinkMacSystemFont, "Noto Sans JP",
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
@@ -124,6 +124,7 @@
   --font-sk-nav: "Lexend Exa", var(--font-body);
   /* サイト名・メディア名のロゴの書体（ヘッダー左上と同じ） */
   --font-brand: "Zen Kaku Gothic New", var(--font-body);
+  /* サイトの基本の書体（ヘッダーのメニュー・本文・ボタン） */
   --font-ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;

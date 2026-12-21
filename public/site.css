@@ -346,8 +346,9 @@ button:disabled {
   }
 }
 /* Digital Agency Design System-inspired rebuild: public-service clarity, standard controls, and accessibility-first hierarchy. */
+/* 文字はヘッダーのメニューと同じ書体（--font-ui）にそろえる。ロゴ・サイト名だけ --font-brand */
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   line-height: 1.8;
 }
 .topline {

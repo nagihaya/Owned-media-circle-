@@ -2400,7 +2400,7 @@ main .section-title.section-title-en {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  padding: var(--space-7) 0 var(--space-8);
+  padding: var(--space-6) 0 var(--space-7);
   overflow: hidden;
 }
 .gallery-viewport {
@@ -2473,7 +2473,7 @@ main .section-title.section-title-en {
 }
 @media (max-width: 800px) {
   .gallery-band {
-    padding: var(--space-5) 0 var(--space-7);
+    padding: var(--space-5) 0 var(--space-6);
   }
   .gallery-item {
     height: 150px;
@@ -2542,62 +2542,62 @@ main .section-title.section-title-en {
   border-radius: 0;
 }
 
-/* ===== 余白を全体的に広く（読みやすさ・高級感のため） ===== */
+/* ===== 全体の余白（欄と欄の間は詰めめに。間延びさせない） ===== */
 /* パソコン */
 main .page:not(.page-home):not(.page-media) {
-  padding-top: 72px;
+  padding-top: var(--space-7);
 }
 main .page {
-  padding-bottom: 120px;
+  padding-bottom: 80px;
 }
 
 .section {
-  padding-top: 80px;
-  padding-bottom: 96px;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
 }
 
 .section-head {
-  margin-bottom: 40px;
+  margin-bottom: var(--space-6);
 }
 
 .page-intro {
-  margin-bottom: 56px;
+  margin-bottom: 40px;
 }
 form.filters.search-form {
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-6);
 }
 .results-line {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 .pagination {
-  margin-top: 72px;
+  margin-top: var(--space-7);
 }
 
-/* スマホ（画面が小さいので、パソコンの7割ほど） */
+/* スマホ（画面が小さいので、パソコンより少し詰める） */
 @media (max-width: 800px) {
   main .page:not(.page-home):not(.page-media) {
-    padding-top: var(--space-7);
+    padding-top: var(--space-6);
   }
   main .page {
-    padding-bottom: 88px;
-  }
-
-  .section {
-    padding-top: 56px;
     padding-bottom: var(--space-8);
   }
 
+  .section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
   .section-head {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
   }
   .page-intro {
-    margin-bottom: 40px;
+    margin-bottom: var(--space-6);
   }
   form.filters.search-form {
-    margin-bottom: 36px;
+    margin-bottom: var(--space-5);
   }
   .pagination {
-    margin-top: 56px;
+    margin-top: 40px;
   }
 
 }
@@ -3113,9 +3113,11 @@ form.filters.search-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: 420px;
+  /* 上の Member Blog との間を、ほかの欄どうしの間と同じくらいにする */
+  padding-top: var(--space-7);
 }
 .about-hero.has-photo {
+  min-height: 420px;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   column-gap: var(--space-8);
 }
@@ -3157,7 +3159,7 @@ form.filters.search-form {
   object-fit: cover;
 }
 .about-statement {
-  padding: var(--space-7) 0 40px;
+  padding: var(--space-6) 0 var(--space-6);
 }
 .about-statement-text {
   margin: 0 0 40px;
@@ -3179,7 +3181,7 @@ form.filters.search-form {
 }
 /* Profile */
 .about-profile {
-  padding-top: 160px;
+  padding-top: 96px;
 }
 .about-profile-title,
 .about-col-title {
@@ -3280,10 +3282,8 @@ form.filters.search-form {
 }
 @media (max-width: 900px) {
   /* スマホ・タブレットは高さをそろえず、中身の高さだけにする（下の大きな一文との間をあけすぎない） */
-  .about-hero {
-    min-height: 0;
-  }
   .about-hero.has-photo {
+    min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 40px;
   }
@@ -3301,11 +3301,11 @@ form.filters.search-form {
     line-height: 2;
   }
   .about-statement {
-    padding-top: var(--space-7);
+    padding-top: var(--space-6);
   }
 
   .about-profile {
-    padding-top: 112px;
+    padding-top: var(--space-8);
   }
   .about-profile-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -4233,7 +4233,7 @@ main .section-title.section-title-en {
 /* ===================== ヒーローの下の入口（大きなボタン3つ＋小さなリンク4つ） ===================== */
 /* 本文より一回り狭くして中央に寄せ、欄全体を枠で囲む */
 .qn {
-  padding-top: var(--space-7);
+  padding-top: var(--space-6);
 }
 .qn-panel {
   max-width: var(--layout-compact);
@@ -4319,7 +4319,7 @@ main .section-title.section-title-en {
 }
 @media (max-width: 767px) {
   .qn {
-    padding-top: var(--space-6);
+    padding-top: var(--space-5);
   }
   .qn-panel {
     padding: var(--space-4) var(--space-4) var(--space-3);
@@ -4432,7 +4432,7 @@ main .section-title.section-title-en {
 .fs {
   --fs-slide-w: min(520px, 46vw);
   --fs-gap: var(--space-6);
-  padding: var(--space-8) 0 0;
+  padding: var(--space-7) 0 0;
 }
 /* 見出し：「注目の記事」（ほかの欄の英字の見出しと同じくらいの大きさ） */
 .fs-heading {
@@ -4584,7 +4584,7 @@ main .section-title.section-title-en {
     --fs-peek: var(--space-1);
     --fs-gap: var(--space-2);
     --fs-slide-w: calc(100vw - 2 * (var(--fs-gap) + var(--fs-peek)));
-    padding-top: var(--space-7);
+    padding-top: var(--space-6);
   }
   /* スマホは真ん中に来ても大きくしない（左右の記事も同じ大きさのまま） */
   .fs-slide {
@@ -4736,11 +4736,6 @@ main .section-title.section-title-en {
   .fs-dot::before {
     transition: none;
   }
-}
-
-/* ===================== 最新の記事（3件×2段） ===================== */
-.section.hl {
-  padding-top: var(--space-8);
 }
 
 /* ===================== 記事ページ（WordPress で書いた記事の本文・/posts/番号） ===================== */
@@ -5443,7 +5438,7 @@ main .section-title.md-title {
 
 /* ===================== T-Bizとは？：年表（数直線）→ メンバー数 → メンバーの声 → 新歓への誘導 → 団体の詳細 ===================== */
 .section.abx {
-  padding-top: 96px;
+  padding-top: var(--space-8);
   padding-bottom: var(--space-6);
 }
 /* 年表：横の線に年の目盛り。出来事は年・月の位置に点を打ち、説明を上下交互に出す。入りきらないときは横にスクロール */
@@ -5710,7 +5705,7 @@ main .section-title.md-title {
 }
 @media (max-width: 767px) {
   .section.abx {
-    padding-top: var(--space-8);
+    padding-top: var(--space-7);
   }
   .abx-tl-track {
     --tl-pad: 92px;
@@ -5748,7 +5743,7 @@ main .section-title.md-title {
 .ua {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: var(--space-7) 0 var(--space-8);
+  margin: var(--space-6) 0 var(--space-7);
   padding: 0;
   list-style: none;
   background: var(--color-paper);

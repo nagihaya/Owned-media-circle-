@@ -2370,7 +2370,7 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   }
 }
 
-/* ===== ホームの記事（注目の記事・Latest・Member Blog・“T-Biz”をもっと知る）：細い枠線のカード
+/* ===== ホームの記事（注目の記事・Latest・Member Blog・“T-Biz”をもっと知る）：角の丸い細い枠線のカード
    上に端まで写真 → 日付と種類のラベル → 太字のタイトル（2行）→ 冒頭文（2行）→ 下に枠線のボタン「VIEW DETAIL」。
    列の数は一覧と同じ（パソコン3列・タブレット2列・スマホ1列）。一覧ページのカードは枠なしの形のまま ===== */
 .ac-grid {
@@ -2379,7 +2379,7 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
 .ac,
 .fs-card {
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xl);
   background: var(--color-paper);
   box-shadow: var(--shadow-ac);
   overflow: hidden;
@@ -2433,7 +2433,7 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
 }
 .ac-type {
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--color-surface-2);
   font-size: var(--fs-xs);
   font-weight: 600;
@@ -2470,7 +2470,7 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   order: 2;
   min-height: 56px;
   border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: 0.16em;

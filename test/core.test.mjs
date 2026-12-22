@@ -83,12 +83,13 @@ test("contact requires phone, all fields, consent and request UUID", () => {
     false,
   );
 });
-test("article type choices are インタビュー・活動記録・ビジネス知識・メンバーブログ; unknown represented by null", () => {
+test("article type choices are インタビュー・活動記録・ビジネス知識・メンバーブログ・ニュース; unknown represented by null", () => {
   assert.deepEqual(TYPES, [
     "インタビュー",
     "活動記録",
     "ビジネス知識",
     "メンバーブログ",
+    "ニュース",
   ]);
   const v = {
     title: "記事",

@@ -2370,14 +2370,14 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   }
 }
 
-/* ===== ホームの記事（注目の記事・Latest・Member Blog・“T-Biz”をもっと知る）：角の丸い細い枠線のカード
+/* ===== ホームの記事（Latest・Member Blog・“T-Biz”をもっと知る）：角の丸い細い枠線のカード
    上に端まで写真 → 日付と種類のラベル → 太字のタイトル（2行）→ 冒頭文（2行）→ 下に枠線のボタン「VIEW DETAIL」。
    列の数は一覧と同じ（パソコン3列・タブレット2列・スマホ1列）。一覧ページのカードは枠なしの形のまま ===== */
 .ac-grid {
   gap: var(--space-6);
 }
 .ac,
-.fs-card {
+.nw-card {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   background: var(--color-paper);
@@ -2485,10 +2485,128 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   height: 16px;
 }
 @media (hover: hover) {
-  :is(.ac-link, .fs-card):hover .ac-btn {
+  .ac-link:hover .ac-btn {
     border-color: var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
+  }
+}
+
+/* ===== ホームの News（ヒーロー・入口のすぐ下）：画面の端から端までの灰色の帯に、ニュースのカードを4つ（タブレット2つ・スマホ1つ）。
+   カードは ホームの記事カードと同じ角の丸い枠線（枠・影は上の .ac と共通）。写真 → 日付 → タイトル（3行まで）。
+   写真がないニュースは T-Biz のロゴを濃紺の地に出す。左下に枠線のボタン「FULL NEWS」（ニュースの一覧へ） ===== */
+.nw {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  background: var(--color-surface);
+}
+.nw-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nw-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: box-shadow 0.25s var(--ease-out);
+}
+.nw-card:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.nw-img {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+.nw-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* ロゴの画像は地が濃紺なので、枠もヒーローと同じ濃紺にしてなじませる（切らずに全体を出す） */
+.nw-img.is-logo {
+  background: var(--hero-bg);
+}
+.nw-img.is-logo img {
+  object-fit: contain;
+}
+.nw-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+.nw-date {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.nw-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.nw-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 56px;
+  margin-top: var(--space-6);
+  padding: 0 var(--space-6);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.nw-more svg {
+  width: 22px;
+  height: 16px;
+}
+.nw-more:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .nw-card:hover {
+    box-shadow: var(--shadow-card);
+  }
+  .nw-more:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+@media (max-width: 960px) {
+  .nw-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .nw-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }
 
@@ -4558,23 +4676,12 @@ main .section-title.section-title-en {
   outline-offset: 2px;
 }
 
-/* ===================== 注目の記事：スライドショー =====================
-   真ん中の1枚を大きく、左右に前後の記事を少し小さくのぞかせる。画像（4:3）の下に太字のタイトルと冒頭文（2行まで）。
+/* ===================== 注目の記事：スライドショー（Journal〈/media〉で使う。形は下の .fs-media で上書き） =====================
    横は画面の端から端まで使う */
 .fs {
   --fs-slide-w: min(520px, 46vw);
   --fs-gap: var(--space-6);
   padding: var(--space-7) 0 0;
-}
-/* 見出し：「注目の記事」（ほかの欄の英字の見出しと同じくらいの大きさ） */
-.fs-heading {
-  margin: 0;
-  font-size: clamp(var(--fs-2xl), 2.6vw, 30px);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-}
-.fs-head {
-  margin-bottom: var(--space-6);
 }
 .fs-dot:focus-visible,
 .fs-link:focus-visible,
@@ -4801,36 +4908,6 @@ main .section-title.section-title-en {
 }
 .fs-media .fs-dots {
   margin-top: 0;
-}
-/* ----- ホームの注目の記事：ホームの記事カードと同じ枠線のカード（枠・影・ボタンは上の .ac と共通） ----- */
-/* 枠の影が横スクロールの枠で切れないよう、上下に少し余白をとる */
-.fs-home .fs-track {
-  align-items: stretch;
-  padding: var(--space-3) 0;
-}
-.fs-home .fs-head {
-  margin-bottom: var(--space-3);
-}
-.fs-home .fs-dots {
-  margin-top: var(--space-1);
-}
-.fs-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  color: var(--color-ink);
-}
-.fs-card .fs-body {
-  flex: 1;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-5) var(--space-5);
-}
-.fs-card .fs-lead {
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-}
-.fs-card .ac-btn {
-  margin: 0 var(--space-5) var(--space-5);
 }
 .fs-arrow {
   display: grid;

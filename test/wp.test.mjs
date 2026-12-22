@@ -58,6 +58,10 @@ test("WordPress categories map to this site's article tags", () => {
     activityKind: "ポップアップ",
   });
   assert.equal(classifyTerms(["未分類"]).type, null);
+  // カテゴリー「ニュース」（または News・お知らせ）はホームの News に出すニュースになる
+  assert.equal(classifyTerms(["ニュース"]).type, "ニュース");
+  assert.equal(classifyTerms(["News"]).type, "ニュース");
+  assert.equal(classifyTerms(["お知らせ"]).type, "ニュース");
   // 子カテゴリーだけでも親の種類が決まる
   assert.deepEqual(classifyTerms(["ビジコン"]), {
     type: "活動記録",

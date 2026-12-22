@@ -570,7 +570,7 @@ admin.put("/gallery", async (req, res) => {
 admin.get("/articles", async (req, res) =>
   res.json(await articleList(req.query, true)),
 );
-// 注目の記事は5件まで（自分自身は数えない）。ホームのスライドショーに出す
+// 注目の記事は5件まで（自分自身は数えない）。Journal（/media）のスライドショーに出す
 async function featuredFull(exceptId) {
   const [r] = await query(
     "SELECT COUNT(*) AS n FROM articles WHERE featured=1 AND id<>?",

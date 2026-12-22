@@ -324,6 +324,7 @@ export function mapArticle(a) {
     type: a.article_type,
     industry: a.industry,
     activityKind: a.activity_kind || null,
+    newsKind: a.news_kind || null,
     visible: Boolean(a.visible),
     featured: Boolean(a.featured),
     knowRank: a.know_rank == null ? null : Number(a.know_rank),

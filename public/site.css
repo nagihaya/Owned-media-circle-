@@ -2493,7 +2493,7 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
 }
 
 /* ===== ホームの News（ヒーロー・入口のすぐ下）：画面の端から端までの灰色の帯に、ニュースのカードを4つ（タブレット2つ・スマホ1つ）。
-   カードは ホームの記事カードと同じ角の丸い枠線（枠・影は上の .ac と共通）。写真 → 日付 → タイトル（3行まで）。
+   カードは ホームの記事カードと同じ角の丸い枠線（枠・影は上の .ac と共通）。写真 → 日付と種類のラベル → タイトル（3行まで）。
    写真がないニュースは T-Biz のロゴを濃紺の地に出す。左下に枠線のボタン「FULL NEWS」（ニュースの一覧へ） ===== */
 .nw {
   margin-inline: calc(50% - 50vw);
@@ -2545,10 +2545,38 @@ body:not(.admin-body) :is(.btn, .intro-btn):not(.alt):not(.danger) :is(span, svg
   gap: var(--space-2);
   padding: var(--space-4) var(--space-5) var(--space-5);
 }
+.nw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
 .nw-date {
   font-size: var(--fs-md);
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+/* 種類のラベル：色は種類ごとに固定 */
+.nw-label {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-paper);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.nw-notice {
+  background: var(--nw-notice);
+}
+.nw-event {
+  background: var(--nw-event);
+}
+.nw-award {
+  background: var(--nw-award);
+}
+.nw-press {
+  background: var(--nw-press);
 }
 .nw-title {
   display: -webkit-box;

@@ -472,3 +472,21 @@ export async function migrateV25() {
     }
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (25)");
 }
+// ニュースの種類（お知らせ・イベント・受賞・メディア掲載。ホームの News のラベル）
+export async function migrateV26() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=26"))
+      .length
+  )
+    return;
+  const cols = await query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='articles' AND COLUMN_NAME='news_kind'",
+  );
+  if (!cols.length)
+    try {
+      await query("ALTER TABLE articles ADD COLUMN news_kind VARCHAR(40) NULL");
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (26)");
+}

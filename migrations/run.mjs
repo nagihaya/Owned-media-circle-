@@ -24,6 +24,7 @@ import {
   migrateV23,
   migrateV24,
   migrateV25,
+  migrateV26,
 } from "./v2.mjs";
 export async function migrate() {
   await query(
@@ -56,6 +57,7 @@ export async function migrate() {
     await migrateV23();
     await migrateV24();
     await migrateV25();
+    await migrateV26();
     return;
   }
   const statements = [
@@ -113,6 +115,7 @@ export async function migrate() {
   await migrateV23();
   await migrateV24();
   await migrateV25();
+  await migrateV26();
 }
 if (
   process.argv[1] &&

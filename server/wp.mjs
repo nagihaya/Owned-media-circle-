@@ -15,6 +15,7 @@ import {
   TYPES,
   INDUSTRIES,
   ACTIVITY_KINDS,
+  NEWS_KINDS,
   LEGACY_TYPES,
   articleTags,
 } from "./validation.mjs";
@@ -216,13 +217,20 @@ export function classifyTerms(names) {
   const set = new Set(names.map((n) => String(n).trim()));
   const industry = INDUSTRIES.find((t) => set.has(t)) || null;
   const activityKind = ACTIVITY_KINDS.find((t) => set.has(t)) || null;
+  const newsKind = NEWS_KINDS.find((t) => set.has(t)) || null;
   // WordPress では子カテゴリー（例：ビジコン）だけにチェックを入れても親（活動記録）は付かないので、
-  // 種類が選ばれていなければ子から決める（コンテンツ → 活動記録、業界 → インタビュー）
+  // 種類が選ばれていなければ子から決める（コンテンツ → 活動記録、業界 → インタビュー、ニュースの種類 → ニュース）
   const type =
     TYPES.find((t) => set.has(t)) ||
     Object.entries(LEGACY_TYPES).find(([k]) => set.has(k))?.[1] ||
-    (activityKind ? "活動記録" : industry ? "インタビュー" : null);
-  return articleTags({ type, industry, activityKind });
+    (activityKind
+      ? "活動記録"
+      : industry
+        ? "インタビュー"
+        : newsKind
+          ? "ニュース"
+          : null);
+  return articleTags({ type, industry, activityKind, newsKind });
 }
 
 // ===== 鍵（OAuth のアクセストークン） =====
@@ -378,7 +386,7 @@ async function savePost(p, site, existing, store) {
   if (existing) {
     await query(
       "UPDATE articles SET note_url=?,title=?,intro_text=?,body_html=?,image_url=IF(image_status='manual',image_url,?),source_image_url=?,image_status=IF(image_status='manual',image_status,?),published_at=?,modified_at=?,author_name=?," +
-        "article_type=IF(manual_tags=1,article_type,?),industry=IF(manual_tags=1,industry,?),activity_kind=IF(manual_tags=1,activity_kind,?),classification_status=IF(manual_tags=1,classification_status,?),revision=revision+1 WHERE id=?",
+        "article_type=IF(manual_tags=1,article_type,?),industry=IF(manual_tags=1,industry,?),activity_kind=IF(manual_tags=1,activity_kind,?),news_kind=IF(manual_tags=1,news_kind,?),classification_status=IF(manual_tags=1,classification_status,?),revision=revision+1 WHERE id=?",
       [
         link,
         title,
@@ -393,6 +401,7 @@ async function savePost(p, site, existing, store) {
         tags.type,
         tags.industry,
         tags.activityKind,
+        tags.newsKind,
         status,
         existing.id,
       ],
@@ -400,7 +409,7 @@ async function savePost(p, site, existing, store) {
     return "updated";
   }
   await query(
-    "INSERT INTO articles (id,source,wp_id,note_url,title,intro_text,body_html,image_url,source_image_url,image_status,published_at,modified_at,author_name,article_type,industry,activity_kind,visible,manual_tags,classification_status) VALUES (?,'wp',?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,0,?)",
+    "INSERT INTO articles (id,source,wp_id,note_url,title,intro_text,body_html,image_url,source_image_url,image_status,published_at,modified_at,author_name,article_type,industry,activity_kind,news_kind,visible,manual_tags,classification_status) VALUES (?,'wp',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,0,?)",
     [
       randomUUID(),
       wpId,
@@ -417,6 +426,7 @@ async function savePost(p, site, existing, store) {
       tags.type,
       tags.industry,
       tags.activityKind,
+      tags.newsKind,
       status,
     ],
   );

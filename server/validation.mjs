@@ -10,6 +10,8 @@ export const TYPES = [
 ];
 // 活動記録の「コンテンツ」（記事タイプが活動記録のときだけ使う）
 export const ACTIVITY_KINDS = ["ビジコン", "ポップアップ", "通常活動"];
+// ニュースの「種類」（記事タイプがニュースのときだけ使う。ホームの News のカードに色付きのラベルで出す）
+export const NEWS_KINDS = ["お知らせ", "イベント", "受賞", "メディア掲載"];
 // 旧タイプ名（URLや古いデータ）→ 新タイプ名
 export const LEGACY_TYPES = {
   経営者インタビュー: "インタビュー",
@@ -181,6 +183,7 @@ export const articleSchema = z
     type: enumNullable(TYPES),
     industry: enumNullable(INDUSTRIES).default(null),
     activityKind: enumNullable(ACTIVITY_KINDS).default(null),
+    newsKind: enumNullable(NEWS_KINDS).default(null),
     visible: z.boolean(),
     featured: z.boolean().default(false),
     knowRank: z.number().int().min(1).max(3).nullable().default(null),
@@ -197,6 +200,7 @@ export const wpArticleSchema = z
     type: enumNullable(TYPES),
     industry: enumNullable(INDUSTRIES).default(null),
     activityKind: enumNullable(ACTIVITY_KINDS).default(null),
+    newsKind: enumNullable(NEWS_KINDS).default(null),
     visible: z.boolean(),
     featured: z.boolean().default(false),
     knowRank: z.number().int().min(1).max(3).nullable().default(null),
@@ -214,12 +218,13 @@ export const wpArticleSchema = z
   })
   .strip()
   .transform(articleTags);
-// 業界はインタビューだけ、コンテンツは活動記録だけに付ける
+// 業界はインタビューだけ、コンテンツは活動記録だけ、ニュースの種類はニュースだけに付ける
 export function articleTags(v) {
   return {
     ...v,
     industry: v.type === "インタビュー" ? (v.industry ?? null) : null,
     activityKind: v.type === "活動記録" ? (v.activityKind ?? null) : null,
+    newsKind: v.type === "ニュース" ? (v.newsKind ?? null) : null,
   };
 }
 export const contactSchema = z

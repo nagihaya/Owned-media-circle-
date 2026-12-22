@@ -30,6 +30,7 @@ import {
 import {
   INDUSTRIES,
   ACTIVITY_KINDS,
+  NEWS_KINDS,
   TYPES,
   contactSchema,
 } from "./validation.mjs";
@@ -222,6 +223,7 @@ app.get("/admin", async (req, res) => {
     types: TYPES,
     industries: INDUSTRIES,
     activityKinds: ACTIVITY_KINDS,
+    newsKinds: NEWS_KINDS,
     formSlots: FORM_SLOTS,
   });
 });

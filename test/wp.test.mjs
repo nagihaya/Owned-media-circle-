@@ -51,27 +51,41 @@ test("WordPress categories map to this site's article tags", () => {
     type: "インタビュー",
     industry: "金融",
     activityKind: null,
+    newsKind: null,
   });
   assert.deepEqual(classifyTerms(["活動記録", "ポップアップ"]), {
     type: "活動記録",
     industry: null,
     activityKind: "ポップアップ",
+    newsKind: null,
   });
   assert.equal(classifyTerms(["未分類"]).type, null);
   // カテゴリー「ニュース」（または News・お知らせ）はホームの News に出すニュースになる
   assert.equal(classifyTerms(["ニュース"]).type, "ニュース");
   assert.equal(classifyTerms(["News"]).type, "ニュース");
   assert.equal(classifyTerms(["お知らせ"]).type, "ニュース");
+  // ニュースの種類（子カテゴリー）はラベルになり、子カテゴリーだけでもニュースになる
+  assert.deepEqual(classifyTerms(["ニュース", "受賞"]), {
+    type: "ニュース",
+    industry: null,
+    activityKind: null,
+    newsKind: "受賞",
+  });
+  assert.equal(classifyTerms(["メディア掲載"]).type, "ニュース");
+  // ニュース以外の記事には種類を付けない
+  assert.equal(classifyTerms(["活動記録", "イベント"]).newsKind, null);
   // 子カテゴリーだけでも親の種類が決まる
   assert.deepEqual(classifyTerms(["ビジコン"]), {
     type: "活動記録",
     industry: null,
     activityKind: "ビジコン",
+    newsKind: null,
   });
   assert.deepEqual(classifyTerms(["金融"]), {
     type: "インタビュー",
     industry: "金融",
     activityKind: null,
+    newsKind: null,
   });
 });
 

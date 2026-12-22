@@ -762,7 +762,7 @@
       ? r.items
           .map(
             (a) =>
-              `<tr><td><b>${h(a.title)}</b><br><time>${h(new Date(a.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }))}</time></td><td>${h([a.type || "未分類", a.type === "インタビュー" ? a.industry || "業界未分類" : a.type === "活動記録" ? a.activityKind || "コンテンツ未分類" : ""].filter(Boolean).join(" / "))}<br>${h(
+              `<tr><td><b>${h(a.title)}</b><br><time>${h(new Date(a.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }))}</time></td><td>${h([a.type || "未分類", a.type === "インタビュー" ? a.industry || "業界未分類" : a.type === "活動記録" ? a.activityKind || "コンテンツ未分類" : a.type === "ニュース" ? a.newsKind || "" : ""].filter(Boolean).join(" / "))}<br>${h(
                 a.manualTags
                   ? "手動設定"
                   : a.classificationStatus === "wp"
@@ -811,6 +811,7 @@
       "type",
       "industry",
       "activityKind",
+      "newsKind",
       "imageUrl",
     ])
       f.elements[key].value = a?.[key] || "";
@@ -871,6 +872,7 @@
                 industry: v.type === "インタビュー" ? v.industry || null : null,
                 activityKind:
                   v.type === "活動記録" ? v.activityKind || null : null,
+                newsKind: v.type === "ニュース" ? v.newsKind || null : null,
                 visible: f.elements.visible.checked,
                 featured: f.elements.featured.checked,
                 knowRank: v.knowRank ? Number(v.knowRank) : null,
@@ -887,6 +889,7 @@
                 industry: v.type === "インタビュー" ? v.industry || null : null,
                 activityKind:
                   v.type === "活動記録" ? v.activityKind || null : null,
+                newsKind: v.type === "ニュース" ? v.newsKind || null : null,
                 imageUrl: v.imageUrl,
                 visible: f.elements.visible.checked,
                 featured: f.elements.featured.checked,

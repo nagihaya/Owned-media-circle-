@@ -1,0 +1,7 @@
+<% /* ===== ホームのいちばん下：メンバー募集の帯（DETAILS のあと・フッターの前）。濃紺の帯に、左に見出し・本文・白いボタン、右に写真 =====
+   見出し・本文：編集画面「Join Our Circle」の見出しと本文（空なら下の決まった文）。ボタンは新歓特設ページ（新しいタブ）
+   写真：「Join Our Circle」の左の写真 → 右の写真 → ギャラリーの先頭 → トップの写真 の順に、あるものを使う */
+const joinPhoto = settings.joinImageLeft || settings.joinImageRight || (settings.gallery || [])[0]?.url || settings.introImageUrl || '';
+const joinHead = settings.joinTitle || 'Join Us';
+const joinBody = String(settings.joinText || '').trim() || '活動の内容や入会までの流れは、新歓特設ページで紹介しています。'; %>
+<section id="about-join" class="jc<%= joinPhoto ? '' : ' no-photo' %>" aria-labelledby="jc-title"><div class="jc-inner"><div class="jc-body"><h2 id="jc-title" class="jc-title"><span class="jc-en" lang="en"><%= joinHead %></span><span class="jc-ja">メンバー募集</span></h2><p class="jc-text"><% joinBody.split(/\r?\n/).forEach((line,i,all)=>{ %><%= line %><% if(i<all.length-1){ %><br><% } %><% }) %></p><a class="jc-btn" href="/shinkan" target="_blank" rel="noopener">新歓特設ページを見る<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M2 8h19M15 2.5 21 8l-6 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">（新しいタブで開く）</span></a></div><% if(joinPhoto){ %><div class="jc-photo"><img src="<%= joinPhoto %>" alt="" width="1200" height="675" loading="lazy"></div><% } %></div></section>

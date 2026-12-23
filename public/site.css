@@ -2671,7 +2671,7 @@ main .section-title.section-title-en {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  padding: var(--space-6) 0 var(--space-7);
+  padding: 40px 0 56px;
   overflow: hidden;
 }
 .gallery-viewport {
@@ -2744,7 +2744,7 @@ main .section-title.section-title-en {
 }
 @media (max-width: 800px) {
   .gallery-band {
-    padding: var(--space-5) 0 var(--space-6);
+    padding: var(--space-5) 0 40px;
   }
   .gallery-item {
     height: 150px;
@@ -2813,26 +2813,26 @@ main .section-title.section-title-en {
   border-radius: 0;
 }
 
-/* ===== 全体の余白（欄と欄の間は詰めめに。間延びさせない） ===== */
+/* ===== 全体の余白（欄と欄の間はほどよく。詰めすぎず、間延びもさせない） ===== */
 /* パソコン */
 main .page:not(.page-home):not(.page-media) {
-  padding-top: var(--space-7);
+  padding-top: 60px;
 }
 main .page {
-  padding-bottom: 80px;
+  padding-bottom: 96px;
 }
 
 .section {
-  padding-top: var(--space-7);
-  padding-bottom: var(--space-7);
+  padding-top: var(--space-8);
+  padding-bottom: 72px;
 }
 
 .section-head {
-  margin-bottom: var(--space-6);
+  margin-bottom: 36px;
 }
 
 .page-intro {
-  margin-bottom: 40px;
+  margin-bottom: var(--space-7);
 }
 form.filters.search-form {
   margin-bottom: var(--space-6);
@@ -2841,28 +2841,28 @@ form.filters.search-form {
   margin-bottom: 20px;
 }
 .pagination {
-  margin-top: var(--space-7);
+  margin-top: 56px;
 }
 
 /* スマホ（画面が小さいので、パソコンより少し詰める） */
 @media (max-width: 800px) {
   main .page:not(.page-home):not(.page-media) {
-    padding-top: var(--space-6);
+    padding-top: 40px;
   }
   main .page {
-    padding-bottom: var(--space-8);
+    padding-bottom: 72px;
   }
 
   .section {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: var(--space-7);
+    padding-bottom: 56px;
   }
 
   .section-head {
-    margin-bottom: var(--space-5);
+    margin-bottom: 28px;
   }
   .page-intro {
-    margin-bottom: var(--space-6);
+    margin-bottom: 36px;
   }
   form.filters.search-form {
     margin-bottom: var(--space-5);
@@ -3398,8 +3398,8 @@ form.filters.search-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  /* 上の Member Blog との間を、ほかの欄どうしの間と同じくらいにする */
-  padding-top: var(--space-7);
+  /* 上の欄との間を、ほかの欄どうしの間と同じくらいにする */
+  padding-top: var(--space-8);
 }
 .about-hero.has-photo {
   min-height: 420px;
@@ -3444,7 +3444,7 @@ form.filters.search-form {
   object-fit: cover;
 }
 .about-statement {
-  padding: var(--space-6) 0 var(--space-6);
+  padding: 40px 0 var(--space-8);
 }
 .about-statement-text {
   margin: 0 0 40px;
@@ -6018,7 +6018,7 @@ main .section-title.md-title {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
-  margin: var(--space-6) 0 var(--space-7);
+  margin: 40px 0 56px;
   padding: 0;
   list-style: none;
 }

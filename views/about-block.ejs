@@ -7,7 +7,7 @@
 <%- include('about-cards') %>
 </div>
 <% /* 活動写真の帯（編集画面の「ギャラリー」タブの写真。2組並べてつなぎ目なく流す） */ const gallery=settings.gallery||[]; if(gallery.length){ %><section class="gallery-band" aria-label="活動の様子"><div class="gallery-viewport" tabindex="0" aria-label="活動写真（横にスクロールできます）"><div class="gallery-track" style="--n:<%= gallery.length %>"><% for(const copy of [0,1]){ for(const g of gallery){ %><figure class="gallery-item" <%- copy?'aria-hidden="true" data-copy':'' %>><img src="<%= g.url %>" alt="<%= copy?'':g.alt %>" loading="lazy"></figure><% } } %></div></div></section><% } %>
-<% /* 大きな一文（『やってみたい』を形にする）より下（HISTORY・メンバー数・DETAILS・メンバー募集の帯）：いまは出さない。出すときは true に */ const showAboutRest = false; const aboutMid = showAboutRest ? include('about-sections') : ''; %>
+<% /* 大きな一文（『やってみたい』を形にする）より下（HISTORY・メンバー数・DETAILS）：いまは出さない。出すときは true に */ const showAboutRest = false; const aboutMid = showAboutRest ? include('about-sections') : ''; %>
 <div class="about-body">
 <% if(settings.introCatch){ %><section id="about-message" class="about-statement"><p class="about-statement-text"><% settings.introCatch.split(/\r?\n/).forEach((line,li,all)=>{ %><%= line.replace(/[*＊]/g,'') %><% if(li<all.length-1){ %><br><% } %><% }) %></p><% /* 下の文章：編集画面の「私たちの想い」の文章（空行で段落）。空欄なら規約の目的 */ const aboutMsg = String(settings.aboutMessage || '').trim(); %><% if(aboutMsg){ for(const para of aboutMsg.split(/\r?\n\s*\r?\n/)){ %><p class="about-purpose"><% para.split(/\r?\n/).forEach((line,li,all)=>{ %><%= line %><% if(li<all.length-1){ %><br><% } %><% }) %></p><% } } else { %><p class="about-purpose"><%= tbizProfile.purpose %></p><% } %></section><% } %>
 <%- aboutMid %>
@@ -16,5 +16,5 @@
 </section><% } %>
 </div>
 </div>
-<% if(showAboutRest){ %><%- include('join-cta') %><% } %>
+<% /* メンバー募集の帯は、上の欄を隠していても出す */ %><%- include('join-cta') %>
 </section>

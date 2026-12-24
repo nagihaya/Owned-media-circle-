@@ -6362,7 +6362,7 @@ a.ua-card:focus-visible {
   }
 }
 
-/* ===== Journal の新聞風デザインの試し（/media?look=paper のときだけ。.is-paper の中にだけ効く） =====
+/* ===== Journal の新聞風デザイン（.is-paper の中にだけ効く） =====
    上に日付の行・大きな明朝の題字・上下の罫線にはさまれたメニュー。見出しは明朝、写真の角は四角、記事の間は細い罫線 */
 .is-paper {
   --radius-md: 0;

@@ -230,6 +230,8 @@ app.get("/admin", async (req, res) => {
 // 新歓特設ページを公開するか。false の間は「準備中」を表示し、検索にも載せない
 // （編集者・管理者としてログインしていれば、確認のため本来のページを表示する）
 const SHINKAN_PUBLIC = false;
+// ヘッダーの WELCOME・フッターの「新歓」・記事下の「新歓」・ホームのメンバー募集の帯も、公開するまで出さない
+app.locals.shinkanPublic = SHINKAN_PUBLIC;
 const names = {
   "/": "ホーム",
   "/media": "T-Biz Journal",
@@ -466,7 +468,6 @@ for (const [route, title] of Object.entries(names))
       policies,
       tbizProfile,
       tbizRules,
-      shinkanPublic: SHINKAN_PUBLIC,
       csrf,
       industries: INDUSTRIES,
       activityKinds: ACTIVITY_KINDS,

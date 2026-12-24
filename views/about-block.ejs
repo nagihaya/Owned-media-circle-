@@ -16,5 +16,5 @@
 </section><% } %>
 </div>
 </div>
-<% /* メンバー募集の帯：新歓特設ページを公開したら出す（server/index.mjs の SHINKAN_PUBLIC）。上の欄を隠していても出す */ %><% if(locals.shinkanPublic){ %><%- include('join-cta') %><% } %>
+<% /* メンバー募集の帯：新歓特設ページを公開したら出す（server/index.mjs の SHINKAN_PUBLIC）。上の欄を隠していても出す */ %><% if(shinkanPublic){ %><%- include('join-cta') %><% } %>
 </section>

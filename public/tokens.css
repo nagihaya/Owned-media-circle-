@@ -126,6 +126,12 @@
   --font-ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  /* Journal の新聞風デザインの試し（/media?look=paper）：見出しは明朝、英字の題字は古風な欧文の明朝 */
+  --font-serif:
+    "Libre Caslon Text", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho",
+    serif;
+  --paper-rule: #111111; /* 新聞風：太い罫線・題字 */
+  --paper-hair: #d6d6d6; /* 新聞風：記事と記事の間の細い罫線 */
   --fs-xs: 12px;
   --fs-sm: 13px;
   --fs-md: 14px;

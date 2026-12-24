@@ -2813,7 +2813,7 @@ main .section-title.section-title-en {
   border-radius: 0;
 }
 
-/* ===== 全体の余白（欄と欄の間はほどよく。詰めすぎず、間延びもさせない） ===== */
+/* ===== 全体の余白（Angel Bridge のサイトを参考に：欄の上は狭め・下は広め〈欄と欄の間はおよそ128px〉、見出しと中身の間を広めにとる） ===== */
 /* パソコン */
 main .page:not(.page-home):not(.page-media) {
   padding-top: 60px;
@@ -2823,12 +2823,12 @@ main .page {
 }
 
 .section {
-  padding-top: var(--space-8);
-  padding-bottom: 72px;
+  padding-top: var(--space-6);
+  padding-bottom: 96px;
 }
 
 .section-head {
-  margin-bottom: 36px;
+  margin-bottom: 56px;
 }
 
 .page-intro {
@@ -2854,12 +2854,12 @@ form.filters.search-form {
   }
 
   .section {
-    padding-top: var(--space-7);
-    padding-bottom: 56px;
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-8);
   }
 
   .section-head {
-    margin-bottom: 28px;
+    margin-bottom: 40px;
   }
   .page-intro {
     margin-bottom: 36px;
@@ -3444,7 +3444,7 @@ form.filters.search-form {
   object-fit: cover;
 }
 .about-statement {
-  padding: 40px 0 var(--space-8);
+  padding: var(--space-8) 0 96px;
 }
 .about-statement-text {
   margin: 0 0 40px;
@@ -5909,34 +5909,36 @@ main .section-title.md-title {
   }
 }
 
-/* ===== ホームのいちばん下：メンバー募集の帯（DETAILS のあと・フッターの前）=====
-   画面の端から端までヒーローと同じ濃紺。左に「JOIN US／メンバー募集」・本文・白いボタン、右に角の丸い写真。スマホは写真が上 */
+/* ===== ホームのいちばん下：メンバー募集（フッターの前）=====
+   Angel Bridge の「HANDS-ON SUPPORT」を参考に：薄い灰色の帯に、見出し（JOIN OUR CIRCLE／メンバー募集）→ 細い線 → 本文 →
+   横長の写真 → 枠線のボタン「新歓特設ページを見る →」を縦に並べる。余白はほかの欄と同じ（上は狭め・下は広め） */
 .jc {
   margin-inline: calc(50% - 50vw);
-  padding: var(--space-8) calc(50vw - 50%);
-  background: var(--hero-bg);
-  color: var(--color-paper);
+  padding: var(--space-8) calc(50vw - 50%) 96px;
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 .jc-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: var(--space-8);
-}
-.jc.no-photo .jc-inner {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
 }
 .jc-body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
+  width: 100%;
 }
 .jc-title {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  width: 100%;
   margin: 0;
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
   line-height: 1.1;
 }
 .jc-en {
@@ -5946,31 +5948,50 @@ main .section-title.md-title {
   text-transform: uppercase;
 }
 .jc-ja {
-  color: var(--gh-text-sub);
+  color: var(--color-muted);
   font-size: var(--fs-sm);
-  letter-spacing: 0.1em;
-}
-.jc-text {
-  max-width: 30em;
-  margin: 0;
-  font-size: var(--fs-md);
-  line-height: 2;
   letter-spacing: 0.04em;
 }
+.jc-text {
+  max-width: 46em;
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 2;
+  letter-spacing: 0.06em;
+}
+/* 写真は本文の下に横長で（Angel Bridge の図の位置） */
+.jc-photo {
+  order: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.jc-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+}
 .jc-btn {
+  order: 2;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-4);
-  min-height: 56px;
-  margin-top: var(--space-2);
+  gap: var(--space-6);
+  min-height: 64px;
   padding: 0 var(--space-6);
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-pill);
   background: var(--color-paper);
-  color: var(--hero-bg);
-  font-size: var(--fs-base);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 .jc-btn svg {
   width: 22px;
@@ -5981,35 +6002,30 @@ main .section-title.md-title {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
+@media (hover: hover) {
+  .jc-btn:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .jc-btn:hover svg {
     transform: translateX(4px);
   }
 }
-.jc-photo {
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-}
-.jc-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
 @media (max-width: 800px) {
   .jc {
-    padding-block: var(--space-7);
+    padding-block: var(--space-7) var(--space-8);
   }
   .jc-inner {
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
-  }
-  .jc-photo {
-    order: -1;
   }
   .jc-en {
     font-size: var(--title-en-size-sm);
+  }
+  .jc-photo img {
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -6018,7 +6034,7 @@ main .section-title.md-title {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
-  margin: 40px 0 56px;
+  margin: 56px 0 96px;
   padding: 0;
   list-style: none;
 }

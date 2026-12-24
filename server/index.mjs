@@ -466,6 +466,7 @@ for (const [route, title] of Object.entries(names))
       policies,
       tbizProfile,
       tbizRules,
+      shinkanPublic: SHINKAN_PUBLIC,
       csrf,
       industries: INDUSTRIES,
       activityKinds: ACTIVITY_KINDS,

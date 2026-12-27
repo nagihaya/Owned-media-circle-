@@ -458,8 +458,28 @@ export async function homeData() {
     if (know.length >= 6) break;
     know.push(a);
   }
+  // About Us の活動カード：リンク先が記事（/posts/番号）ならその記事、なければ活動の種類の最新記事を1件。
+  // カードの写真とリンク先に使う（記事がなければアイコンのまま）
+  const kindOf = { contest: "ビジコン", popup: "ポップアップ", study: "通常活動" };
+  const pub = publicSettings(s);
+  pub.projects = await Promise.all(
+    (pub.projects || []).map(async (p) => {
+      const m = /^\/posts\/(\d{1,15})$/.exec(p.linkUrl || "");
+      let article = null;
+      if (m) {
+        const [row] = await query(
+          "SELECT * FROM articles WHERE source='wp' AND wp_id=? AND visible=1",
+          [m[1]],
+        );
+        article = row ? mapArticle(row) : null;
+      } else if (!p.linkUrl && kindOf[p.icon])
+        article =
+          activity.items.find((a) => a.activityKind === kindOf[p.icon]) || null;
+      return { ...p, article };
+    }),
+  );
   return {
-    settings: publicSettings(s),
+    settings: pub,
     slides: sl,
     interviews: interview.items.slice(0, 4),
     activity: activity.items.slice(0, 4),

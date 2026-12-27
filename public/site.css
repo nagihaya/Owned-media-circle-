@@ -6029,12 +6029,11 @@ main .section-title.md-title {
   }
 }
 
-/* ===== About Us の活動：アイコン・名前・説明のカード。1枚ずつ角の丸い白い枠（灰色の帯の上）。PCは2列の縦長カードを中央に ===== */
+/* ===== About Us の活動：写真・名前・説明・View more の大きなカードを2列に（白い角丸の枠・灰色の帯の上） ===== */
 .ua {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, var(--ua-card-width)));
-  justify-content: center;
-  gap: var(--space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
   margin: 56px 0 96px;
   padding: 0;
   list-style: none;
@@ -6048,20 +6047,35 @@ main .section-title.md-title {
 .ua-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
+  align-items: flex-start;
+  gap: var(--space-4);
   height: 100%;
-  min-height: calc(var(--ua-card-width) * 1.15);
-  padding: var(--space-8) var(--space-5) var(--space-6);
+  padding: var(--space-6) var(--space-6) var(--space-7);
   color: inherit;
-  text-align: center;
   text-decoration: none;
+}
+/* 写真（記事のアイキャッチ）。記事がなければアイコンを薄い面の中央に */
+.ua-photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.ua-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 .ua-icon {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
 }
 .ua-icon svg {
   width: 100%;
@@ -6079,46 +6093,69 @@ main .section-title.md-title {
 .ua-media .ua-icon {
   color: var(--ua-icon-media);
 }
-/* 「ビジネスコンテスト」が1行に収まる大きさ */
 .ua-name {
-  font-size: clamp(18px, 1.5vw, 20px);
+  font-size: var(--fs-3xl);
   font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.4;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 .ua-text {
-  font-size: var(--fs-md);
+  font-size: var(--fs-lg);
   line-height: 1.9;
   letter-spacing: 0.06em;
 }
-.ua-more {
-  margin-top: auto;
-  padding-top: var(--space-2);
+.ua-article {
   font-size: var(--fs-sm);
-  font-weight: 700;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+.ua-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-4) 0 var(--space-1);
+  border-bottom: 2px solid currentColor;
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 a.ua-card:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: -3px;
 }
 @media (hover: hover) {
-  a.ua-card:hover .ua-more {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  a.ua-card:hover .ua-photo img {
+    transform: scale(1.04);
+  }
+  a.ua-card:hover .ua-arrow {
+    transform: translateX(4px);
   }
 }
-@media (max-width: 560px) {
+.ua-arrow {
+  transition: transform 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ua-photo img,
+  .ua-arrow {
+    transition: none;
+  }
+}
+@media (max-width: 800px) {
   .ua {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: var(--space-5);
+    margin: 40px 0 64px;
   }
   .ua-card {
-    min-height: 0;
-    padding: var(--space-6) var(--space-4);
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+  .ua-name {
+    font-size: var(--fs-2xl);
   }
   .ua-icon {
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
   }
 }
 

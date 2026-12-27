@@ -6372,7 +6372,9 @@ a.ua-card:focus-visible {
 }
 /* !important：サイト全体で見出しを 500 にそろえている !important の指定（「見出しや記事タイトルの太さ」）より優先して、新聞風では見出しを太字にするため */
 .is-paper .md-title,
-.is-paper .card.post-card .card-body h3 {
+.is-paper .card.post-card .card-body h3,
+main .is-paper h3.pp-lead-title,
+main .is-paper h3.pp-side-title {
   font-weight: 700 !important;
 }
 .is-paper .md-jump a {
@@ -6505,6 +6507,185 @@ a.ua-card:focus-visible {
 .is-paper .fs-type,
 .is-paper .chip {
   border-radius: 0;
+}
+.pp-motto {
+  margin: 0 0 var(--space-4);
+  color: var(--color-muted);
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+/* 1面：左に大きな注目記事、右に続く記事の見出しの列（縦の細い罫線で区切る） */
+.pp-front {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.pp-front.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pp-lead {
+  padding-right: var(--space-6);
+}
+.pp-front.is-single .pp-lead {
+  padding-right: 0;
+}
+.pp-lead-link,
+.pp-side-link {
+  display: block;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.pp-lead-img {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.pp-lead-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pp-lead-body {
+  padding-top: var(--space-4);
+}
+.pp-kicker {
+  margin: 0 0 var(--space-2);
+  color: var(--paper-kicker);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.pp-lead-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.35;
+}
+.pp-standfirst {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1.8;
+}
+.pp-byline {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+}
+.pp-side {
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  border-left: 1px solid var(--paper-hair);
+  list-style: none;
+}
+.pp-side li + li {
+  border-top: 1px solid var(--paper-hair);
+}
+.pp-side-link {
+  padding: var(--space-4) 0;
+}
+.pp-side li:first-child .pp-side-link {
+  padding-top: 0;
+}
+.pp-side-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+@media (hover: hover) {
+  .pp-lead-link:hover .pp-lead-title,
+  .pp-side-link:hover .pp-side-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.pp-lead-link:focus-visible,
+.pp-side-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+/* 1行の検索 */
+.pp-search {
+  display: flex;
+  align-items: stretch;
+  margin: var(--space-6) 0 var(--space-7);
+  border: 1px solid var(--paper-rule);
+}
+.pp-search-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: 0 var(--space-4);
+}
+.pp-search-label {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.pp-search-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--fs-md);
+}
+.pp-search-field input:focus-visible {
+  outline: none;
+}
+.pp-search:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.pp-search-btn {
+  padding: 0 var(--space-6);
+  border: 0;
+  background: var(--paper-rule);
+  color: var(--color-paper);
+  font: inherit;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+/* 記事カードの種類のラベルも、見出しの上の色付きの小さな文字に */
+.is-paper .card-chips .chip,
+.is-paper .card-type {
+  padding: 0;
+  background: none;
+  color: var(--paper-kicker);
+  font-weight: 700;
+}
+@media (max-width: 800px) {
+  .pp-front {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pp-lead {
+    padding-right: 0;
+  }
+  .pp-side {
+    margin-top: var(--space-5);
+    padding: var(--space-4) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--paper-hair);
+  }
+  .pp-search-label {
+    display: none;
+  }
 }
 /* 本文と右の目次：PC（1100px 以上）だけ2列。目次はスクロールしても画面の右に残る */
 .pp-toc {

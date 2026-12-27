@@ -6566,7 +6566,13 @@ main .is-paper h3.pp-side-title {
   font-size: clamp(24px, 2.6vw, 34px);
   line-height: 1.35;
 }
+/* リード文は3行まで（長い文は「…」で切る） */
 .pp-standfirst {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   margin: var(--space-3) 0 0;
   color: var(--color-ink);
   font-family: var(--font-serif);

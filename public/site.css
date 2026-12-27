@@ -6029,10 +6029,11 @@ main .section-title.md-title {
   }
 }
 
-/* ===== About Us の活動：アイコン・名前・説明のカード。1枚ずつ角の丸い白い枠（灰色の帯の上）。PCは2列 ===== */
+/* ===== About Us の活動：アイコン・名前・説明のカード。1枚ずつ角の丸い白い枠（灰色の帯の上）。PCは2列の縦長カードを中央に ===== */
 .ua {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, var(--ua-card-width)));
+  justify-content: center;
   gap: var(--space-5);
   margin: 56px 0 96px;
   padding: 0;
@@ -6050,7 +6051,8 @@ main .section-title.md-title {
   align-items: center;
   gap: var(--space-2);
   height: 100%;
-  padding: var(--space-7) var(--space-4) var(--space-6);
+  min-height: calc(var(--ua-card-width) * 1.15);
+  padding: var(--space-8) var(--space-5) var(--space-6);
   color: inherit;
   text-align: center;
   text-decoration: none;
@@ -6111,6 +6113,7 @@ a.ua-card:focus-visible {
     gap: var(--space-4);
   }
   .ua-card {
+    min-height: 0;
     padding: var(--space-6) var(--space-4);
   }
   .ua-icon {

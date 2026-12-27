@@ -6728,7 +6728,6 @@ main .is-paper h3.pp-side-title {
 .pp-toc-en {
   font-family: var(--font-serif);
   font-size: var(--fs-xl);
-  font-style: italic;
 }
 .pp-toc-ja {
   color: var(--color-muted);

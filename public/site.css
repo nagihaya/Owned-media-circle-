@@ -6506,6 +6506,110 @@ a.ua-card:focus-visible {
 .is-paper .chip {
   border-radius: 0;
 }
+/* 本文と右の目次：PC（1100px 以上）だけ2列。目次はスクロールしても画面の右に残る */
+.pp-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .pp-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    align-items: start;
+    gap: var(--space-8);
+  }
+  .pp-toc {
+    display: block;
+    position: sticky;
+    top: var(--space-6);
+    margin-top: var(--space-6);
+  }
+  /* 目次があるので、ページの下の同じリンクの列は出さない */
+  .is-paper .md-jump-bottom {
+    display: none;
+  }
+}
+.pp-toc-inner {
+  border-top: 2px solid var(--paper-rule);
+  padding-top: var(--space-4);
+}
+.pp-toc-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+.pp-toc-en {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-style: italic;
+}
+.pp-toc-ja {
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+}
+.pp-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--paper-hair);
+}
+.pp-toc-link {
+  --p: 0;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--paper-hair);
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+/* 下の線：その欄を読み進めた分だけ黒く伸びる */
+.pp-toc-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(var(--p) * 100%);
+  height: 2px;
+  background: var(--paper-rule);
+}
+.pp-toc-no {
+  font-family: var(--font-serif);
+  font-size: var(--fs-sm);
+}
+.pp-toc-link[aria-current="true"] {
+  color: var(--paper-rule);
+  font-weight: 700;
+}
+.pp-toc-link:hover {
+  color: var(--paper-rule);
+}
+.pp-toc-link:focus-visible,
+.pp-toc-search:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.pp-toc-search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.pp-toc-search svg {
+  width: 14px;
+  height: 14px;
+}
+.pp-toc-search:hover {
+  text-decoration: underline;
+}
 @media (max-width: 800px) {
   .pp-dateline .pp-tagline {
     display: none;

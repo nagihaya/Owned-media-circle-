@@ -682,3 +682,41 @@ for (const root of document.querySelectorAll(".fs")) {
     });
   }
 }
+
+// Journal の右の目次：いま読んでいる欄を太字にし（aria-current）、その欄を読み進めた割合を下の線の長さ（--p）で表す
+{
+  const toc = document.querySelector(".pp-toc");
+  const links = toc ? [...toc.querySelectorAll('.pp-toc-link[href^="#"]')] : [];
+  const secs = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  if (links.length && secs.every(Boolean)) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight * 0.35;
+      let cur = -1;
+      secs.forEach((sec, i) => {
+        if (sec.getBoundingClientRect().top <= line) cur = i;
+      });
+      links.forEach((a, i) => {
+        if (i === cur) {
+          const r = secs[i].getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (line - r.top) / Math.max(1, r.height)));
+          a.setAttribute("aria-current", "true");
+          a.style.setProperty("--p", p.toFixed(3));
+        } else {
+          a.removeAttribute("aria-current");
+          a.style.setProperty("--p", i < cur ? "1" : "0");
+        }
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    update();
+  }
+}

@@ -5298,28 +5298,7 @@ main .section-title.md-title {
     font-size: 22px;
   }
 }
-/* キーワードで絞り込む：種類ごとに「#タグ」を並べる */
-.md-tags {
-  padding-top: var(--space-7);
-}
-.md-tag-group {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: var(--space-3) var(--space-5);
-  align-items: start;
-  padding: var(--space-4) 0;
-  border-top: 1px solid var(--color-line);
-}
-.md-tag-group:first-of-type {
-  margin-top: var(--space-5);
-}
-.md-tag-label {
-  margin: 0;
-  padding-top: var(--space-2);
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-}
+/* タグで探す（Journal の検索の下）：「#タグ 件数」を横に並べる */
 .md-tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -5359,15 +5338,6 @@ main .section-title.md-title {
 .md-tag:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
-}
-@media (max-width: 767px) {
-  .md-tag-group {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
-  .md-tag-label {
-    padding-top: 0;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .md-tag {
@@ -6500,8 +6470,7 @@ main .is-paper h3.pp-side-title {
   background: var(--paper-rule);
 }
 /* 欄の見出し：上に太い罫線、明朝の見出し */
-.is-paper .md-sec,
-.is-paper .md-tags {
+.is-paper .md-sec {
   border-top: 2px solid var(--paper-rule);
   padding-top: var(--space-4);
 }
@@ -6659,8 +6628,27 @@ main .is-paper h3.pp-side-title {
 .pp-search {
   display: flex;
   align-items: stretch;
-  margin: var(--space-6) 0 var(--space-7);
+  margin: var(--space-6) 0 var(--space-4);
   border: 1px solid var(--paper-rule);
+}
+/* タグで探す：検索の下に、ラベルとタグを1つの行に（入りきらなければ折り返す） */
+.pp-tags {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-7);
+}
+.pp-tags-title {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+@media (max-width: 800px) {
+  .pp-tags {
+    flex-direction: column;
+  }
 }
 .pp-search-field {
   display: flex;

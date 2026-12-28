@@ -385,12 +385,15 @@ for (const [route, title] of Object.entries(names))
       : { settings: publicSettings(await settings()) };
     // オウンドメディアの「キーワードで絞り込む」：記事のある業界・活動の種類と、その記事数
     if (route === "/media") {
-      const [ind, act] = await Promise.all([
+      const [ind, act, typ] = await Promise.all([
         query(
           "SELECT industry AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type='インタビュー' AND industry IS NOT NULL GROUP BY industry",
         ),
         query(
           "SELECT activity_kind AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type='活動記録' AND activity_kind IS NOT NULL GROUP BY activity_kind",
+        ),
+        query(
+          "SELECT article_type AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type IS NOT NULL GROUP BY article_type",
         ),
       ]);
       const counts = (rows, order) =>
@@ -401,6 +404,8 @@ for (const [route, title] of Object.entries(names))
           }))
           .filter((x) => x.n);
       data.tags = {
+        // Journal には載せないニュースは除く
+        types: counts(typ, TYPES.filter((t) => t !== "ニュース")),
         industries: counts(ind, INDUSTRIES),
         activityKinds: counts(act, ACTIVITY_KINDS),
       };

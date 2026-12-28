@@ -35,6 +35,10 @@ button {
 main.shell {
   max-width: var(--layout-max);
 }
+/* Journal は左右に列があるので広く */
+main.shell:has(.is-paper) {
+  max-width: var(--layout-paper);
+}
 
 .section-head {
   display: flex;
@@ -6716,16 +6720,67 @@ main .is-paper h3.pp-side-title {
     display: none;
   }
 }
-/* 本文と右の目次：PC（1100px 以上）だけ2列。目次はスクロールしても画面の右に残る */
-.pp-toc {
+/* 本文と左右の列：1100px 以上で右に目次、1280px 以上で左に最新記事も。どちらもスクロールしても画面に残る */
+.pp-toc,
+.pp-rail {
   display: none;
+}
+/* 左の列：最新記事の見出しを細い罫線で区切って縦に並べる（WSJ の Latest のように） */
+.pp-rail-title {
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-top: 2px solid var(--paper-rule);
+  border-bottom: 1px solid var(--paper-hair);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.pp-rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-rail-list li {
+  border-bottom: 1px solid var(--paper-hair);
+}
+.pp-rail-link {
+  display: block;
+  padding: var(--space-3) 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.pp-rail-link .pp-kicker {
+  margin: 0 0 var(--space-1);
+}
+.pp-rail-head {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.pp-rail-link time {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+}
+@media (hover: hover) {
+  .pp-rail-link:hover .pp-rail-head {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.pp-rail-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 @media (min-width: 1100px) {
   .pp-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-columns: minmax(0, 1fr) var(--paper-rail);
     align-items: start;
-    gap: var(--space-8);
+    gap: var(--space-7);
   }
   .pp-toc {
     display: block;
@@ -6736,6 +6791,25 @@ main .is-paper h3.pp-side-title {
   /* 目次があるので、ページの下の同じリンクの列は出さない */
   .is-paper .md-jump-bottom {
     display: none;
+  }
+}
+/* 1280px 以上：左に最新記事の列を足して3列。最新記事がなく左の列が空でも、本文は真ん中・目次は右に置く */
+@media (min-width: 1280px) {
+  .pp-body {
+    grid-template-columns: var(--paper-rail) minmax(0, 1fr) var(--paper-rail);
+  }
+  .pp-rail {
+    display: block;
+    grid-column: 1;
+    position: sticky;
+    top: var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .pp-main {
+    grid-column: 2;
+  }
+  .pp-toc {
+    grid-column: 3;
   }
 }
 .pp-toc-inner {

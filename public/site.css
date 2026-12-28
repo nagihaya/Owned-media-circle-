@@ -36,7 +36,7 @@ main.shell {
   max-width: var(--layout-max);
 }
 /* Journal は左右に列があるので広く */
-main.shell:has(.is-paper) {
+main.shell:has(.page-media) {
   max-width: var(--layout-paper);
 }
 
@@ -5664,8 +5664,11 @@ main .section-title.md-title {
   font-size: var(--fs-sm);
 }
 .pa-back {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
   margin: var(--space-7) 0 0;
-  text-align: center;
 }
 @media (max-width: 600px) {
   .pa {
@@ -6441,6 +6444,48 @@ main .is-paper h3.pp-side-title {
 }
 .pp-nav a:hover {
   text-decoration: underline;
+}
+/* 記事ページ：Journal と同じ題字とメニューを小さめに */
+.pp-mast-sm .pp-title {
+  padding: var(--space-4) 0 var(--space-3);
+  font-size: clamp(28px, 4.4vw, 44px);
+}
+/* 記事ページの「Journal に戻る」（記事の上） */
+.pa-journal {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.pa-journal a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.pa-journal svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .pa-journal a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* 記事の見出しも Journal と同じ明朝 */
+.pa-paper .pa-title,
+.pa-paper .pa-body h2,
+.pa-paper .pa-body h3,
+.pa-paper .section-title {
+  font-family: var(--font-serif);
+}
+.pa-paper .pa-tags .card-type {
+  padding: 0;
+  background: none;
+  color: var(--paper-kicker);
+  font-weight: 700;
 }
 /* ヒーロー：空色の背景をやめ、白地に明朝の一文と、四角い検索欄 */
 /* 新聞風では、ヒーローも題字・記事と同じ幅にそろえる */

@@ -557,7 +557,7 @@
       ? projects
           .map(
             (p, i) =>
-              `<li class="member-admin-item"><div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}つ目</span><label>アイコン<select data-picon="${i}">${PROJECT_ICONS.map(([v, l]) => `<option value="${v}" ${p.icon === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><label>名前（必須・40文字まで）<input data-pname="${i}" maxlength="40" value="${h(p.name || "")}" placeholder="例：ビジネスコンテスト"></label><label>説明（120文字まで）<textarea data-ptext="${i}" maxlength="120" rows="3" placeholder="例：企画立案やピッチ練習を重ね、ビジネスコンテストに挑戦しています。">${h(p.text || "")}</textarea></label><label>リンク先（任意。記事なら /posts/記事番号 で写真も記事のものに。空欄ならビジコン・ポップアップ・勉強会は最新の活動記録へ）<input data-plink="${i}" maxlength="300" value="${h(p.linkUrl || "")}" placeholder="例：/posts/34"></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-pmove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-pmove="${i}" data-dir="1" ${i === projects.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-premove="${i}">削除</button></div></div></li>`,
+              `<li class="member-admin-item">${p.imageUrl ? `<img src="${h(p.imageUrl)}" alt="">` : '<span class="member-admin-noimg">写真なし</span>'}<div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}つ目</span><label>写真（JPEG/PNG/WebP・8MB以内。横長がおすすめ。なければ記事の写真かアイコン）<input type="file" accept="image/jpeg,image/png,image/webp" data-pphoto="${i}"></label>${p.imageUrl ? `<button class="btn small alt" type="button" data-pphotoclear="${i}">写真を外す</button>` : ""}<label>アイコン（写真がないとき）<select data-picon="${i}">${PROJECT_ICONS.map(([v, l]) => `<option value="${v}" ${p.icon === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><label>名前（必須・40文字まで）<input data-pname="${i}" maxlength="40" value="${h(p.name || "")}" placeholder="例：ビジネスコンテスト"></label><label>説明（120文字まで）<textarea data-ptext="${i}" maxlength="120" rows="3" placeholder="例：企画立案やピッチ練習を重ね、ビジネスコンテストに挑戦しています。">${h(p.text || "")}</textarea></label><label>リンク先（任意。記事なら /posts/記事番号 で写真も記事のものに。空欄ならビジコン・ポップアップ・勉強会は最新の活動記録へ）<input data-plink="${i}" maxlength="300" value="${h(p.linkUrl || "")}" placeholder="例：/posts/34"></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-pmove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-pmove="${i}" data-dir="1" ${i === projects.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-premove="${i}">削除</button></div></div></li>`,
           )
           .join("")
       : '<li class="gallery-admin-empty">活動はまだありません（About Us のカードは表示されません）。</li>';
@@ -579,7 +579,30 @@
       ])
         if (d[k] !== undefined) projects[Number(d[k])][f] = t.value;
     });
+  $("#projectList").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.pphoto === undefined || !t.files[0]) return;
+    const i = Number(t.dataset.pphoto);
+    action(
+      t,
+      async () => {
+        message("#projectsStatus", "写真をアップロード中…");
+        projects[i].imageUrl = await upload(t.files[0]);
+        renderProjects();
+        message(
+          "#projectsStatus",
+          "写真を追加しました。「保存」でホームに反映されます。",
+        );
+      },
+      "#projectsStatus",
+    );
+  });
   $("#projectList").addEventListener("click", (e) => {
+    const pc = e.target.closest("[data-pphotoclear]");
+    if (pc) {
+      projects[Number(pc.dataset.pphotoclear)].imageUrl = "";
+      return renderProjects();
+    }
     const mv = e.target.closest("[data-pmove]");
     if (mv) {
       const i = Number(mv.dataset.pmove),
@@ -597,7 +620,7 @@
   $("#addProject").addEventListener("click", () => {
     if (projects.length >= 8)
       return message("#projectsStatus", "活動は8つまでです。", true);
-    projects.push({ icon: "study", name: "", text: "", linkUrl: "" });
+    projects.push({ icon: "study", name: "", text: "", linkUrl: "", imageUrl: "" });
     renderProjects();
     document.querySelector(`[data-pname="${projects.length - 1}"]`)?.focus();
   });
@@ -610,6 +633,7 @@
           name: (p.name || "").trim(),
           text: (p.text || "").trim(),
           linkUrl: (p.linkUrl || "").trim(),
+          imageUrl: p.imageUrl || "",
         }));
         const n = list.findIndex((p) => !p.name);
         if (n >= 0) throw new Error(`${n + 1}つ目の名前を入れてください。`);

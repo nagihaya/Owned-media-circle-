@@ -473,6 +473,12 @@ admin.put("/projects", async (req, res) => {
                 .max(300)
                 .or(z.literal(""))
                 .default(""),
+              imageUrl: z
+                .string()
+                .regex(MEDIA_PATH)
+                .max(768)
+                .or(z.literal(""))
+                .default(""),
             })
             .strict(),
         )

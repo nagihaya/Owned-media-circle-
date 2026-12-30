@@ -115,7 +115,7 @@ export function cleanGallery(list) {
     .slice(0, 12)
     .map((p) => ({ url: p.url, alt: String(p.alt || "").slice(0, 80) }));
 }
-// About Us の活動（アイコン付きのカード）：アイコン・名前・説明・リンク（https か / から始まるサイト内のページ）
+// About Us の活動（アイコン付きのカード）：アイコン・名前・説明・リンク（https か / から始まるサイト内のページ）・写真
 export const PROJECT_LINK = /^(https:\/\/[^\s"'<>]+|\/(?!\/)[^\s"'<>]*)$/;
 export const PROJECT_ICONS = ["contest", "popup", "study", "media"];
 // 編集画面で一度も保存していないときの初期値（説明は運営規約・サイト内の既存の文言から）
@@ -148,6 +148,11 @@ export function cleanProjects(list) {
       linkUrl: PROJECT_LINK.test(String(p.linkUrl || ""))
         ? String(p.linkUrl).slice(0, 300)
         : "",
+      // カードの写真（編集画面でアップロードした画像のみ）。あれば記事の写真・アイコンより優先
+      imageUrl:
+        typeof p.imageUrl === "string" && GALLERY_PATH.test(p.imageUrl)
+          ? p.imageUrl
+          : "",
     }));
 }
 // 著者一覧：写真（保存済み画像のみ）・名前・所属・ひとこと・note（https のみ）

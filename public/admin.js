@@ -772,7 +772,7 @@
                       : a.classificationStatus === "failed"
                         ? "AI推定失敗"
                         : "推定待ち",
-              )}</td><td><span class="toggle ${a.visible ? "" : "off"}">${a.visible ? "公開" : "非表示"}</span>${a.source === "wp" ? "<br>WordPress" : ""}${a.featured ? "<br>注目の記事" : ""}${a.knowRank ? `<br>もっと知る ${h(a.knowRank)}番目` : ""}</td><td><button class="btn small alt" type="button" data-edit="${h(a.id)}">編集</button></td></tr>`,
+              )}</td><td><span class="toggle ${a.visible ? "" : "off"}">${a.visible ? "公開" : "非表示"}</span>${a.source === "wp" ? "<br>WordPress" : ""}${a.featured ? "<br>注目の記事" : ""}${a.knowRank ? `<br>もっと知る ${h(a.knowRank)}番目` : ""}</td><td><button class="btn small alt" type="button" data-edit="${h(a.id)}">編集</button> <button class="btn small danger" type="button" data-delete-article="${h(a.id)}">削除</button></td></tr>`,
           )
           .join("")
       : '<tr><td colspan="4">登録記事がありません。</td></tr>';
@@ -854,6 +854,26 @@
   $("#adminArticles").addEventListener("click", (e) => {
     const b = e.target.closest("[data-edit]");
     if (b) editArticle(articles.find((a) => a.id === b.dataset.edit));
+    // 削除：サイトと一覧から消す（元に戻せない）。WordPress の記事は次の取り込みでも出てこない
+    const d = e.target.closest("[data-delete-article]");
+    const target = d && articles.find((a) => a.id === d.dataset.deleteArticle);
+    if (
+      target &&
+      confirm(
+        `「${target.title}」を削除しますか？\nサイトと編集画面の一覧から消え、元に戻せません。` +
+          (target.source === "wp"
+            ? "\nWordPress 側の記事は残ります（次の取り込みでも出てきません）。"
+            : ""),
+      )
+    )
+      action(d, async () => {
+        await api(
+          "/api/admin/articles/" + encodeURIComponent(target.id),
+          { method: "DELETE" },
+        );
+        await loadArticles();
+        message("#globalStatus", "記事を削除しました。");
+      });
   });
   $("#cancelArticle").addEventListener("click", () =>
     $("#articleDialog").close(),

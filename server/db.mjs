@@ -334,7 +334,8 @@ export function mapArticle(a) {
   };
 }
 export async function articleList(filters = {}, admin = false) {
-  const parts = admin ? ["1=1"] : ["visible=1"];
+  // 編集画面で削除した記事（classification_status='deleted'）は、編集画面の一覧にも出さない
+  const parts = admin ? ["classification_status<>'deleted'"] : ["visible=1"];
   const args = [];
   if (filters.category === "interviews")
     parts.push("article_type='インタビュー'");

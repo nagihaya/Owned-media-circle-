@@ -712,6 +712,17 @@ admin.put("/articles/:id", async (req, res) => {
     throw e;
   }
 });
+// 記事の削除：サイトと編集画面の一覧から消す。行は「削除済み」の印として残す
+// （WordPress・note の取り込みは記事番号・URL で照合するので、行を消すと次の取り込みでまた出てくるため）
+admin.delete("/articles/:id", async (req, res) => {
+  const r = await query(
+    "UPDATE articles SET visible=0,featured=0,know_rank=NULL,manual_tags=1,classification_status='deleted',revision=revision+1 WHERE id=? AND classification_status<>'deleted'",
+    [String(req.params.id).slice(0, 36)],
+  );
+  if (!r.affectedRows)
+    return res.status(404).json({ error: "記事が見つかりません。" });
+  res.json({ ok: true });
+});
 admin.post("/rss/sync", async (req, res) => res.json(await syncRss()));
 admin.post("/rss/enrich", async (req, res) => res.json(await enrichPending()));
 admin.post("/import", async (req, res) => {

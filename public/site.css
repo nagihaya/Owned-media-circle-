@@ -6042,11 +6042,54 @@ main .section-title.md-title {
   background: var(--color-surface);
   overflow: hidden;
 }
-.ua-photo img {
+.ua-photo > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
+}
+/* メディアのカード：ノートPC（黒い枠の画面＋薄い本体）の中に Journal の画面 */
+.ua-laptop {
+  display: block;
+  width: 66%;
+  filter: drop-shadow(0 12px 20px var(--laptop-shadow));
+}
+.ua-laptop-screen {
+  display: block;
+  padding: 2.4% 2.4% 2.8%;
+  border-radius: 12px 12px 0 0;
+  background: var(--laptop-frame);
+}
+.ua-laptop-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 2px;
+}
+.ua-laptop-base {
+  position: relative;
+  display: block;
+  width: 116%;
+  height: 10px;
+  margin-left: -8%;
+  border-radius: 0 0 12px 12px;
+  background: var(--laptop-body);
+}
+/* 本体の手前の、開けるためのくぼみ */
+.ua-laptop-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16%;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: var(--laptop-frame);
+  opacity: 0.25;
+  transform: translateX(-50%);
 }
 .ua-icon {
   display: grid;
@@ -6102,7 +6145,7 @@ a.ua-card:focus-visible {
   outline-offset: -3px;
 }
 @media (hover: hover) {
-  a.ua-card:hover .ua-photo img {
+  a.ua-card:hover .ua-photo > img {
     transform: scale(1.04);
   }
   a.ua-card:hover .ua-arrow {

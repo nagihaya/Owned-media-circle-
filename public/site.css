@@ -5761,7 +5761,10 @@ a.ua-card:focus-visible {
   padding: 0 var(--gutter-end) 0 var(--gutter-start);
 }
 .jn-logo {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: 10px;
   color: var(--jn-navy);
   font-family: var(--font-brand);
   font-size: 22px;
@@ -5829,6 +5832,13 @@ a.ua-card:focus-visible {
     background: var(--color-ink-pressed);
   }
 }
+/* 題字の左のアイコン（編集画面で設定したロゴ。サイトのヘッダーと同じ） */
+.jn-logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
 /* スマホ：1段目に題字と検索、2段目にカテゴリを横スクロールで。「T-Biz について」はページの下の紹介に任せる */
 @media (max-width: 900px) {
   .jn-head-inner {
@@ -5839,6 +5849,10 @@ a.ua-card:focus-visible {
   .jn-logo {
     order: 1;
     font-size: 19px;
+  }
+  .jn-logo-icon {
+    width: 30px;
+    height: 30px;
   }
   .jn-tools {
     order: 2;

@@ -120,10 +120,30 @@ export const PROJECT_LINK = /^(https:\/\/[^\s"'<>]+|\/(?!\/)[^\s"'<>]*)$/;
 export const PROJECT_ICONS = ["contest", "popup", "study", "media"];
 // 編集画面で一度も保存していないときの初期値（説明は運営規約・サイト内の既存の文言から）
 export const DEFAULT_PROJECTS = [
-  { icon: "contest", name: "ビジネスコンテスト", text: "企画立案、プレゼンテーション作成、ピッチ練習を重ね、ビジネスコンテストに挑戦しています。", linkUrl: "" },
-  { icon: "popup", name: "ポップアップ", text: "学園祭などでポップアップ出店を企画・運営し、実際に商品を販売しています。", linkUrl: "" },
-  { icon: "study", name: "勉強会", text: "起業・経営に関する勉強会やワークショップを開催しています。", linkUrl: "" },
-  { icon: "media", name: "メディア", text: "企業の経営者・社員の方へのインタビューや、活動の報告を発信しています。", linkUrl: "/media" },
+  {
+    icon: "contest",
+    name: "ビジネスコンテスト",
+    text: "企画立案、プレゼンテーション作成、ピッチ練習を重ね、ビジネスコンテストに挑戦しています。",
+    linkUrl: "",
+  },
+  {
+    icon: "popup",
+    name: "ポップアップ",
+    text: "学園祭などでポップアップ出店を企画・運営し、実際に商品を販売しています。",
+    linkUrl: "",
+  },
+  {
+    icon: "study",
+    name: "勉強会",
+    text: "起業・経営に関する勉強会やワークショップを開催しています。",
+    linkUrl: "",
+  },
+  {
+    icon: "media",
+    name: "メディア",
+    text: "企業の経営者・社員の方へのインタビューや、活動の報告を発信しています。",
+    linkUrl: "/media",
+  },
 ];
 // アイコン未設定（旧「プロジェクト」で登録したもの）は、名前から選ぶ
 function guessIcon(name) {
@@ -140,9 +160,14 @@ export function cleanProjects(list) {
     .slice(0, 8)
     .map((p) => ({
       icon: PROJECT_ICONS.includes(p.icon) ? p.icon : guessIcon(p.name),
-      name: String(p.name || "").trim().slice(0, 40),
+      name: String(p.name || "")
+        .trim()
+        .slice(0, 40),
       // 旧形式は説明が2行（lead・text）。つなげて1つの説明にする
-      text: (p.icon ? String(p.text || "") : [p.lead, p.text].filter(Boolean).join(" "))
+      text: (p.icon
+        ? String(p.text || "")
+        : [p.lead, p.text].filter(Boolean).join(" ")
+      )
         .trim()
         .slice(0, 120),
       linkUrl: PROJECT_LINK.test(String(p.linkUrl || ""))
@@ -466,7 +491,11 @@ export async function homeData() {
   }
   // About Us の活動カード：リンク先が記事（/posts/番号）ならその記事、なければ活動の種類の最新記事を1件。
   // カードの写真とリンク先に使う（記事がなければアイコンのまま）
-  const kindOf = { contest: "ビジコン", popup: "ポップアップ", study: "通常活動" };
+  const kindOf = {
+    contest: "ビジコン",
+    popup: "ポップアップ",
+    study: "通常活動",
+  };
   const pub = publicSettings(s);
   pub.projects = await Promise.all(
     (pub.projects || []).map(async (p) => {
@@ -496,6 +525,16 @@ export async function homeData() {
     latest: latestRest,
     know,
   };
+}
+// Journal の「よく読まれている記事」：直近30日に記事ページが開かれた回数（daily_metrics の click。記事ページ・note へのリンクで数える）の多い順。
+// 開かれた記事がなければ空（新しい記事で埋めない）
+export async function popularArticles(days = 30, limit = 5) {
+  const rows = await query(
+    "SELECT a.* FROM articles a JOIN (SELECT target,SUM(count) AS v FROM daily_metrics WHERE kind='click' AND day>=DATE_SUB(UTC_DATE(),INTERVAL ? DAY) GROUP BY target) m ON m.target=a.id WHERE a.visible=1 AND (a.article_type IS NULL OR a.article_type<>'ニュース') ORDER BY m.v DESC,a.published_at DESC LIMIT " +
+      Math.max(1, Math.min(Math.floor(limit), 20)),
+    [Math.max(1, Math.min(Math.floor(days), 365))],
+  );
+  return rows.map(mapArticle);
 }
 export async function countEvent(kind, key) {
   await query(

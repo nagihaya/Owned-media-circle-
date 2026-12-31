@@ -3,10 +3,9 @@
 const a = article;
 const chip = a.type==='インタビュー'?a.industry:a.type==='活動記録'?a.activityKind:null;
 const listUrl = a.type==='インタビュー'?'/interviews':a.type==='ビジネス知識'?'/knowledge':a.type==='活動記録'?'/articles?type='+encodeURIComponent('活動記録'):'/articles'; %>
-<% /* 記事はすべて Journal のコンテンツなので、Journal（/media）と同じ新聞風の見た目にし、上に小さな題字とメニュー、上下に「Journal に戻る」を置く */
-const jn = settings.siteName + ' Journal'; const jnMenu = [['インタビュー','/media#md-iv'],['ビジネス知識','/media#md-kn'],['活動記録','/media#md-ev'],['メンバーブログ','/media#md-bl'],['記事検索','/articles'],['著者一覧','/authors']]; %>
-<main class="shell" id="main"><div class="is-paper pa-paper">
-<header class="pp-mast pp-mast-sm"><p class="pp-title"><a href="/media"><%= jn %></a></p><nav class="pp-nav" aria-label="<%= jn %> のメニュー"><ul><% for(const [label, href] of jnMenu){ %><li><a href="<%= href %>"><%= label %></a></li><% } %></ul></nav></header>
+<% /* 記事はすべて Journal のコンテンツなので、ヘッダーは Journal のもの（header.ejs）にし、記事の上下に「Journal に戻る」を置く */
+const jn = settings.siteName + ' Journal'; %>
+<main class="shell" id="main"><div>
 <article class="pa" aria-labelledby="pa-title">
 <p class="pa-journal"><a href="/media"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><%= jn %> に戻る</a></p>
 <nav class="pa-crumbs" aria-label="現在地"><ol><li><a href="/media"><%= jn %></a></li><li><a href="<%= listUrl %>"><%= a.type || '記事' %></a></li><li aria-current="page"><span><%= a.title %></span></li></ol></nav>
@@ -25,5 +24,5 @@ const paSns = [['Instagram', settings.instagramUrl], ['X', settings.xUrl], ['not
 </div>
 <p class="pa-back"><a class="more-btn" href="/media"><svg class="more-btn-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><%= jn %> に戻る</a><a class="more-btn" href="<%= listUrl %>"><%= a.type || '記事' %>の一覧へ<svg class="more-btn-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </article>
-<% if(related.length){ %><section class="section hl pa-related" aria-labelledby="pa-related-title"><div class="section-head"><h2 id="pa-related-title" class="section-title section-title-en"><span class="en">Related</span><span class="ja">関連記事</span></h2></div><div class="article-grid"><%- include('cards',{items:related}) %></div></section><% } %>
+<% if(related.length){ %><section class="section hl pa-related" aria-labelledby="pa-related-title"><div class="section-head"><h2 id="pa-related-title" class="section-title section-title-en"><span class="en">Related</span><span class="ja">関連記事</span></h2></div><div class="jn-grid"><% for(const r of related){ %><%- include('journal-card',{a:r}) %><% } %></div></section><% } %>
 </div></main><%- include('footer') %></body></html>

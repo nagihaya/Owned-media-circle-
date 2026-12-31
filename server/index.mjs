@@ -14,6 +14,7 @@ import {
   homeData,
   articleList,
   countEvent,
+  popularArticles,
   mapArticle,
 } from "./db.mjs";
 import { admin } from "./admin.mjs";
@@ -385,7 +386,8 @@ for (const [route, title] of Object.entries(names))
       : { settings: publicSettings(await settings()) };
     // オウンドメディアの「キーワードで絞り込む」：記事のある業界・活動の種類と、その記事数
     if (route === "/media") {
-      const [ind, act, typ] = await Promise.all([
+      // Journal：新着（ピックアップと重ならないよう多めに）・よく読まれている記事・業界研究のシリーズ
+      const [ind, act, typ, recent, popular, series] = await Promise.all([
         query(
           "SELECT industry AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type='インタビュー' AND industry IS NOT NULL GROUP BY industry",
         ),
@@ -395,7 +397,14 @@ for (const [route, title] of Object.entries(names))
         query(
           "SELECT article_type AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type IS NOT NULL GROUP BY article_type",
         ),
+        articleList({ excludeType: "ニュース" }),
+        popularArticles(),
+        articleList({ q: "業界研究", excludeType: "ニュース" }),
       ]);
+      data.recent = recent.items;
+      data.popular = popular;
+      data.series = series.items;
+      data.seriesTotal = series.total;
       const counts = (rows, order) =>
         order
           .map((name) => ({
@@ -405,7 +414,10 @@ for (const [route, title] of Object.entries(names))
           .filter((x) => x.n);
       data.tags = {
         // Journal には載せないニュースは除く
-        types: counts(typ, TYPES.filter((t) => t !== "ニュース")),
+        types: counts(
+          typ,
+          TYPES.filter((t) => t !== "ニュース"),
+        ),
         industries: counts(ind, INDUSTRIES),
         activityKinds: counts(act, ACTIVITY_KINDS),
       };

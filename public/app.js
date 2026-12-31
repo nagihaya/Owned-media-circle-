@@ -333,12 +333,12 @@ if (
 ) {
   const { animate, inView } = window.Motion;
   const targets = document.querySelectorAll(
-    "main .section-title, main .page-intro h1, .post-card",
+    "main .section-title, main .page-intro h1, .post-card, .jn-card",
   );
   targets.forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
     const siblings = el.parentElement ? [...el.parentElement.children] : [];
-    const delay = el.matches(".post-card")
+    const delay = el.matches(".post-card, .jn-card")
       ? (siblings.indexOf(el) % 3) * 0.08
       : 0;
     el.style.opacity = "0";
@@ -378,6 +378,20 @@ function syncTypeFields(form) {
     if (select) select.disabled = !on;
   }
 }
+// 記事の一覧のカード（views/journal-card.ejs と同じ形）：種類の色と日付の書き方
+const JN_KIND = {
+  インタビュー: "iv",
+  ビジネス知識: "kn",
+  活動記録: "ev",
+  メンバーブログ: "bl",
+};
+const jnDate = (d) =>
+  new Date(d).toLocaleDateString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
 if (search) {
   search
     .querySelector("[name=type]")
@@ -401,11 +415,7 @@ if (search) {
         ? result.items
             .map(
               (a) =>
-                `<article class="card post-card"><a class="post-card-link" href="${escapeHTML(a.href || "/go/" + a.id)}"${a.external === false ? "" : ' target="_blank" rel="noopener noreferrer"'}><div class="thumb">${a.imageUrl ? `<img src="${escapeHTML(a.imageUrl)}" alt="" loading="lazy" width="640" height="360">` : ""}</div><div class="card-body">${
-                  chipOf(a)
-                    ? `<div class="card-chips"><span class="chip chip-industry">${escapeHTML(chipOf(a))}</span></div>`
-                    : ""
-                }<h3>${escapeHTML(a.title)}</h3>${a.lead ? `<p class="card-lead">${escapeHTML(a.lead)}</p>` : ""}<div class="card-foot"><span class="card-meta">${a.type ? `<span class="card-type">${escapeHTML(a.type)}</span>` : ""}</span><span class="card-arrow" aria-hidden="true">→</span></div></div>${a.external === false ? "" : '<span class="sr-only">（noteで読む・新しいタブで開く）</span>'}</a></article>`,
+                `<article class="jn-card"><a class="jn-card-link" href="${escapeHTML(a.href || "/go/" + a.id)}"${a.external === false ? "" : ' target="_blank" rel="noopener noreferrer"'}><div class="jn-thumb">${a.imageUrl ? `<img src="${escapeHTML(a.imageUrl)}" alt="" loading="lazy" width="640" height="360">` : ""}</div><div class="jn-card-body">${a.type ? `<p class="jn-type jn-type-${JN_KIND[a.type] || "etc"}">${escapeHTML(a.type)}</p>` : ""}<h3 class="jn-card-title">${escapeHTML(a.title)}</h3><p class="jn-meta">${a.publishedAt ? `<time datetime="${escapeHTML(new Date(a.publishedAt).toISOString())}">${escapeHTML(jnDate(a.publishedAt))}</time>` : ""}${chipOf(a) ? `<span class="jn-chip">#${escapeHTML(chipOf(a))}</span>` : ""}</p></div>${a.external === false ? "" : '<span class="sr-only">（noteで読む・新しいタブで開く）</span>'}</a></article>`,
             )
             .join("")
         : '<div class="panel empty-state">条件に一致する記事がありません。</div>';
@@ -481,7 +491,10 @@ if (
         Boolean(e.target.closest?.(CURSOR_TARGETS)),
       );
       // 暗い背景（Join Our Circle）の上では白い丸にする
-      dot.classList.toggle("is-light", Boolean(e.target.closest?.(".join-band")));
+      dot.classList.toggle(
+        "is-light",
+        Boolean(e.target.closest?.(".join-band")),
+      );
       if (!frame) frame = requestAnimationFrame(step);
     },
     { passive: true },
@@ -492,14 +505,17 @@ if (
   addEventListener("blur", () => dot.classList.remove("is-on"));
 }
 // Join Our Circle：欄のどこを押しても see more と同じページへ（キーボードは see more のリンクで操作）
-document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) => {
-  if (e.target.closest("a")) return;
-  const band = e.currentTarget;
-  const href = band.dataset.href;
-  // サイトの外と新歓特設ページは別タブで開く
-  if (/^https:/.test(href) || href === "/shinkan") window.open(href, "_blank", "noopener");
-  else location.assign(href);
-});
+document
+  .querySelector(".join-band[data-href]")
+  ?.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const band = e.currentTarget;
+    const href = band.dataset.href;
+    // サイトの外と新歓特設ページは別タブで開く
+    if (/^https:/.test(href) || href === "/shinkan")
+      window.open(href, "_blank", "noopener");
+    else location.assign(href);
+  });
 // ページの先頭へ戻るボタン：少しスクロールすると右下に出る。まわりの線はページをどこまで読んだか
 {
   const btn = document.querySelector(".to-top");
@@ -515,12 +531,16 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
       ring.style.strokeDashoffset = String(100 - p * 100);
       btn.classList.toggle("is-shown", y > Math.min(480, innerHeight * 0.6));
     };
-    addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
+    addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
     addEventListener("resize", update);
     update();
     btn.addEventListener("click", (e) => {
@@ -528,100 +548,11 @@ document.querySelector(".join-band[data-href]")?.addEventListener("click", (e) =
       if (window.tbizLenis) window.tbizLenis.scrollTo(0, { duration: 1 });
       else scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
       // キーボードで押したとき（e.detail が 0）だけ、先頭のリンクへ移す
-      if (e.detail === 0) document.querySelector(".skip-link, header a")?.focus({ preventScroll: true });
+      if (e.detail === 0)
+        document
+          .querySelector(".skip-link, header a")
+          ?.focus({ preventScroll: true });
     });
-  }
-}
-
-// 注目の記事のスライドショー：下の丸（記事の数だけ）・6秒ごとの自動切り替え。
-// 指のスワイプやトラックパッドの横スクロールでも動く（横スクロール＋1枚ずつ止まる）。
-// 自動の切り替えは、丸を押す・スワイプする・キーボードで動かすなど自分で操作したら止める（止める手段の代わり）。
-// マウスを乗せている間・キーボードで中を選んでいる間・動きを減らす設定の端末でも自動で切り替えない。
-// 左右の矢印（オウンドメディアのページ）でも1枚ずつ動かす。ページに複数あってもそれぞれ動く
-for (const root of document.querySelectorAll(".fs")) {
-  const viewport = root?.querySelector(".fs-viewport");
-  const slides = root ? [...root.querySelectorAll(".fs-slide")] : [];
-  if (viewport && slides.length) {
-    const dots = [...root.querySelectorAll(".fs-dot")];
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let index = 0;
-    let stopped = still;
-    let hold = false;
-    let timer = 0;
-    let auto = false; // 自動の切り替えでスクロールしている間は true
-    // 記事の真ん中と、枠の真ん中との差（大きさを変えていても、見えている位置で比べる）
-    const offset = (s) => {
-      const v = viewport.getBoundingClientRect();
-      const r = s.getBoundingClientRect();
-      return r.left + r.width / 2 - (v.left + v.width / 2);
-    };
-    const current = () => {
-      let best = 0;
-      slides.forEach((s, i) => {
-        if (Math.abs(offset(s)) < Math.abs(offset(slides[best]))) best = i;
-      });
-      return best;
-    };
-    const mark = (i) => {
-      index = i;
-      dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
-      slides.forEach((s, k) => s.classList.toggle("is-current", k === i));
-    };
-    const go = (i) => {
-      const n = (i + slides.length) % slides.length;
-      viewport.scrollTo({ left: viewport.scrollLeft + offset(slides[n]), behavior: still ? "auto" : "smooth" });
-      mark(n);
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!stopped && !hold && !document.hidden && slides.length > 1)
-        timer = setTimeout(() => {
-          auto = true;
-          go(index + 1);
-        }, 6000);
-    };
-    const stop = () => {
-      stopped = true;
-      clearTimeout(timer);
-    };
-    let scrollEnd = 0;
-    viewport.addEventListener("scroll", () => {
-      clearTimeout(scrollEnd);
-      scrollEnd = setTimeout(() => {
-        if (!auto) stop(); // 自分でスワイプ・横スクロールした
-        auto = false;
-        mark(current());
-        schedule();
-      }, 120);
-    }, { passive: true });
-    root.addEventListener("click", (e) => {
-      const step = e.target.closest("[data-fs-step]");
-      const b = e.target.closest("[data-fs-go]");
-      if (!b && !step) return;
-      stop();
-      auto = true; // 丸・矢印で動かしたスクロールは、ここで止めているので数えない
-      go(step ? index + Number(step.dataset.fsStep) : Number(b.dataset.fsGo));
-    });
-    root.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") { hold = true; schedule(); }
-    });
-    root.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") { hold = false; schedule(); }
-    });
-    root.addEventListener("focusin", () => { hold = true; schedule(); });
-    root.addEventListener("focusout", (e) => {
-      if (!root.contains(e.relatedTarget)) { hold = false; schedule(); }
-    });
-    viewport.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        stop();
-        auto = true;
-        go(index + (e.key === "ArrowRight" ? 1 : -1));
-      }
-    });
-    document.addEventListener("visibilitychange", schedule);
-    schedule();
   }
 }
 
@@ -635,16 +566,22 @@ for (const root of document.querySelectorAll(".fs")) {
     const requestId =
       crypto.randomUUID?.() ||
       "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
-        (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16),
+        (
+          c ^
+          (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
+        ).toString(16),
       );
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       status.textContent = "";
       status.classList.remove("is-error");
       // 入力漏れは、最初の欄に移って知らせる
-      const bad = [...form.elements].find((el) => el.willValidate && !el.checkValidity());
+      const bad = [...form.elements].find(
+        (el) => el.willValidate && !el.checkValidity(),
+      );
       if (bad) {
-        status.textContent = "入力されていない、または形式が正しくない項目があります。";
+        status.textContent =
+          "入力されていない、または形式が正しくない項目があります。";
         status.classList.add("is-error");
         bad.focus();
         bad.reportValidity?.();
@@ -680,43 +617,5 @@ for (const root of document.querySelectorAll(".fs")) {
         button.removeAttribute("aria-busy");
       }
     });
-  }
-}
-
-// Journal の右の目次：いま読んでいる欄を太字にし（aria-current）、その欄を読み進めた割合を下の線の長さ（--p）で表す
-{
-  const toc = document.querySelector(".pp-toc");
-  const links = toc ? [...toc.querySelectorAll('.pp-toc-link[href^="#"]')] : [];
-  const secs = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
-  if (links.length && secs.every(Boolean)) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const line = innerHeight * 0.35;
-      let cur = -1;
-      secs.forEach((sec, i) => {
-        if (sec.getBoundingClientRect().top <= line) cur = i;
-      });
-      links.forEach((a, i) => {
-        if (i === cur) {
-          const r = secs[i].getBoundingClientRect();
-          const p = Math.min(1, Math.max(0, (line - r.top) / Math.max(1, r.height)));
-          a.setAttribute("aria-current", "true");
-          a.style.setProperty("--p", p.toFixed(3));
-        } else {
-          a.removeAttribute("aria-current");
-          a.style.setProperty("--p", i < cur ? "1" : "0");
-        }
-      });
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
-    update();
   }
 }

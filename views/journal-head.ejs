@@ -1,0 +1,11 @@
+<% /* ===== T-Biz Journal のヘッダー（/media・記事ページ・記事の一覧で、サイトのヘッダーの代わりに出す）：白い帯に、左に題字、カテゴリのメニュー、右に検索と「T-Biz について」。スマホではメニューを2段目に横スクロールで ===== */
+const jnName = settings.siteName + ' Journal';
+const jnQ = typeof query !== 'undefined' && query ? query : {};
+const jnNav = [
+  ['インタビュー', '/interviews', route === '/interviews'],
+  ['ビジネス知識', '/knowledge', route === '/knowledge'],
+  ['業界研究', '/articles?q=' + encodeURIComponent('業界研究'), route === '/articles' && jnQ.q === '業界研究'],
+  ['活動記録', '/articles?type=' + encodeURIComponent('活動記録'), route === '/articles' && jnQ.type === '活動記録'],
+  ['メンバーブログ', '/articles?type=' + encodeURIComponent('メンバーブログ'), route === '/articles' && jnQ.type === 'メンバーブログ'],
+]; %>
+<header class="jn-head"><div class="jn-head-inner"><a class="jn-logo" href="/media"<%- route==='/media'?' aria-current="page"':'' %>><%= jnName %></a><nav class="jn-nav" aria-label="<%= jnName %> のカテゴリ"><ul><% for(const [label, href, cur] of jnNav){ %><li><a href="<%= href %>"<%- cur?' aria-current="page"':'' %>><%= label %></a></li><% } %></ul></nav><div class="jn-tools"><a class="jn-search" href="/articles" aria-label="記事を検索"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></g></svg></a><a class="jn-about" href="/"><%= settings.siteName %> について</a></div></div></header>

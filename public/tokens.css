@@ -90,17 +90,14 @@
   --sk-cream: #fff4c4;
   --sk-line-green: #06c755; /* LINE のボタン（LINE の公式の緑） */
 
-  /* ---------- T-Biz Journal（/media）：爽やかな空色とミント ---------- */
-  --jn-accent: #1a8fd0; /* 検索ボタン・選んでいる印 */
-  --jn-accent-pressed: #1374ab; /* 押したとき */
-  --jn-bg-sky: #eaf6fd; /* ヒーローの背景（空色側） */
-  --jn-bg-mint: #ecf9f4; /* ヒーローの背景（ミント側） */
-  --jn-glow-sky: rgba(94, 190, 240, 0.35); /* 背景のぼんやりした光（空色） */
-  --jn-glow-mint: rgba(102, 214, 178, 0.3); /* 背景のぼんやりした光（ミント） */
-  --jn-catch-from: #1a8fd0; /* キャッチコピーの色（左） */
-  --jn-catch-to: #12a58a; /* キャッチコピーの色（右） */
-  --jn-field: #f1f4f7; /* 検索欄の地 */
-  --jn-side: #f4f9fc; /* 「はじめての方へ」の地 */
+  /* ---------- T-Biz Journal（/media・記事ページ・記事の一覧）：白地に濃紺。記事の種類は色付きの文字（白地でコントラスト4.5以上） ---------- */
+  --jn-navy: #0b1530; /* 題字・ピックアップの帯・Journal の紹介の面 */
+  --jn-link-hover: #15606f; /* メニュー・題字にマウスを乗せたとき */
+  --jn-lead-kicker: #9fd3df; /* 濃紺の帯の上の種類のラベル */
+  --jn-type-interview: #b4410c; /* インタビュー */
+  --jn-type-knowledge: #15606f; /* ビジネス知識 */
+  --jn-type-activity: #2747a8; /* 活動記録 */
+  --jn-type-blog: #a3195b; /* メンバーブログ */
   /* ホームのヒーロー（T-Biz のアイコンの地と同じ濃紺） */
   --hero-bg: #0a1124;
   /* サイトのヘッダー（ヒーローと同じ濃紺の帯に白い文字） */
@@ -129,13 +126,6 @@
   --font-ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
-  /* Journal の新聞風デザイン：見出しは明朝、英字の題字は古風な欧文の明朝 */
-  --font-serif:
-    "Libre Caslon Text", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho",
-    serif;
-  --paper-rule: #111111; /* 新聞風：太い罫線・題字 */
-  --paper-hair: #d6d6d6; /* 新聞風：記事と記事の間の細い罫線 */
-  --paper-kicker: #8a1538; /* 新聞風：見出しの上の小さな種類のラベル（白地でコントラスト約9） */
   --fs-xs: 12px;
   --fs-sm: 13px;
   --fs-md: 14px;
@@ -163,8 +153,7 @@
 
   /* ---------- レイアウト ---------- */
   --layout-max: 1040px; /* 本文の最大幅（中央にまとめる） */
-  --layout-paper: 1280px; /* Journal（新聞風）の最大幅：広い本文と右の目次 */
-  --paper-rail: 200px; /* Journal の右の目次の幅 */
+  --layout-journal: 1200px; /* Journal の最大幅：本文と右のサイドバー */
   --layout-narrow: 880px; /* さらに中央に寄せたい欄の最大幅（ホームの入口など） */
   --layout-compact: 760px; /* ホームの入口の欄など、さらに狭い幅 */
   --layout-reading: 720px; /* 記事本文の読みやすい行の長さ */

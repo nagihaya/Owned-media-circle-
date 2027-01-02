@@ -6059,7 +6059,9 @@ a.ua-card:focus-visible {
   font-weight: 700;
 }
 .jn-sec-en {
+  display: inline-block;
   margin-left: var(--space-3);
+  white-space: nowrap;
   color: var(--color-muted);
   font-size: var(--fs-xs);
   letter-spacing: 0.08em;

@@ -410,6 +410,7 @@ for (const [route, title] of Object.entries(names))
               href: "/articles?q=" + encodeURIComponent(x.keyword),
               total: r.total,
               latest: r.items[0] || null,
+              items: r.items.slice(0, 3),
             };
           }),
         ),

@@ -102,6 +102,7 @@ export async function settings() {
     googleForms: cleanForms(parseJson(rows[0].data).googleForms),
     // About Us の活動：未保存なら初期値（編集画面でも同じ内容を最初から編集できるように）
     projects: cleanProjects(parseJson(rows[0].data).projects),
+    series: cleanSeries(parseJson(rows[0].data).series),
     revision: rows[0].revision,
     rssUrl: rows[0].rssUrl,
     wpSite: rows[0].wpSite || "",
@@ -145,6 +146,39 @@ export const DEFAULT_PROJECTS = [
     linkUrl: "/media",
   },
 ];
+// Journal のシリーズ（例：業界研究）：キーワードがタイトルか冒頭文に入っている記事をまとめて、Journal に1枚のカードで出す。
+// 編集画面で一度も保存していないときの初期値
+export const DEFAULT_SERIES = [
+  {
+    name: "業界研究",
+    keyword: "業界研究",
+    text: "業界のしくみと職種を、大学生向けに1業界ずつ解説しています。",
+  },
+  {
+    name: "豆知識",
+    keyword: "豆知識",
+    text: "ビジネスの用語やフレームワークを、短く解説しています。",
+  },
+];
+export function cleanSeries(list) {
+  if (list === undefined) return DEFAULT_SERIES.map((x) => ({ ...x }));
+  return (Array.isArray(list) ? list : [])
+    .filter(
+      (x) =>
+        x &&
+        typeof x === "object" &&
+        String(x.name || "").trim() &&
+        String(x.keyword || "").trim(),
+    )
+    .slice(0, 8)
+    .map((x) => ({
+      name: String(x.name).trim().slice(0, 30),
+      keyword: String(x.keyword).trim().slice(0, 40),
+      text: String(x.text || "")
+        .trim()
+        .slice(0, 100),
+    }));
+}
 // アイコン未設定（旧「プロジェクト」で登録したもの）は、名前から選ぶ
 function guessIcon(name) {
   const n = String(name || "");
@@ -330,6 +364,7 @@ export function publicSettings(s) {
     shinkanMembers: cleanShinkanMembers(s.shinkanMembers),
     authors: cleanAuthors(s.authors),
     projects: cleanProjects(s.projects),
+    series: cleanSeries(s.series),
   };
 }
 export function mapArticle(a) {

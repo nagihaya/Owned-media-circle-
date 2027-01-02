@@ -1,5 +1,5 @@
 <% /* ===== T-Biz Journal（/media）：一般的なメディアサイトの形。
-   ピックアップ（大きな1本＋右に2本）→ 左に新着記事・カテゴリ別・業界研究シリーズ、その間に検索窓とタグ、右によく読まれている記事・Journal の紹介。
+   ピックアップ（大きな1本＋右に2本）→ 左に新着記事・カテゴリ別・シリーズ（編集画面の「シリーズ」）、その間に検索窓とタグ、右によく読まれている記事・Journal の紹介。
    同じ記事はページの中で1回だけ出す（先に出した記事は後の欄から除く）。記事のない欄は出さない ===== */
 const jnName = settings.siteName + ' Journal';
 const shown = new Set();
@@ -12,7 +12,7 @@ const cats = [
   { ja: '活動記録', en: 'ACTIVITY', href: '/articles?type=' + encodeURIComponent('活動記録'), items: take(data.activity, 3) },
   { ja: 'メンバーブログ', en: 'MEMBER BLOG', href: '/articles?type=' + encodeURIComponent('メンバーブログ'), items: take(data.blog, 3) },
 ].filter((c) => c.items.length);
-const series = (data.series || [])[0]; const seriesUrl = '/articles?q=' + encodeURIComponent('業界研究');
+const series = data.series || [];
 const popular = data.popular || [];
 const tg = data.tags || {};
 const words = [...new Set(String(settings.searchKeywords || '').split(/[\r\n,、，]+/).map((w) => w.trim().slice(0, 20)).filter(Boolean))].slice(0, 8);
@@ -30,7 +30,7 @@ const more = (label, href) => '<a class="jn-more" href="' + href + '">' + label 
 <div class="jn-body"><div class="jn-main">
 <% if(recent.length){ %><section class="jn-sec" aria-labelledby="jn-new-title"><div class="jn-sec-head"><h2 class="jn-sec-title" id="jn-new-title">新着記事<span class="jn-sec-en" lang="en">LATEST</span></h2><%- more('すべての記事', '/articles') %></div><div class="jn-grid"><% for(const a of recent){ %><%- include('journal-card', { a }) %><% } %></div></section><% } %>
 <% for(const c of cats){ %><section class="jn-sec" aria-labelledby="jn-<%= c.en.toLowerCase().replace(/ /g,'-') %>-title"><div class="jn-sec-head"><h2 class="jn-sec-title" id="jn-<%= c.en.toLowerCase().replace(/ /g,'-') %>-title"><%= c.ja %><span class="jn-sec-en" lang="en"><%= c.en %></span></h2><%- more('一覧を見る', c.href) %></div><div class="jn-grid"><% for(const a of c.items){ %><%- include('journal-card', { a }) %><% } %></div></section><% } %>
-<% if(series){ %><section class="jn-sec" aria-labelledby="jn-series-title"><div class="jn-sec-head"><h2 class="jn-sec-title" id="jn-series-title">業界研究シリーズ<span class="jn-sec-en" lang="en">SERIES</span></h2><%- more('シリーズを見る', seriesUrl) %></div><a class="jn-series" href="<%= seriesUrl %>"><span class="jn-series-img"><% if(series.imageUrl){ %><img src="<%= series.imageUrl %>" alt="" width="640" height="360" loading="lazy"><% } %></span><span class="jn-series-body"><span class="jn-series-lead">業界のしくみと職種を、大学生向けに1業界ずつ解説しています。</span><span class="jn-series-sub">最新：<%= series.title %>（全<%= data.seriesTotal %>本）</span></span></a></section><% } %>
+<% if(series.length){ %><section class="jn-sec" aria-labelledby="jn-series-title"><div class="jn-sec-head"><h2 class="jn-sec-title" id="jn-series-title">シリーズ<span class="jn-sec-en" lang="en">SERIES</span></h2></div><ul class="jn-series-list"><% for(const x of series){ %><li><a class="jn-series" href="<%= x.href %>"><span class="jn-series-img"><% if(x.latest&&x.latest.imageUrl){ %><img src="<%= x.latest.imageUrl %>" alt="" width="640" height="360" loading="lazy"><% } %></span><span class="jn-series-body"><span class="jn-series-name"><%= x.name %><span class="jn-series-n">全<%= x.total %>本</span></span><% if(x.text){ %><span class="jn-series-lead"><%= x.text %></span><% } %><% if(x.latest){ %><span class="jn-series-sub">最新：<%= x.latest.title %></span><% } %></span></a></li><% } %></ul></section><% } %>
 <% if(!lead){ %><div class="panel empty-state"><p>記事は準備中です。</p></div><% } %>
 </div>
 <aside class="jn-side" aria-label="<%= jnName %> のサイドバー">

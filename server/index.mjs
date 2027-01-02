@@ -386,7 +386,7 @@ for (const [route, title] of Object.entries(names))
       : { settings: publicSettings(await settings()) };
     // オウンドメディアの「キーワードで絞り込む」：記事のある業界・活動の種類と、その記事数
     if (route === "/media") {
-      // Journal：新着（ピックアップと重ならないよう多めに）・よく読まれている記事・業界研究のシリーズ
+      // Journal：新着（ピックアップと重ならないよう多めに）・よく読まれている記事・シリーズ（編集画面の「シリーズ」。記事のあるものだけ）
       const [ind, act, typ, recent, popular, series] = await Promise.all([
         query(
           "SELECT industry AS name,COUNT(*) AS n FROM articles WHERE visible=1 AND article_type='インタビュー' AND industry IS NOT NULL GROUP BY industry",
@@ -399,12 +399,24 @@ for (const [route, title] of Object.entries(names))
         ),
         articleList({ excludeType: "ニュース" }),
         popularArticles(),
-        articleList({ q: "業界研究", excludeType: "ニュース" }),
+        Promise.all(
+          (data.settings.series || []).map(async (x) => {
+            const r = await articleList({
+              q: x.keyword,
+              excludeType: "ニュース",
+            });
+            return {
+              ...x,
+              href: "/articles?q=" + encodeURIComponent(x.keyword),
+              total: r.total,
+              latest: r.items[0] || null,
+            };
+          }),
+        ),
       ]);
       data.recent = recent.items;
       data.popular = popular;
-      data.series = series.items;
-      data.seriesTotal = series.total;
+      data.series = series.filter((x) => x.total > 0);
       const counts = (rows, order) =>
         order
           .map((name) => ({

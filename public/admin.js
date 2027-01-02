@@ -564,7 +564,9 @@
   }
   async function loadProjects() {
     const s = await api("/api/admin/settings");
-    projects = Array.isArray(s.projects) ? s.projects.map((p) => ({ ...p })) : [];
+    projects = Array.isArray(s.projects)
+      ? s.projects.map((p) => ({ ...p }))
+      : [];
     renderProjects();
   }
   for (const ev of ["input", "change"])
@@ -620,7 +622,13 @@
   $("#addProject").addEventListener("click", () => {
     if (projects.length >= 8)
       return message("#projectsStatus", "活動は8つまでです。", true);
-    projects.push({ icon: "study", name: "", text: "", linkUrl: "", imageUrl: "" });
+    projects.push({
+      icon: "study",
+      name: "",
+      text: "",
+      linkUrl: "",
+      imageUrl: "",
+    });
     renderProjects();
     document.querySelector(`[data-pname="${projects.length - 1}"]`)?.focus();
   });
@@ -638,8 +646,7 @@
         const n = list.findIndex((p) => !p.name);
         if (n >= 0) throw new Error(`${n + 1}つ目の名前を入れてください。`);
         const bad = list.findIndex(
-          (p) =>
-            p.linkUrl && !/^(https:\/\/\S+|\/(?!\/)\S*)$/.test(p.linkUrl),
+          (p) => p.linkUrl && !/^(https:\/\/\S+|\/(?!\/)\S*)$/.test(p.linkUrl),
         );
         if (bad >= 0)
           throw new Error(
@@ -659,6 +666,80 @@
     ),
   );
   loadProjects().catch((e) => message("#projectsStatus", e.message, true));
+  // ===== Journal のシリーズ：名前・キーワード（タイトルか冒頭文に入っている記事をまとめる）・説明 =====
+  let series = [];
+  function renderSeries() {
+    $("#seriesList").innerHTML = series.length
+      ? series
+          .map(
+            (x, i) =>
+              `<li class="member-admin-item"><div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}つ目</span><label>名前（必須・30文字まで）<input data-sname="${i}" maxlength="30" value="${h(x.name || "")}" placeholder="例：業界研究"></label><label>キーワード（必須・40文字まで。タイトルか冒頭文にこの言葉が入った記事をまとめます）<input data-skey="${i}" maxlength="40" value="${h(x.keyword || "")}" placeholder="例：業界研究"></label><label>説明（100文字まで）<textarea data-stext="${i}" maxlength="100" rows="2" placeholder="例：業界のしくみと職種を、大学生向けに1業界ずつ解説しています。">${h(x.text || "")}</textarea></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-smove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-smove="${i}" data-dir="1" ${i === series.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-sremove="${i}">削除</button></div></div></li>`,
+          )
+          .join("")
+      : '<li class="gallery-admin-empty">シリーズはまだありません（Journal のシリーズ欄は表示されません）。</li>';
+  }
+  async function loadSeries() {
+    const s = await api("/api/admin/settings");
+    series = Array.isArray(s.series) ? s.series.map((x) => ({ ...x })) : [];
+    renderSeries();
+  }
+  $("#seriesList").addEventListener("input", (e) => {
+    const d = e.target.dataset;
+    for (const [k, f] of [
+      ["sname", "name"],
+      ["skey", "keyword"],
+      ["stext", "text"],
+    ])
+      if (d[k] !== undefined) series[Number(d[k])][f] = e.target.value;
+  });
+  $("#seriesList").addEventListener("click", (e) => {
+    const mv = e.target.closest("[data-smove]");
+    if (mv) {
+      const i = Number(mv.dataset.smove),
+        j = i + Number(mv.dataset.dir);
+      if (j < 0 || j >= series.length) return;
+      [series[i], series[j]] = [series[j], series[i]];
+      return renderSeries();
+    }
+    const rm = e.target.closest("[data-sremove]");
+    if (rm) {
+      series.splice(Number(rm.dataset.sremove), 1);
+      renderSeries();
+    }
+  });
+  $("#addSeries").addEventListener("click", () => {
+    if (series.length >= 8)
+      return message("#seriesStatus", "シリーズは8つまでです。", true);
+    series.push({ name: "", keyword: "", text: "" });
+    renderSeries();
+    document.querySelector(`[data-sname="${series.length - 1}"]`)?.focus();
+  });
+  $("#saveSeries").addEventListener("click", (e) =>
+    action(
+      e.currentTarget,
+      async () => {
+        const list = series.map((x) => ({
+          name: (x.name || "").trim(),
+          keyword: (x.keyword || "").trim(),
+          text: (x.text || "").trim(),
+        }));
+        const n = list.findIndex((x) => !x.name || !x.keyword);
+        if (n >= 0)
+          throw new Error(`${n + 1}つ目の名前とキーワードを入れてください。`);
+        await api("/api/admin/series", {
+          method: "PUT",
+          body: { series: list },
+        });
+        await loadSettings();
+        message(
+          "#seriesStatus",
+          "保存しました。Journal の再読み込みで確認できます。",
+        );
+      },
+      "#seriesStatus",
+    ),
+  );
+  loadSeries().catch((e) => message("#seriesStatus", e.message, true));
   // ===== 著者一覧：写真・名前・所属・ひとこと・note のリンク =====
   let authors = [];
   function renderAuthors() {
@@ -891,10 +972,9 @@
       )
     )
       action(d, async () => {
-        await api(
-          "/api/admin/articles/" + encodeURIComponent(target.id),
-          { method: "DELETE" },
-        );
+        await api("/api/admin/articles/" + encodeURIComponent(target.id), {
+          method: "DELETE",
+        });
         await loadArticles();
         message("#globalStatus", "記事を削除しました。");
       });
@@ -1296,7 +1376,13 @@
   async function loadContacts() {
     if (!$("#contactList")) return;
     const r = await api("/api/admin/mail");
-    const label = { pending: "未送信", sending: "送信中", sent: "送信済み", failed: "失敗", unknown: "不明" };
+    const label = {
+      pending: "未送信",
+      sending: "送信中",
+      sent: "送信済み",
+      failed: "失敗",
+      unknown: "不明",
+    };
     $("#contactsStatus").textContent = r.ready
       ? `${r.contacts.length}件`
       : `${r.contacts.length}件。メールの送信設定が Render にないため、メールは送られていません。`;

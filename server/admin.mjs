@@ -455,6 +455,38 @@ admin.put("/shinkan-members", async (req, res) => {
     });
   res.json({ ok: true });
 });
+// Journal のシリーズ（8件まで、並び順どおり）。キーワードに当てはまる記事があるシリーズだけ Journal に出す
+admin.put("/series", async (req, res) => {
+  const { series } = z
+    .object({
+      series: z
+        .array(
+          z
+            .object({
+              name: z.string().trim().min(1).max(30),
+              keyword: z.string().trim().min(1).max(40),
+              text: z.string().trim().max(100).default(""),
+            })
+            .strict(),
+        )
+        .max(8),
+    })
+    .strict()
+    .parse(req.body);
+  const [row] = await query(
+    "SELECT data,revision FROM site_settings WHERE id=1",
+  );
+  const data = typeof row.data === "string" ? JSON.parse(row.data) : row.data;
+  const r = await query(
+    "UPDATE site_settings SET data=?,revision=revision+1 WHERE id=1 AND revision=?",
+    [JSON.stringify({ ...data, series }), row.revision],
+  );
+  if (!r.affectedRows)
+    return res.status(409).json({
+      error: "別の編集者が同時に更新しました。もう一度保存してください。",
+    });
+  res.json({ ok: true });
+});
 // About Us の活動（8件まで、並び順どおり）。ホームの About Us にアイコン付きのカードで出す
 admin.put("/projects", async (req, res) => {
   const { projects } = z

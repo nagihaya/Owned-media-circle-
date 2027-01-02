@@ -5936,35 +5936,33 @@ a.ua-card:focus-visible {
   border-top: 1px solid var(--color-line);
 }
 
-/* ピックアップと記事の間：検索窓（中央）と、その下に並ぶタグ。薄い灰色の面で区切る */
+/* ピックアップと記事の間：左寄せで、見出し → 帯の幅いっぱいの大きな検索窓 → その下に並ぶタグ。薄い灰色の面で区切る */
 .jn-find {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-4);
   margin-bottom: var(--space-8);
-  padding: var(--space-6) var(--space-5);
+  padding: var(--space-6) 40px 28px;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
 .jn-find-title {
   margin: 0;
-  font-size: var(--fs-xl);
+  font-size: 22px;
   font-weight: 700;
 }
 .jn-find-form {
   display: flex;
-  gap: var(--space-2);
-  width: 100%;
-  max-width: 640px;
+  gap: var(--space-3);
 }
 .jn-find-field {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-width: 0;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   background: var(--color-paper);
@@ -5977,29 +5975,29 @@ a.ua-card:focus-visible {
 }
 .jn-find-field svg {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   color: var(--color-muted);
 }
 .jn-find-field input {
   flex: 1;
   min-width: 0;
-  height: 48px;
+  height: 60px;
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: var(--fs-base);
+  font-size: var(--fs-xl);
   outline: none; /* 枠は .jn-find-field:focus-within に出す */
 }
 .jn-find-btn {
   flex: none;
-  padding: 0 var(--space-5);
+  padding: 0 40px;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--jn-navy);
   color: var(--color-paper);
   font: inherit;
-  font-size: var(--fs-md);
+  font-size: var(--fs-lg);
   font-weight: 700;
   cursor: pointer;
 }
@@ -6009,12 +6007,31 @@ a.ua-card:focus-visible {
   }
 }
 .jn-find-tags {
-  justify-content: center;
-  max-width: 760px;
   margin: 0;
 }
 .jn-find-tags a {
   background: var(--color-paper);
+}
+
+/* スマホ：余白と検索窓を少し小さく */
+@media (max-width: 640px) {
+  .jn-find {
+    padding: var(--space-5) var(--space-4);
+  }
+  .jn-find-title {
+    font-size: var(--fs-xl);
+  }
+  .jn-find-field {
+    padding: 0 var(--space-4);
+  }
+  .jn-find-field input {
+    height: 48px;
+    font-size: var(--fs-base);
+  }
+  .jn-find-btn {
+    padding: 0 var(--space-5);
+    font-size: var(--fs-md);
+  }
 }
 
 /* 本文（左）とサイドバー（右） */

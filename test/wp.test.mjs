@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import {
   sanitizeBody,
   classifyTerms,
+  termsText,
   decodeEntities,
   textOf,
   normalizeWpSite,
   wpErrorMessage,
 } from "../server/wp.mjs";
 import { wpArticleSchema } from "../server/validation.mjs";
-import { mapArticle } from "../server/db.mjs";
+import { mapArticle, cleanSeries, DEFAULT_SERIES } from "../server/db.mjs";
 
 test("WordPress body keeps structure but drops scripts, styles and unsafe links", () => {
   const html = sanitizeBody(
@@ -187,4 +188,23 @@ test("WordPress OAuth URL and code exchange", async () => {
   );
   delete process.env.TBIZ_WP_CLIENT_ID;
   delete process.env.TBIZ_WP_CLIENT_SECRET;
+});
+
+test("WordPress terms are stored one per line for exact series matching", () => {
+  assert.equal(
+    termsText(["ビジネス知識", " 業界分析 ", "", "業界分析"]),
+    "\nビジネス知識\n業界分析\n",
+  );
+  assert.equal(termsText([]), "\n\n");
+});
+test("series settings keep only named series with a tag", () => {
+  assert.deepEqual(cleanSeries(undefined), DEFAULT_SERIES);
+  assert.deepEqual(
+    cleanSeries([
+      { name: "業界研究", keyword: "業界分析", text: "説明" },
+      { name: "タグなし", tag: " " },
+      { name: "", tag: "豆知識" },
+    ]),
+    [{ name: "業界研究", tag: "業界分析", text: "説明" }],
+  );
 });

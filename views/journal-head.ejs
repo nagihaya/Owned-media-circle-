@@ -1,10 +1,11 @@
 <% /* ===== T-Biz Journal のヘッダー（/media・記事ページ・記事の一覧で、サイトのヘッダーの代わりに出す）：白い帯に、左にアイコンと題字、カテゴリのメニュー、右に検索と「T-Biz について」。スマホではメニューを2段目に横スクロールで ===== */
 const jnName = settings.siteName + ' Journal';
 const jnQ = typeof query !== 'undefined' && query ? query : {};
+const jnIndustry = (settings.series || []).find((x) => x.name === '業界研究'); /* 編集画面「シリーズ」の業界研究（なければメニューに出さない） */
 const jnNav = [
   ['インタビュー', '/interviews', route === '/interviews'],
   ['ビジネス知識', '/knowledge', route === '/knowledge'],
-  ['業界研究', '/articles?q=' + encodeURIComponent('業界研究'), route === '/articles' && jnQ.q === '業界研究'],
+  ...(jnIndustry ? [['業界研究', '/articles?term=' + encodeURIComponent(jnIndustry.tag), route === '/articles' && jnQ.term === jnIndustry.tag]] : []),
   ['活動記録', '/articles?type=' + encodeURIComponent('活動記録'), route === '/articles' && jnQ.type === '活動記録'],
   ['メンバーブログ', '/articles?type=' + encodeURIComponent('メンバーブログ'), route === '/articles' && jnQ.type === 'メンバーブログ'],
 ]; %>

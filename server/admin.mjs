@@ -455,7 +455,7 @@ admin.put("/shinkan-members", async (req, res) => {
     });
   res.json({ ok: true });
 });
-// Journal のシリーズ（8件まで、並び順どおり）。キーワードに当てはまる記事があるシリーズだけ Journal に出す
+// Journal のシリーズ（8件まで、並び順どおり）。WordPress でそのタグ（またはカテゴリー）を付けた記事があるシリーズだけ Journal に出す
 admin.put("/series", async (req, res) => {
   const { series } = z
     .object({
@@ -464,7 +464,7 @@ admin.put("/series", async (req, res) => {
           z
             .object({
               name: z.string().trim().min(1).max(30),
-              keyword: z.string().trim().min(1).max(40),
+              tag: z.string().trim().min(1).max(60),
               text: z.string().trim().max(100).default(""),
             })
             .strict(),

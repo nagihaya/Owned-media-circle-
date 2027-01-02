@@ -211,6 +211,17 @@ async function localizeBody(html, store) {
   return out;
 }
 
+// カテゴリー・タグの名前を、改行区切り（前後にも改行）の1つの文字列に（記事の wp_terms。名前の完全一致で探す）
+export function termsText(names) {
+  const list = [
+    ...new Set(
+      names
+        .map((n) => String(n).replace(/\s+/g, " ").trim().slice(0, 60))
+        .filter(Boolean),
+    ),
+  ].slice(0, 40);
+  return "\n" + list.join("\n") + "\n";
+}
 // ===== 分類 =====
 // WordPress のカテゴリ・タグの名前が、このサイトの記事タイプ・業界・コンテンツと同じなら、その分類にする
 export function classifyTerms(names) {
@@ -381,11 +392,13 @@ async function savePost(p, site, existing, store) {
     ...Object.values(p.tags || {}),
   ].map((t) => t?.name || "");
   const tags = classifyTerms(terms);
+  // カテゴリー・タグの名前をそのまま残す（Journal のシリーズの振り分けに使う）。改行区切りで前後にも改行を付け、名前の完全一致で探せるように
+  const termText = termsText(terms);
   const status = tags.type ? "wp" : "pending";
   const link = `https://${site}/?p=${wpId}`;
   if (existing) {
     await query(
-      "UPDATE articles SET note_url=?,title=?,intro_text=?,body_html=?,image_url=IF(image_status='manual',image_url,?),source_image_url=?,image_status=IF(image_status='manual',image_status,?),published_at=?,modified_at=?,author_name=?," +
+      "UPDATE articles SET note_url=?,title=?,intro_text=?,body_html=?,image_url=IF(image_status='manual',image_url,?),source_image_url=?,image_status=IF(image_status='manual',image_status,?),published_at=?,modified_at=?,author_name=?,wp_terms=?," +
         "article_type=IF(manual_tags=1,article_type,?),industry=IF(manual_tags=1,industry,?),activity_kind=IF(manual_tags=1,activity_kind,?),news_kind=IF(manual_tags=1,news_kind,?),classification_status=IF(manual_tags=1,classification_status,?),revision=revision+1 WHERE id=?",
       [
         link,
@@ -398,6 +411,7 @@ async function savePost(p, site, existing, store) {
         date,
         modified,
         author,
+        termText,
         tags.type,
         tags.industry,
         tags.activityKind,
@@ -409,7 +423,7 @@ async function savePost(p, site, existing, store) {
     return "updated";
   }
   await query(
-    "INSERT INTO articles (id,source,wp_id,note_url,title,intro_text,body_html,image_url,source_image_url,image_status,published_at,modified_at,author_name,article_type,industry,activity_kind,news_kind,visible,manual_tags,classification_status) VALUES (?,'wp',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,0,?)",
+    "INSERT INTO articles (id,source,wp_id,note_url,title,intro_text,body_html,image_url,source_image_url,image_status,published_at,modified_at,author_name,wp_terms,article_type,industry,activity_kind,news_kind,visible,manual_tags,classification_status) VALUES (?,'wp',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,0,?)",
     [
       randomUUID(),
       wpId,
@@ -423,6 +437,7 @@ async function savePost(p, site, existing, store) {
       date,
       modified,
       author,
+      termText,
       tags.type,
       tags.industry,
       tags.activityKind,
@@ -464,11 +479,17 @@ export async function syncWordPress({
     }
     const complete = listed.size >= found;
     const rows = await query(
-      "SELECT id,wp_id,modified_at,visible FROM articles WHERE source='wp'",
+      "SELECT id,wp_id,modified_at,visible,wp_terms IS NULL AS no_terms FROM articles WHERE source='wp'",
     );
     const byWp = new Map(rows.map((r) => [Number(r.wp_id), r]));
     const todo = [...listed]
-      .filter(([id, m]) => !byWp.has(id) || iso(byWp.get(id).modified_at) !== m)
+      // カテゴリー・タグの名前をまだ取り込んでいない記事（wp_terms を足す前の記事）も、1回だけ取り直す
+      .filter(
+        ([id, m]) =>
+          !byWp.has(id) ||
+          iso(byWp.get(id).modified_at) !== m ||
+          Number(byWp.get(id).no_terms) === 1,
+      )
       .map(([id]) => id);
     let inserted = 0,
       updated = 0,

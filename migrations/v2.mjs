@@ -490,3 +490,21 @@ export async function migrateV26() {
     }
   await query("INSERT IGNORE INTO schema_migrations (version) VALUES (26)");
 }
+// WordPress のカテゴリー・タグの名前（改行区切り・前後にも改行）。Journal のシリーズをタグで分けるのに使う。NULL はまだ取り込んでいない
+export async function migrateV27() {
+  if (
+    (await query("SELECT version FROM schema_migrations WHERE version=27"))
+      .length
+  )
+    return;
+  const cols = await query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='articles' AND COLUMN_NAME='wp_terms'",
+  );
+  if (!cols.length)
+    try {
+      await query("ALTER TABLE articles ADD COLUMN wp_terms TEXT NULL");
+    } catch (e) {
+      if (e.code !== "ER_DUP_FIELDNAME") throw e;
+    }
+  await query("INSERT IGNORE INTO schema_migrations (version) VALUES (27)");
+}

@@ -402,12 +402,12 @@ for (const [route, title] of Object.entries(names))
         Promise.all(
           (data.settings.series || []).map(async (x) => {
             const r = await articleList({
-              q: x.keyword,
+              term: x.tag,
               excludeType: "ニュース",
             });
             return {
               ...x,
-              href: "/articles?q=" + encodeURIComponent(x.keyword),
+              href: "/articles?term=" + encodeURIComponent(x.tag),
               total: r.total,
               latest: r.items[0] || null,
               items: r.items.slice(0, 3),

@@ -146,38 +146,39 @@ export const DEFAULT_PROJECTS = [
     linkUrl: "/media",
   },
 ];
-// Journal のシリーズ（例：業界研究）：キーワードがタイトルか冒頭文に入っている記事をまとめて、Journal に1枚のカードで出す。
-// 編集画面で一度も保存していないときの初期値
+// Journal のシリーズ（例：業界研究）：WordPress でそのタグ（またはカテゴリー）を付けた記事をまとめて、Journal に出す。
+// 編集画面で一度も保存していないときの初期値（WordPress のカテゴリー「業界分析」「豆知識」）
 export const DEFAULT_SERIES = [
   {
     name: "業界研究",
-    keyword: "業界研究",
+    tag: "業界分析",
     text: "業界のしくみと職種を、大学生向けに1業界ずつ解説しています。",
   },
   {
     name: "豆知識",
-    keyword: "豆知識",
+    tag: "豆知識",
     text: "ビジネスの用語やフレームワークを、短く解説しています。",
   },
 ];
 export function cleanSeries(list) {
   if (list === undefined) return DEFAULT_SERIES.map((x) => ({ ...x }));
   return (Array.isArray(list) ? list : [])
-    .filter(
-      (x) =>
-        x &&
-        typeof x === "object" &&
-        String(x.name || "").trim() &&
-        String(x.keyword || "").trim(),
-    )
-    .slice(0, 8)
+    .filter((x) => x && typeof x === "object")
     .map((x) => ({
-      name: String(x.name).trim().slice(0, 30),
-      keyword: String(x.keyword).trim().slice(0, 40),
+      name: String(x.name || "")
+        .trim()
+        .slice(0, 30),
+      // 前の形（キーワード）で保存したものは、その言葉をタグとして使う
+      tag: String(x.tag || x.keyword || "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 60),
       text: String(x.text || "")
         .trim()
         .slice(0, 100),
-    }));
+    }))
+    .filter((x) => x.name && x.tag)
+    .slice(0, 8);
 }
 // アイコン未設定（旧「プロジェクト」で登録したもの）は、名前から選ぶ
 function guessIcon(name) {
@@ -436,6 +437,15 @@ export async function articleList(filters = {}, admin = false) {
     parts.push(
       "(article_type IS NULL OR (article_type='インタビュー' AND industry IS NULL) OR (article_type='活動記録' AND activity_kind IS NULL))",
     );
+  }
+  // Journal のシリーズ：WordPress のタグ・カテゴリーの名前が完全に一致する記事
+  const term = String(filters.term || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+  if (term) {
+    parts.push("INSTR(wp_terms,?)>0");
+    args.push("\n" + term + "\n");
   }
   const q = String(filters.q || "")
     .trim()

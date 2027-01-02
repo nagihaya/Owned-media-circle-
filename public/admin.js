@@ -666,14 +666,14 @@
     ),
   );
   loadProjects().catch((e) => message("#projectsStatus", e.message, true));
-  // ===== Journal のシリーズ：名前・キーワード（タイトルか冒頭文に入っている記事をまとめる）・説明 =====
+  // ===== Journal のシリーズ：名前・タグ（WordPress でこのタグかカテゴリーを付けた記事をまとめる）・説明 =====
   let series = [];
   function renderSeries() {
     $("#seriesList").innerHTML = series.length
       ? series
           .map(
             (x, i) =>
-              `<li class="member-admin-item"><div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}つ目</span><label>名前（必須・30文字まで）<input data-sname="${i}" maxlength="30" value="${h(x.name || "")}" placeholder="例：業界研究"></label><label>キーワード（必須・40文字まで。タイトルか冒頭文にこの言葉が入った記事をまとめます）<input data-skey="${i}" maxlength="40" value="${h(x.keyword || "")}" placeholder="例：業界研究"></label><label>説明（100文字まで）<textarea data-stext="${i}" maxlength="100" rows="2" placeholder="例：業界のしくみと職種を、大学生向けに1業界ずつ解説しています。">${h(x.text || "")}</textarea></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-smove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-smove="${i}" data-dir="1" ${i === series.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-sremove="${i}">削除</button></div></div></li>`,
+              `<li class="member-admin-item"><div class="gallery-admin-fields"><span class="gallery-admin-no">${i + 1}つ目</span><label>名前（必須・30文字まで）<input data-sname="${i}" maxlength="30" value="${h(x.name || "")}" placeholder="例：業界研究"></label><label>タグ（必須・60文字まで。WordPress の記事に付けるタグかカテゴリーの名前と、まったく同じに）<input data-stag="${i}" maxlength="60" value="${h(x.tag || "")}" placeholder="例：業界分析"></label><label>説明（100文字まで）<textarea data-stext="${i}" maxlength="100" rows="2" placeholder="例：業界のしくみと職種を、大学生向けに1業界ずつ解説しています。">${h(x.text || "")}</textarea></label><div class="gallery-admin-buttons"><button class="btn small alt" type="button" data-smove="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑ 前へ</button><button class="btn small alt" type="button" data-smove="${i}" data-dir="1" ${i === series.length - 1 ? "disabled" : ""}>↓ 後ろへ</button><button class="btn small danger" type="button" data-sremove="${i}">削除</button></div></div></li>`,
           )
           .join("")
       : '<li class="gallery-admin-empty">シリーズはまだありません（Journal のシリーズ欄は表示されません）。</li>';
@@ -687,7 +687,7 @@
     const d = e.target.dataset;
     for (const [k, f] of [
       ["sname", "name"],
-      ["skey", "keyword"],
+      ["stag", "tag"],
       ["stext", "text"],
     ])
       if (d[k] !== undefined) series[Number(d[k])][f] = e.target.value;
@@ -710,7 +710,7 @@
   $("#addSeries").addEventListener("click", () => {
     if (series.length >= 8)
       return message("#seriesStatus", "シリーズは8つまでです。", true);
-    series.push({ name: "", keyword: "", text: "" });
+    series.push({ name: "", tag: "", text: "" });
     renderSeries();
     document.querySelector(`[data-sname="${series.length - 1}"]`)?.focus();
   });
@@ -720,12 +720,12 @@
       async () => {
         const list = series.map((x) => ({
           name: (x.name || "").trim(),
-          keyword: (x.keyword || "").trim(),
+          tag: (x.tag || "").trim(),
           text: (x.text || "").trim(),
         }));
-        const n = list.findIndex((x) => !x.name || !x.keyword);
+        const n = list.findIndex((x) => !x.name || !x.tag);
         if (n >= 0)
-          throw new Error(`${n + 1}つ目の名前とキーワードを入れてください。`);
+          throw new Error(`${n + 1}つ目の名前とタグを入れてください。`);
         await api("/api/admin/series", {
           method: "PUT",
           body: { series: list },

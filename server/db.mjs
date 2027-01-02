@@ -168,8 +168,15 @@ export function cleanSeries(list) {
       name: String(x.name || "")
         .trim()
         .slice(0, 30),
-      // 前の形（キーワード）で保存したものは、その言葉をタグとして使う
-      tag: String(x.tag || x.keyword || "")
+      // 前の形（キーワード）で保存したもの：初期値に同じ名前のシリーズがあればそのタグ（例：業界研究 → 業界分析）、なければその言葉をタグとして使う
+      tag: String(
+        x.tag ||
+          (x.keyword &&
+            DEFAULT_SERIES.find((d) => d.name === String(x.name || "").trim())
+              ?.tag) ||
+          x.keyword ||
+          "",
+      )
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, 60),

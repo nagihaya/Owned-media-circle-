@@ -201,10 +201,14 @@ test("series settings keep only named series with a tag", () => {
   assert.deepEqual(cleanSeries(undefined), DEFAULT_SERIES);
   assert.deepEqual(
     cleanSeries([
-      { name: "業界研究", keyword: "業界分析", text: "説明" },
+      { name: "業界研究", keyword: "業界研究", text: "説明" },
+      { name: "OB訪問", keyword: "OB訪問" },
       { name: "タグなし", tag: " " },
       { name: "", tag: "豆知識" },
     ]),
-    [{ name: "業界研究", tag: "業界分析", text: "説明" }],
+    [
+      { name: "業界研究", tag: "業界分析", text: "説明" },
+      { name: "OB訪問", tag: "OB訪問", text: "" },
+    ],
   );
 });
